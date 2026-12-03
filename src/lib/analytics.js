@@ -80,6 +80,17 @@ export function trackPageview(path) {
     rpc('track_visit', body, { keepalive: true }).catch(() => {});
 }
 
+export const CV_PATH = '/cv-download';
+
+/** Counts one CV download (shown only on the private stats page). Never throws, never blocks the download. */
+export function trackDownload() {
+    if (typeof window === 'undefined') return;
+    const debug = safe(() => localStorage.getItem(DEBUG_KEY) === '1', false);
+    if (!debug && !HOSTS.includes(window.location.hostname)) return;
+    if (isIgnored()) return;
+    rpc('track_visit', { p_path: CV_PATH }, { keepalive: true }).catch(() => {});
+}
+
 /** The numbers behind the private stats page. Resolves to { ok: false } for a wrong key. */
 export async function fetchStats(key, days = 30) {
     const res = await rpc('site_stats', { p_key: key, p_days: days });

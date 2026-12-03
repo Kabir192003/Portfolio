@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import { trackDownload } from '../lib/analytics';
 import CustomCursor from './CustomCursor';
 
 const BASE_TITLE = 'Kabir Sharma · Product Designer & Design Engineer';
@@ -30,6 +31,16 @@ const Layout = () => {
         const page = PAGE_TITLES[pathname];
         document.title = page ? `${page} · Kabir Sharma` : BASE_TITLE;
     }, [pathname]);
+
+    // Count CV downloads from any link to the PDF, wherever it sits on the site.
+    useEffect(() => {
+        const onClick = (e) => {
+            const a = e.target.closest && e.target.closest('a[href$="Kabir_Sharma_CV.pdf"]');
+            if (a) trackDownload();
+        };
+        document.addEventListener('click', onClick, true);
+        return () => document.removeEventListener('click', onClick, true);
+    }, []);
 
     return (
         <>

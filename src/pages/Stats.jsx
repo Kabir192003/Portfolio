@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { fetchStats, getStatsKey, isIgnored, setIgnored, setStatsKey } from '../lib/analytics';
+import { CV_PATH, fetchStats, getStatsKey, isIgnored, setIgnored, setStatsKey } from '../lib/analytics';
 
 // A private page for the site owner: visitors per day, the pages people read, where they
 // came from. It lives at /#/stats, is not linked anywhere, and needs a key to show numbers.
@@ -106,6 +106,8 @@ const Stats = () => {
     const prev = daily[daily.length - 2];
     const sum = (arr) => arr.reduce((t, d) => t + d.visitors, 0);
     const week = useMemo(() => sum(daily.slice(-7)), [daily]);
+    // site_stats returns "cv" once its update is applied; until then, read it from the (top 15) pages list
+    const cv = data?.cv || (data?.pages || []).find((p) => p.path === CV_PATH);
     const best = useMemo(() => daily.reduce((b, d) => (d.visitors > (b?.visitors ?? -1) ? d : b), null), [daily]);
     const max = Math.max(1, ...daily.map((d) => d.visitors));
 
@@ -176,7 +178,7 @@ const Stats = () => {
                                 { value: n(last?.visitors), caption: 'Visitors today', note: last ? `${n(last.views)} page views` : '' },
                                 { value: n(prev?.visitors), caption: 'Yesterday', note: prev ? `${n(prev.views)} page views` : '' },
                                 { value: n(week), caption: 'Last 7 days', note: 'daily visitors added up' },
-                                { value: n(data.totals?.views), caption: `Page views, ${days} days`, note: best?.visitors ? `best day ${shortDay(best.day)}: ${best.visitors}` : '' },
+                                { value: n((data.totals?.views || 0) - (cv?.views || 0)), caption: `Page views, ${days} days`, note: best?.visitors ? `best day ${shortDay(best.day)}: ${best.visitors}` : '' },
                             ].map((k, i) => (
                                 <div key={k.caption} style={{ padding: '1.6rem clamp(0.9rem, 2vw, 1.6rem)', borderRight: i < 3 ? `1px solid ${INK}` : 'none' }}>
                                     <span style={{ fontFamily: ANTON, fontSize: 'clamp(2rem, 4vw, 3.2rem)', display: 'block', lineHeight: 1 }}>{k.value}</span>
@@ -184,6 +186,18 @@ const Stats = () => {
                                     {k.note && <span style={{ ...label, display: 'block', marginTop: '0.35rem', textTransform: 'none', letterSpacing: 0, color: '#6b675d' }}>{k.note}</span>}
                                 </div>
                             ))}
+                        </div>
+
+                        <div className="stats-cv" style={{ marginTop: '1.5rem', background: '#2e2bef', color: '#f2f0ea', padding: '1.4rem clamp(1rem, 2.5vw, 1.8rem)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem 2.5rem' }}>
+                            <div>
+                                <span style={{ fontFamily: ANTON, fontSize: 'clamp(2rem, 4vw, 3.2rem)', display: 'block', lineHeight: 1 }}>{n(cv?.views || 0)}</span>
+                                <span style={{ ...label, color: '#f2f0ea' }}>CV downloads, {days} days</span>
+                            </div>
+                            <div>
+                                <span style={{ fontFamily: ANTON, fontSize: 'clamp(1.5rem, 3vw, 2.2rem)', display: 'block', lineHeight: 1 }}>{n(cv?.visitors || 0)}</span>
+                                <span style={{ ...label, color: '#f2f0ea' }}>Different people (counted once a day)</span>
+                            </div>
+                            <p style={{ ...label, color: 'rgba(242,240,234,0.8)', textTransform: 'none', letterSpacing: 0, maxWidth: 360, lineHeight: 1.6, margin: 0 }}>A download is a click on any “CV” link on the site. Only you can see this page.</p>
                         </div>
 
                         <section style={{ marginTop: '3rem' }}>
@@ -195,7 +209,7 @@ const Stats = () => {
                         </section>
 
                         <div className="stats-cols" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '3rem 3rem', marginTop: '3rem' }}>
-                            <Table title="Pages people read" empty="No page views yet." head={['Page', 'Views', 'Visitors']} rows={(data.pages || []).map((p) => [pageName(p.path), n(p.views), n(p.visitors)])} />
+                            <Table title="Pages people read" empty="No page views yet." head={['Page', 'Views', 'Visitors']} rows={(data.pages || []).filter((p) => p.path !== CV_PATH).map((p) => [pageName(p.path), n(p.views), n(p.visitors)])} />
                             <Table title="Where visitors came from" empty="Sources appear once people arrive." head={['Source', 'Visits']} rows={(data.sources || []).map((s) => [sourceName(s.source), n(s.visits)])} />
                             <Table title="Countries" empty="No visitors yet." head={['Country', 'Visitors']} rows={(data.countries || []).map((c) => [`${flag(c.country)} ${countryName(c.country)}`.trim(), n(c.visitors)])} />
                             <Devices devices={data.devices || []} />
