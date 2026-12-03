@@ -13,26 +13,20 @@ const Experience = () => {
                 {
                     label: 'Design',
                     bullets: [
-                        'Designed and launched cimelium.com, the marketing site for the platform: page layouts, the pilot partner programme and the "Book a call" conversion flow.',
-                        'Audited 30+ art-world and art-tech platforms (auction houses, marketplaces, galleries, museums and software) on colour, typography and UI patterns, then developed 11 visual identity directions and moodboards that drove stakeholder decisions on brand tone, imagery and colour.',
-                        'Built the core design system: Merriweather and DM Sans, a white base with tinted surfaces, a single brick accent, inverted cards, WCAG-compliant contrast and 4px/8px corner standards.',
-                        'Designed platform UI for the client workspace (inventory, enquiry dashboards, AI-drafted replies, matching suggestions and task automation), iterating quickly on leadership feedback.'
+                        'To turn interest from prospective partners into conversations, designed and launched cimelium.com, including the pilot partner programme section and a "Book a call" flow, giving the company a live route for partner sign-ups.',
+                        'To shape the product\'s direction, audited 30+ art-world and art-tech platforms in FigJam on colour, typography and UI patterns, and presented 11 visual identity directions that drove stakeholder decisions on brand tone and imagery.',
+                        'To keep the product consistent as it grows, built the core design system with WCAG-compliant contrast and tested components in isolation in Storybook. It now covers 20 screens across the site and product.',
+                        'Designed AI-assisted enquiry management dashboards with automated reply drafting, matching and follow-up automation. Leadership approved the concepts, which are now being built on the design system.'
                     ]
                 },
                 {
                     label: 'Product engineering',
                     bullets: [
-                        'Owned product decisions across a five-sprint modernisation of the internal app-starter platform, including scope cuts, risk trade-offs and sign-off at every stage gate, working alongside fellow developers and reporting to the manager for his input.',
-                        'Directed an AI-agent engineering workflow (Agent SCRUM): several AI agents taking work through planning, development, independent testing and release, with a separate agent verifying each stage before it could proceed.',
-                        'Led the design of the module system and generator: how modules declare dependencies, the rules for safe combinations, and a feature that recommends modules from an existing app or a plain-language description.',
-                        'Ran a full application rebuild as the proof of concept, held to the original\'s acceptance bar (zero unaccepted differences), and signed off UAT on independently re-verified numbers rather than self-reported ones.',
-                        'Set and enforced governance for all five sprints: never merge on a failing check, an independent gate for every stage, exact deletion lists approved before action, and every production change reviewed against its diff and test results.'
-                    ]
-                },
-                {
-                    label: 'Data',
-                    bullets: [
-                        'Built a Python (OpenCV, NumPy) pipeline that detects and crops artwork from about 3,700 museum photographs, reviewing the outputs and recording the cases that needed manual attention.'
+                        'Owned product decisions across a five-sprint rebuild of the multi-repository app-starter platform and led its module system and generator design, working alongside fellow developers and reporting to the manager for his input. Signed off UAT on independently re-verified numbers, with zero unaccepted differences.',
+                        'To build safely with AI agents, set up Agent SCRUM, where agents plan, build and test while a separate agent verifies each stage, and approved every production change against its diffs and tests, so nothing merged on a failing check across all five sprints.',
+                        'To give the business one reliable set of customer data, developed a Python contact reconciliation engine using FastAPI, fuzzy matching and duplicate detection, streamlining data validation and Odoo integration across 13,700+ customer records.',
+                        'To keep AI training data consistent, built a Python (OpenCV, NumPy) pipeline that crops about 3,700 museum images, then reviewed and classified each one against defined criteria and escalated edge cases.',
+                        'Introduced early, structured UI testing on the team\'s builds, catching usability issues before development went further and cutting development time by 20%.'
                     ]
                 }
             ]

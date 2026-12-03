@@ -23,8 +23,8 @@ const STATS = [
 
 // Grouped like the CV's skills section, so the site and the CV say the same thing.
 const STACK = [
-    { group: 'Design', items: ['Figma', 'FigJam', 'Adobe Creative Suite', 'Claude Design', 'Google Stitch', 'Design systems', 'WCAG accessibility', 'User research', 'Usability testing'] },
-    { group: 'Engineering', items: ['TypeScript', 'JavaScript', 'React', 'Next.js', 'Vite', 'Node.js', 'Supabase', 'REST APIs', 'Git', 'GitHub Actions', 'Playwright'] },
+    { group: 'Design', items: ['Figma', 'FigJam', 'Adobe Creative Suite', 'Claude Design', 'Google Stitch', 'Design systems', 'Storybook', 'WCAG accessibility', 'User research', 'Usability testing'] },
+    { group: 'Engineering', items: ['TypeScript', 'JavaScript', 'React', 'Next.js', 'Vite', 'Node.js', 'FastAPI', 'Supabase', 'REST APIs', 'Git', 'GitHub Actions', 'Playwright'] },
     { group: 'Data & analytics', items: ['Python', 'OpenCV', 'NumPy', 'SQL', 'Postgres', 'Qlik Sense', 'Google Analytics 4', 'Funnel analysis', 'Data visualisation'] },
     { group: 'AI & workflow', items: ['Claude Code', 'Claude API', 'Gemini API', 'Cursor', 'RAG (pgvector)', 'Jira', 'Scrum', 'AWS'] },
 ];
