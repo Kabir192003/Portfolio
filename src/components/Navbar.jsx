@@ -70,8 +70,10 @@ const Navbar = () => {
                 className="site-nav-mobile-panel"
                 style={{
                     ...styles.mobilePanel,
-                    maxHeight: menuOpen ? '420px' : '0px',
+                    maxHeight: menuOpen ? 'calc(100dvh - 64px)' : '0px',
+                    height: menuOpen ? 'calc(100dvh - 64px)' : 0,
                     opacity: menuOpen ? 1 : 0,
+                    visibility: menuOpen ? 'visible' : 'hidden',
                 }}
             >
                 <div className="container" style={styles.mobileLinks}>
@@ -85,7 +87,7 @@ const Navbar = () => {
                         </NavLink>
                     ))}
                     <a href="./Kabir_Sharma_CV.pdf" target="_blank" rel="noreferrer" style={{ ...styles.mobileLink, color: 'var(--text-secondary)' }}>CV (PDF)</a>
-                    <NavLink to="/contact" className="glass-button btn-primary" style={{ ...styles.cta, alignSelf: 'flex-start', marginTop: '0.5rem' }}>
+                    <NavLink to="/contact" className="glass-button btn-primary" style={{ ...styles.cta, alignSelf: 'stretch', textAlign: 'center', marginTop: '1.5rem', padding: '14px 20px' }}>
                         Contact
                     </NavLink>
                 </div>
@@ -107,7 +109,8 @@ const styles = {
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
-        padding: '1.1rem 0',
+        paddingTop: '1.1rem',
+        paddingBottom: '1.1rem',
     },
     logoLink: {
         display: 'inline-flex',
@@ -151,8 +154,8 @@ const styles = {
         justifyContent: 'center',
         alignItems: 'center',
         gap: '5px',
-        width: '36px',
-        height: '36px',
+        width: '44px',
+        height: '44px',
         background: 'transparent',
         border: '1px solid var(--border-strong)',
         borderRadius: 'var(--radius-sm)',
@@ -167,19 +170,27 @@ const styles = {
         transition: 'transform var(--transition-fast), opacity var(--transition-fast)',
     },
     mobilePanel: {
-        overflow: 'hidden',
+        overflowX: 'hidden',
+        overflowY: 'auto',
+        background: 'var(--bg-color)',
         transition: 'max-height var(--transition-slow), opacity var(--transition-fast)',
         borderBottom: '1px solid var(--border)',
     },
     mobileLinks: {
         display: 'flex',
         flexDirection: 'column',
-        gap: '1.1rem',
-        padding: '0.5rem 0 1.75rem',
+        paddingTop: '0.75rem',
+        paddingBottom: '2rem',
     },
     mobileLink: {
-        fontSize: '1rem',
-        fontWeight: '500',
+        display: 'block',
+        fontFamily: 'var(--font-display)',
+        fontSize: '1.9rem',
+        lineHeight: 1.1,
+        textTransform: 'uppercase',
+        padding: '0.7rem 0',
+        borderBottom: '1px solid var(--border)',
+        textDecoration: 'none',
     },
 };
 

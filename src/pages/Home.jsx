@@ -285,7 +285,7 @@ const Home = () => {
                 .home-btn:hover { background: ${INK}; color: ${PAPER}; }
                 .home-btn-solid { background: ${RULE}; border-color: ${RULE}; color: ${PAPER}; }
                 .home-btn-solid:hover { background: ${INK}; border-color: ${INK}; }
-                .home-mail { font-family: ${MONO}; font-size: 0.8rem; color: ${MUTED}; text-decoration: underline; text-underline-offset: 4px; margin-left: 0.4rem; }
+                .home-mail { display: inline-block; padding: 0.6rem 0; font-family: ${MONO}; font-size: 0.8rem; color: ${MUTED}; text-decoration: underline; text-underline-offset: 4px; margin-left: 0.4rem; }
                 .home-mail:hover { color: ${RULE}; }
                 .home-status { display: flex; align-items: center; gap: 0.6rem; font-family: ${MONO}; font-size: 0.72rem; letter-spacing: 0.04em; color: ${MUTED}; margin: 2rem 0 0; line-height: 1.6; }
                 .home-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: ${RULE}; box-shadow: 0 0 0 4px rgba(46,43,239,0.15); }
@@ -314,6 +314,8 @@ const Home = () => {
                     animation: photo-in 1.6s cubic-bezier(0.16,1,0.3,1) 0.1s backwards; }
                 /* "backwards" so nothing (blur, scale) stays applied once it lands: the photo renders at full sharpness */
                 @keyframes photo-in { from { opacity: 0; transform: scale(1.06); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+                @media (max-width: 960px) { .home-photo-img { animation-name: photo-in-sm; } }
+                @keyframes photo-in-sm { from { opacity: 0; filter: blur(6px); } to { opacity: 1; filter: none; } }
                 .home-hero .home-doodle path, .home-hero .home-doodle circle { stroke: ${GLOW}; }
                 .home-hero .home-doodle path[fill="#f2f0ea"] { fill: ${NIGHT}; }
                 .home-hero .home-doodle-text { fill: ${GLOW}; }
@@ -371,7 +373,7 @@ const Home = () => {
                 .home-section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2.25rem; }
                 .home-kicker { display: block; font-family: ${MONO}; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: ${RULE}; font-weight: 700; margin-bottom: 0.7rem; }
                 .home-h2 { font-family: ${SERIF}; font-weight: 400; font-size: clamp(2rem, 3.8vw, 3.2rem); line-height: 1.05; letter-spacing: -0.015em; text-transform: none; margin: 0; }
-                .home-link { font-family: ${MONO}; font-size: 0.82rem; font-weight: 700; color: ${RULE}; text-decoration: underline; text-underline-offset: 4px; }
+                .home-link { display: inline-block; padding: 0.6rem 0; font-family: ${MONO}; font-size: 0.82rem; font-weight: 700; color: ${RULE}; text-decoration: underline; text-underline-offset: 4px; }
 
                 .home-stats > div.home-stat-hl { background: ${RULE}; color: ${PAPER}; }
                 .home-stat-hl .home-stat-label { color: rgba(242,240,234,0.85); }

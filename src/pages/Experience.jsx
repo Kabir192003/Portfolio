@@ -93,8 +93,8 @@ const Experience = () => {
                         key={exp.id}
                         style={styles.timelineItem}
                         className="timeline-item"
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
+                        initial={{ opacity: 0, y: 16 }}
+                        animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: index * 0.2, duration: 0.5 }}
                     >
                         <div style={styles.periodColumn} className="period-column">

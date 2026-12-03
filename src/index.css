@@ -71,7 +71,20 @@ body {
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
   position: relative;
+  max-width: 100%;
 }
+
+/* iOS Safari ignores overflow-x on body alone and lets the page pan sideways,
+   so clip on html too. "clip" (where supported) also keeps position: sticky working. */
+html {
+  overflow-x: hidden;
+  max-width: 100%;
+  overscroll-behavior-x: none;
+}
+@supports (overflow: clip) {
+  html, body { overflow-x: clip; }
+}
+img, video { max-width: 100%; }
 
 /* Fine paper-grain — cheap texture so flat panels don't read as bare */
 body::before {

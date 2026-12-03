@@ -70,6 +70,8 @@ const styles = {
     link: {
         color: 'var(--text-secondary)',
         fontSize: '0.875rem',
+        display: 'inline-block',
+        padding: '0.7rem 0',
         transition: 'color var(--transition-fast)',
     },
     copyright: {
