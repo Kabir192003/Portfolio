@@ -1397,7 +1397,7 @@ export const projectsData = {
             ],
             final: {
                 title: `The public MVP`,
-                note: `Screenshots of the live product. It's a public MVP before launch: try it at the link.`,
+                note: `Screenshots of the product. It's a public MVP, not yet launched.`,
                 screens: [
                     { image: `./settld/v2-d-areas.jpg`, title: `Ranked areas on a map`, note: `Your share of the rent, the 8am journey to college and the walk to Lidl or Aldi on every card, with "Rent estimated" where it applies.` },
                     { image: `./settld/v2-d-cost.jpg`, title: `Cost of living`, note: `A low, typical and high monthly cost for one area: rent, travel, bills, groceries and phone, each one adjustable.` },
@@ -1433,8 +1433,6 @@ export const projectsData = {
         category: `Web App · Product Design · Data · Full Stack`,
         timeline: `Nov 2026 · Solo · Public MVP, pre-launch`,
         role: `Sole designer and builder. Research, product and UX, visual design, data pipeline, routing and front end`,
-        liveLink: `https://which-dublin.vercel.app/`,
-        repoLink: `https://github.com/Kabir192003/WhichDublin`,
         device: `desktop`,
         overview: [
             `Settld (built as Which Dublin) is a web app for students and renters choosing where to live in Dublin. You pick your college, how you will live (own one-bed, a room in a shared two, three or four-bed), a monthly budget and how you will travel. It ranks the city's areas for you and shows, for each one, your monthly share of the rent, the real door-to-door journey at 8am, the nearest Lidl, Aldi and Tesco, and where the part-time jobs are.`,
