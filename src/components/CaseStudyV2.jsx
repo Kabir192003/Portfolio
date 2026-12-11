@@ -75,6 +75,8 @@ const Label = ({ children, tone }) => (
 const CaseStudyV2 = ({ project, nextProject, logo }) => {
     const v = project.v2;
     const o = v.overview;
+    const ds = v.designSystem;
+    const offset = ds ? 1 : 0;
 
     return (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }} style={{ background: PAPER, color: INK, fontFamily: "'Source Serif 4', serif" }}>
@@ -94,6 +96,7 @@ const CaseStudyV2 = ({ project, nextProject, logo }) => {
                     {v.links?.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="cs2-btn">{l.label}</a>)}
                     {project.repoLink && <a href={project.repoLink} target="_blank" rel="noopener noreferrer" className="cs2-btn">View source</a>}
                 </div>
+                {ds && <button type="button" onClick={() => document.getElementById('design-system')?.scrollIntoView({ block: 'start' })} className="cs2-system-marker"><span className="cs2-system-dot" aria-hidden="true" /> Designed using {ds.name} <span aria-hidden="true">↓</span></button>}
                 <Visual {...v.preview} alt={`${project.title} preview`} eager />
             </header>
 
@@ -116,8 +119,35 @@ const CaseStudyV2 = ({ project, nextProject, logo }) => {
                     )}
                 </Section>
 
-                {/* 02 Discovery */}
-                <Section num={2} name="Discovery" title={v.discovery.title}>
+                {ds && (
+                    <div id="design-system" className="cs2-system-anchor">
+                        <Section num={2} name="Design system" title={ds.title}>
+                            <div className="cs2-system-intro">
+                                <div>
+                                    <Label>Design foundation</Label>
+                                    <a href={ds.href} target="_blank" rel="noopener noreferrer" className="cs2-system-link">{ds.name} ↗</a>
+                                </div>
+                                <p className="cs2-body">{ds.intro}</p>
+                            </div>
+                            <div className="cs2-findings">
+                                {ds.foundations.map((f, i) => <div className="cs2-finding" key={f.title}>
+                                    <span className="cs2-fnum">{String(i + 1).padStart(2, '0')}</span>
+                                    <h3>{f.title}</h3><p>{f.text}</p>
+                                </div>)}
+                            </div>
+                            <p className="cs2-note">{ds.note}</p>
+                            <div className="cs2-system-evidence">
+                                {ds.evidence.map((e) => <figure key={e.title} className="cs2-screen">
+                                    <Visual image={e.image} alt={`${project.title}: ${e.title}`} />
+                                    <figcaption><h3>{e.title}</h3><p>{e.note}</p></figcaption>
+                                </figure>)}
+                            </div>
+                        </Section>
+                    </div>
+                )}
+
+                {/* Discovery */}
+                <Section num={2 + offset} name="Discovery" title={v.discovery.title}>
                     {v.discovery.intro && <p className="cs2-body">{v.discovery.intro}</p>}
                     {v.discovery.visual && <div style={{ margin: '1.75rem 0' }}><Visual {...v.discovery.visual} alt="Discovery" /></div>}
                     <div className="cs2-findings">
@@ -134,7 +164,7 @@ const CaseStudyV2 = ({ project, nextProject, logo }) => {
                 </Section>
 
                 {/* 03 Design decisions */}
-                <Section num={3} name="Design decisions" title={v.decisionsTitle}>
+                <Section num={3 + offset} name="Design decisions" title={v.decisionsTitle}>
                     <div className="cs2-stack">
                         {v.decisions.map((d) => (
                             <article key={d.title} className={`cs2-decision${d.wide || (d.image && d.image.endsWith(".svg")) ? " cs2-wide" : ""}`}>
@@ -152,7 +182,7 @@ const CaseStudyV2 = ({ project, nextProject, logo }) => {
                 </Section>
 
                 {/* 04 Iterations */}
-                <Section num={4} name="Iterations" title={v.iterationsTitle}>
+                <Section num={4 + offset} name="Iterations" title={v.iterationsTitle}>
                     <div className="cs2-stack">
                         {v.iterations.map((it) => (
                             <article key={it.title} className="cs2-iter">
@@ -168,7 +198,7 @@ const CaseStudyV2 = ({ project, nextProject, logo }) => {
                 </Section>
 
                 {/* 05 Final experience */}
-                <Section num={5} name="Final experience" title={v.final.title}>
+                <Section num={5 + offset} name="Final experience" title={v.final.title}>
                     {v.final.note && <p className="cs2-note" style={{ marginTop: 0 }}>{v.final.note}</p>}
                     <div className="cs2-final">
                         {v.final.screens.map((s) => (
@@ -182,7 +212,7 @@ const CaseStudyV2 = ({ project, nextProject, logo }) => {
                 </Section>
 
                 {/* 06 Outcomes */}
-                <Section num={6} name="Outcomes" title={v.outcomes.title}>
+                <Section num={6 + offset} name="Outcomes" title={v.outcomes.title}>
                     <div className="cs2-outcomes">
                         <div><Label>Results</Label><ul>{v.outcomes.results.map((r) => <li key={r}>{r}</li>)}</ul></div>
                         <div><Label tone="#c2410c">Limitations</Label><ul>{v.outcomes.limitations.map((r) => <li key={r}>{r}</li>)}</ul></div>
@@ -214,6 +244,14 @@ const CaseStudyV2 = ({ project, nextProject, logo }) => {
                 .cs2-title { font-family: ${ANTON}; font-size: clamp(1.6rem, 3vw, 2.3rem); text-transform: uppercase; line-height: 1.05; margin: 0 0 1.25rem; max-width: 900px; }
                 .cs2-lede { font-size: clamp(1.15rem, 1.8vw, 1.35rem); line-height: 1.6; max-width: 860px; margin: 0 0 2rem; }
                 .cs2-body { font-size: 1.02rem; line-height: 1.7; color: ${MUTED}; max-width: 820px; margin: 0; }
+                .cs2-system-marker { display: inline-flex; align-items: center; gap: 0.6rem; font-family: ${MONO}; font-size: 0.78rem; font-weight: 700; line-height: 1.5; color: ${INK}; text-decoration: none; border: 0; background: transparent; border-bottom: 1px solid ${RULE}; padding: 0.35rem 0; text-align: left; cursor: pointer; margin-bottom: 1rem; }
+                .cs2-system-dot { width: 0.65rem; height: 0.65rem; background: #0f62fe; flex: none; }
+                .cs2-system-anchor { scroll-margin-top: 6rem; }
+                .cs2-system-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1.75rem; border: 1px solid ${INK}; border-left: 4px solid #0f62fe; padding: 1.4rem; }
+                .cs2-system-link { font-family: ${ANTON}; text-decoration: none; color: ${INK}; font-size: clamp(1.25rem, 2.3vw, 1.85rem); text-transform: uppercase; line-height: 1.15; }
+                .cs2-system-link:hover, .cs2-system-marker:hover { color: ${RULE}; }
+                .cs2-system-link:focus-visible, .cs2-system-marker:focus-visible { outline: 2px solid ${RULE}; outline-offset: 4px; }
+                .cs2-system-evidence { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.75rem; }
                 .cs2-note { font-family: ${MONO}; font-size: 0.78rem; line-height: 1.6; color: ${MUTED}; margin-top: 1.25rem; }
                 .cs2-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; border-top: 2px solid ${INK}; padding-top: 1.25rem; }
                 .cs2-facts p { margin: 0; font-size: 0.98rem; line-height: 1.55; }
@@ -251,6 +289,7 @@ const CaseStudyV2 = ({ project, nextProject, logo }) => {
                 .cs2-quote { margin: 2.25rem 0 0; border-left: 4px solid ${RULE}; padding-left: 1.25rem; font-size: 1.1rem; font-style: italic; line-height: 1.65; max-width: 860px; }
                 .cs2-phone-scroll::-webkit-scrollbar { display: none; }
                 @media (max-width: 860px) {
+                    .cs2-system-intro, .cs2-system-evidence { grid-template-columns: minmax(0, 1fr); }
                     .cs2-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
                     .cs2-findings, .cs2-outcomes, .cs2-final { grid-template-columns: minmax(0, 1fr); }
                     .cs2-decision, .cs2-iter { grid-template-columns: minmax(0, 1fr); }

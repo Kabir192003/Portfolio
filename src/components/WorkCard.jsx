@@ -26,8 +26,8 @@ export const WORKS = [
     {
         num: '04', id: 2, title: 'Work Hive', year: '2026', status: 'LIVE', kinds: ['build'],
         role: 'Team of five · visual design and backend',
-        tags: ['Web platform', 'Supabase', 'Security'],
-        desc: 'A hiring platform where named, job-specific endorsements from real colleagues travel with every application. 18 screens on a real Postgres backend.',
+        tags: ['IBM Carbon', 'Supabase', 'Security'],
+        desc: 'A hiring platform where named, job-specific endorsements from real colleagues travel with every application. 18 screens designed on a Carbon foundation, with a real Postgres backend.',
         img: './workhive/wh-mockup.jpg',
     },
     {
