@@ -212,10 +212,27 @@ export const projectsData = {
         title: `Work Hive`,
         v2: {
             preview: { image: `./workhive/search.jpg` },
+            designSystem: {
+                name: `IBM Carbon Design System`,
+                href: `https://carbondesignsystem.com/`,
+                title: `Built on Carbon, adapted for Work Hive`,
+                intro: `I used IBM’s Carbon Design System as the foundation for the visual direction. A hiring platform has a lot in common with enterprise software: dense information, complex filters, repeated actions and forms that need to feel predictable. Carbon gave us a consistent starting point rather than designing those patterns from scratch.`,
+                foundations: [
+                    { title: `Typography and layout`, text: `Structured navigation, aligned grids, clear hierarchy and IBM Plex Mono for metadata and scores. Figtree gives the main interface a more approachable voice.` },
+                    { title: `Reusable interaction patterns`, text: `Primary and secondary buttons, filter controls, toggles, tabs, form fields and data tables follow a consistent hierarchy across screens.` },
+                    { title: `Work Hive’s own identity`, text: `I adapted the foundation with an amber accent, charcoal navigation, candidate-focused job cards and bespoke endorsement and match-strength indicators.` }
+                ],
+                note: `Carbon informed the design language and component patterns. The production UI uses custom React components and styles rather than the Carbon React component library.`,
+                evidence: [
+                    { image: `./workhive/search.jpg`, title: `Search and filtering`, note: `Structured navigation, repeatable cards, tags and action hierarchy adapted to the job-search workflow.` },
+                    { image: `./workhive/apply.jpg`, title: `Application form`, note: `Consistent field labels, grouped inputs, a toggle and a single dominant submit action.` },
+                    { image: `./workhive/cost.jpg`, title: `Cost of living`, note: `A structured comparison layout with summary tiles and tabular data to make financial differences easier to scan.` }
+                ]
+            },
             overview: {
                 summary: `Work Hive is a hiring platform built on proof. Candidates search and apply as usual, but every application can carry a short, named endorsement from someone who actually worked with them, written for that specific job. It moves the strongest hiring signal, a colleague who will vouch for you, from the end of the process to the front.`,
                 problem: `Recruiters skim self-reported resumes they find hard to trust. The proof they do trust, a reference, usually arrives at the very end, for finalists only, after most decisions are made.`,
-                role: `Visual design direction and backend: the look and feel, plus the Supabase schema, Row Level Security, auth and resume storage.`,
+                role: `Visual design direction, adapting IBM Carbon for Work Hive, and backend development: Supabase schema, Row Level Security, auth and resume storage.`,
                 team: `Team of five.`,
                 timeline: `2026 · prototype first, then a production build`,
                 stats: [
@@ -299,16 +316,16 @@ export const projectsData = {
                 reflection: `The distance between a design that looks finished and a product that behaves like one sits in the parts a click-through never shows: the tenth click, and what is still there tomorrow. On a platform that asks for people's applications and their colleagues' words, the most important design decisions are invisible: where data is isolated, and whether that claim has been tested.`
             }
         },
-        glance: { problem: `Recruiters skim self-reported resumes, and the strongest proof, a colleague who will vouch for you, arrives last.`, did: `In a team of five, I led the visual design direction and built the backend: the Postgres schema on Supabase, Row Level Security on all 20 tables, auth and resume storage.`, shipped: `A live hiring platform with 18 screens where named, job-specific endorsements travel with each application.`, result: `Every screen on real Postgres tables, and the security boundary tested from a second account.` },
+        glance: { problem: `Recruiters skim self-reported resumes, and the strongest proof, a colleague who will vouch for you, arrives last.`, did: `In a team of five, I led the visual design direction using IBM Carbon as a foundation and built the backend: the Postgres schema on Supabase, Row Level Security on all 20 tables, auth and resume storage.`, shipped: `A live hiring platform with 18 screens where named, job-specific endorsements travel with each application.`, result: `Every screen on real Postgres tables, and the security boundary tested from a second account.` },
         problemStatement: `Hiring runs on self-reported resumes that recruiters skim quickly and find hard to trust. The strongest signal, a colleague who will vouch for your work, usually appears only at the reference check near the end, after most decisions are made. Work Hive moves that proof to the front of the application.`,
         tagline: `A hiring platform where named, job-specific endorsements from real colleagues travel with your application`,
-        category: `Full-Stack Platform · Product Design`,
+        category: `Full-Stack Platform · Product Design · IBM Carbon`,
         timeline: `Team of five · prototype first, then a production build`,
-        role: `Visual design direction and backend, in a team of five: the look and feel, plus the Supabase schema, Row Level Security, auth and storage`,
+        role: `Visual design direction and backend, in a team of five: adapting IBM Carbon for Work Hive, plus the Supabase schema, Row Level Security, auth and storage`,
         liveLink: `https://kabir192003.github.io/WorkHive/`,
         overview: [
             `Work Hive is a hiring platform built on one idea: a short, named endorsement from someone who actually worked with you, written for the specific job you're applying to, tells a recruiter more than another line on a resume. Candidates search and apply as usual, but every application can carry proof: who is vouching, how they know you, and what they saw you do.`,
-            `We built it as a team of five. I led the visual design direction and implemented the backend. The product spans eighteen screens: search with thirteen refine facets, Apply Direct with resume upload, endorsement requests and messaging, a network you can grow, company ratings, and salary, cost-of-living and relocation tools for candidates weighing a move.`,
+            `We built it as a team of five. I led the visual design direction using IBM Carbon as a foundation, adapting it to Work Hive’s identity, and implemented the backend. The product spans eighteen screens: search with thirteen refine facets, Apply Direct with resume upload, endorsement requests and messaging, a network you can grow, company ratings, and salary, cost-of-living and relocation tools for candidates weighing a move.`,
             `We worked in two stages on purpose. First a high-fidelity prototype, to walk every flow and find where the experience broke before writing a backend. Then the production build: a real Postgres database on Supabase, email and password accounts, Row Level Security enforced in the database rather than assumed in the interface, and storage for resumes, so everything a candidate does is still there when they come back.`
         ],
         impactMetrics: [
@@ -316,7 +333,7 @@ export const projectsData = {
             { label: `Companies & jobs in a real database`, value: `100 / 111` },
             { label: `Database tables, every one RLS-protected`, value: `20` }
         ],
-        tools: [`React · Vite · React Router`, `Supabase: Postgres, Auth, Storage`, `Row Level Security policies`, `GitHub Actions → GitHub Pages`],
+        tools: [`IBM Carbon Design System`, `React · Vite · React Router`, `Supabase: Postgres, Auth, Storage`, `Row Level Security policies`, `GitHub Actions → GitHub Pages`],
         users: [
             { who: `Candidates`, need: `Stand out with proof rather than adjectives, and know what a move is really worth before they say yes.` },
             { who: `Endorsers`, need: `Vouch for a former colleague in a couple of minutes, for a role they can see, without writing a full reference letter.` },
