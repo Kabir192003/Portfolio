@@ -1,0 +1,39 @@
+.home-current { font-size: 0.95rem; line-height: 1.7; margin: -0.5rem 0 1.75rem; color: #c9c8d4; }
+.footer-invitation { padding-top: 2rem; padding-bottom: 4rem; }
+.footer-invitation h2 { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(2rem, 4.5vw, 4rem); max-width: 20ch; margin: 1rem 0 1.5rem; }
+.footer-contact { color: var(--accent-color); text-decoration: underline; text-underline-offset: 5px; overflow-wrap: anywhere; }
+.site-footer-inner { border-top: 1px solid var(--border); padding-top: 2rem; }
+.work-card-title { font-family: 'Bricolage Grotesque', sans-serif; }
+.work-card-category { font-family: var(--font-mono); color: var(--accent-color); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; margin: 0.4rem 0 0.6rem; }
+.work-card-premise { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.35; color: var(--text-primary); margin-bottom: 0.8rem; }
+.site-nav-link { white-space: nowrap; letter-spacing: 0.03em !important; }
+.audience-page { max-width: 1100px; padding: 4rem clamp(1.25rem, 3vw, 2rem); }
+.audience-page h1, .audience-page h2, .audience-page h3 { font-family: 'Bricolage Grotesque', sans-serif; }
+.audience-page h1 { font-size: clamp(2.4rem, 6vw, 4rem); margin: 0.8rem 0 1rem; }
+.audience-page h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 2.5rem 0 1.25rem; }
+.audience-page h3 { font-size: 1.25rem; margin-bottom: 0.7rem; }
+.audience-intro { max-width: 65ch; font-size: 1.1rem; line-height: 1.7; }
+.audience-switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 2.5rem 0; border: 1px solid var(--border-strong); }
+.audience-switch a { padding: 1.2rem; font-family: var(--font-mono); font-size: 0.9rem; }
+.audience-switch a + a { border-left: 1px solid var(--border-strong); }
+.audience-switch span { display: block; font-size: 0.72rem; margin-top: 0.5rem; }
+.audience-switch .active { background: var(--accent-color); color: var(--accent-ink); }
+.audience-page a:focus-visible { outline: 3px solid var(--accent-color); outline-offset: 4px; }
+.audience-facts > div { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(0, 3fr); gap: 1.5rem; border-top: 1px solid var(--border); padding: 1.25rem 0; }
+.audience-facts dt { font-family: var(--font-mono); font-size: 0.8rem; }
+.audience-facts dd { color: var(--text-secondary); }
+.audience-facts a, .audience-more a { color: var(--accent-color); text-decoration: underline; text-underline-offset: 4px; }
+.audience-capabilities, .audience-evidence { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; margin: 2rem 0; }
+.audience-capabilities > div, .audience-evidence article { border-top: 1px solid var(--border); padding-top: 1.25rem; }
+.audience-evidence .eyebrow { font-size: 0.65rem; margin-bottom: 0.8rem; }
+.audience-summary { margin: 2rem 0; }
+.audience-actions, .audience-more { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem; }
+@media (max-width: 1050px) {
+  .site-nav-links-desktop { display: none !important; }
+  .site-nav-toggle { display: flex !important; }
+  .site-nav-mobile-panel { display: block; }
+}
+@media (max-width: 600px) {
+  .audience-facts > div, .audience-capabilities, .audience-evidence { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+  .audience-switch a { padding: 1rem 0.75rem; font-size: 0.8rem; }
+}

@@ -24,6 +24,7 @@ import About from './pages/About';
 import Msc from './pages/Msc';
 import MscProject from './pages/MscProject';
 import Stats from './pages/Stats';
+import AudienceOverview from './pages/AudienceOverview';
 import { trackPageview } from './lib/analytics';
 
 // Scroll to top on route change
@@ -54,6 +55,8 @@ const AnimatedRoutes = () => {
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="projects" element={<Projects />} />
+          <Route path="for-recruiters" element={<AudienceOverview audience="recruiters" />} />
+          <Route path="for-hiring-managers" element={<AudienceOverview audience="hiring-managers" />} />
           <Route path="projects/1" element={<Project1 />} />
           <Route path="projects/2" element={<Project2 />} />
           <Route path="projects/3" element={<Project3 />} />

@@ -4,12 +4,12 @@ import { motion } from 'framer-motion';
 import { WORKS, WorkCard } from '../components/WorkCard';
 
 const INK = '#141414';
-const RULE = '#2e2bef';
+const RULE = 'var(--accent-color)';
 const MUTED = '#3a3833';
-const FAINT = '#8a8578';
+const FAINT = '#6b6355';
 const PAPER = '#f2f0ea';
 const MONO = "'JetBrains Mono', monospace";
-const ANTON = "'Anton', sans-serif";
+const ANTON = "'Bricolage Grotesque', sans-serif";
 const SERIF = "'Source Serif 4', Georgia, serif";
 const NIGHT = '#15161f';
 const GLOW = '#a9b4ff';
@@ -159,11 +159,12 @@ const Home = () => {
                         Kabir Sharma <span>·</span> Product Designer &amp; Design Engineer <span>·</span> Dublin
                     </motion.p>
                     <motion.h1 custom={1} variants={fade} initial="hidden" animate="visible" className="home-title">
-                        Designing intuitive, research-driven digital products, <em>with the technical ability to bring them to&nbsp;life.</em>
+                        Curiosity drives me.<br />Design gives it direction.<br /><em>Engineering makes it real.</em>
                     </motion.h1>
                     <motion.p custom={2} variants={fade} initial="hidden" animate="visible" className="home-lede">
-                        Currently designing the product, brand and platform at Cimelium, an Enterprise Ireland funded startup at Trinity College Dublin. Five of my products are live, so you can use them, not just look at mockups.
+                        Product designer and engineer working at the intersection of human experience, technology and research.
                     </motion.p>
+                    <p className="home-current">Currently Product Design Engineer at Cimelium · ADAPT, Trinity College Dublin.</p>
                     <motion.div custom={3} variants={fade} initial="hidden" animate="visible" className="home-ctas">
                         <a href="#work" onClick={scrollToWork} className="home-btn home-btn-solid">See the work ↓</a>
                         <a href="./Kabir_Sharma_CV.pdf" target="_blank" rel="noreferrer" className="home-btn">Download CV</a>
@@ -277,7 +278,7 @@ const Home = () => {
                 .home-hero-text > .home-visa { max-width: none; }
                 .home-eyebrow { font-family: ${MONO}; font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: ${MUTED}; margin: 0 0 1.6rem; }
                 .home-eyebrow span { color: ${RULE}; margin: 0 0.35em; }
-                .home-title { font-family: ${SERIF}; font-weight: 400; font-size: clamp(2.2rem, 4.3vw, 3.9rem); line-height: 1.08; letter-spacing: -0.02em; margin: 0; text-transform: none; }
+                .home-title { font-family: ${ANTON}; font-weight: 400; font-size: clamp(2.2rem, 4.3vw, 3.9rem); line-height: 1.08; letter-spacing: -0.02em; margin: 0; text-transform: none; }
                 .home-title em, .home-h2 em { font-style: italic; color: ${RULE}; }
                 .home-lede { font-size: clamp(1.02rem, 1.4vw, 1.15rem); line-height: 1.65; color: ${MUTED}; max-width: 54ch; margin: 1.6rem 0 2rem; }
                 .home-ctas { display: flex; align-items: center; flex-wrap: wrap; gap: 0.8rem 1rem; }

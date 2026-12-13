@@ -1,0 +1,82 @@
+import { Link, NavLink } from 'react-router-dom';
+
+const PROJECTS = [
+    { title: 'StyleBook AI', to: '/projects/6', category: 'AI · Design systems · Leadership', text: 'Led a team of four from research with 200+ designers to a live product and published Figma plugin. AI drafts the system; code verifies contrast; the person stays in control.' },
+    { title: 'Settld', to: '/projects/settld', category: 'Research · Product design · Data · Engineering', text: 'Surveyed 300+ students and designed and built a public MVP bringing rent, journeys and nearby amenities together for 106 Dublin areas, with sources shown.' },
+    { title: 'Cimelium · ADAPT, Trinity', to: '/experience', category: 'Product ownership · Design · Engineering', text: 'Own the brand, site and product design, and the product decisions behind engineering. Work includes a design system covering 20 screens and a Python reconciliation engine for 13,700+ customer records.' },
+    { title: 'Work Hive', to: '/projects/2', category: 'Collaboration · Visual design · Backend', text: 'Worked in a team of five on a hiring platform with job-specific colleague endorsements. Contributed visual design and backend work across 18 screens on an IBM Carbon foundation.' },
+];
+
+export default function AudienceOverview({ audience }) {
+    const recruiter = audience === 'recruiters';
+    const capabilities = recruiter ? [
+        ['Design', 'Product and interaction design, Figma, design systems, prototyping and accessibility.'],
+        ['Engineering', 'React, TypeScript, JavaScript, Python, FastAPI, Supabase and SQL.'],
+        ['Research and data', 'User research, usability testing, surveys, product analytics and data visualisation.'],
+        ['AI products', 'AI-assisted workflows, verification, RAG and interfaces that keep people in control.'],
+    ] : [
+        ['Start with evidence', 'Use research to define the problem and scope before committing to screens or features.'],
+        ['Connect design and code', 'Build reusable systems and working products so implementation constraints inform decisions early.'],
+        ['Verify the result', 'Measure contrast, test workflows and check the rendered result rather than relying on an AI claim.'],
+        ['Make ownership clear', 'Explain my contribution, the team context and the limits of what a shipped project proves.'],
+    ];
+
+    return (
+        <div className="container section audience-page">
+            <header>
+                <p className="eyebrow">The quick overview</p>
+                <h1>{recruiter ? 'For recruiters' : 'For hiring managers'}</h1>
+                <p className="audience-intro">{recruiter ? 'Role fit, experience and the practical details.' : 'What I bring to a team, with the work behind it.'}</p>
+            </header>
+            <nav className="audience-switch" aria-label="Choose your overview">
+                <NavLink to="/for-recruiters">Recruiters <span>Fit and essentials</span></NavLink>
+                <NavLink to="/for-hiring-managers">Hiring managers <span>Ownership and delivery</span></NavLink>
+            </nav>
+            {recruiter ? (
+                <section aria-labelledby="essentials-title">
+                    <h2 id="essentials-title">The essentials</h2>
+                    <dl className="audience-facts">
+                        <div><dt>Current role</dt><dd>Product Design Engineer at Cimelium · ADAPT Research Centre, Trinity College Dublin. July 2026–present.</dd></div>
+                        <div><dt>Looking for</dt><dd>Product designer and design engineer roles, bringing research, design and implementation together.</dd></div>
+                        <div><dt>Location and eligibility</dt><dd>Dublin. Open to Dublin-based or remote roles. Stamp 1G; no visa sponsorship needed.</dd></div>
+                        <div><dt>Experience</dt><dd>Cimelium, AnamVR consulting, DreamWeavers and Divine Labs (IIT Delhi). <Link to="/experience">Read my experience →</Link></dd></div>
+                        <div><dt>Education</dt><dd>M.Sc. Interactive Digital Media, Trinity College Dublin; B.Tech Computer Science and Engineering, Anurag University. <Link to="/education">View education →</Link></dd></div>
+                    </dl>
+                    <p className="audience-summary">Five live products. Eight case studies. An engineering foundation and hands-on product design experience.</p>
+                </section>
+            ) : (
+                <section aria-labelledby="contribution-title">
+                    <h2 id="contribution-title">From understanding the problem to shipping the product</h2>
+                    <p className="audience-intro">I connect research, product decisions, interface design and engineering. I can work through the details with developers and build what I design.</p>
+                    <div className="audience-evidence">
+                        {PROJECTS.map((project) => (
+                            <article key={project.title}>
+                                <p className="eyebrow">{project.category}</p>
+                                <h3><Link to={project.to}>{project.title} →</Link></h3>
+                                <p>{project.text}</p>
+                            </article>
+                        ))}
+                    </div>
+                </section>
+            )}
+            <section aria-labelledby="capabilities-title">
+                <h2 id="capabilities-title">{recruiter ? 'Capabilities across the product' : 'How I work'}</h2>
+                <div className="audience-capabilities">
+                    {capabilities.map(([title, text]) => <div key={title}><h3>{title}</h3><p>{text}</p></div>)}
+                </div>
+            </section>
+            <div className="audience-actions">
+                <a className="glass-button btn-primary" href="./Kabir_Sharma_CV.pdf" target="_blank" rel="noreferrer">View CV ↗</a>
+                <a className="glass-button" href="mailto:kabiroscope@gmail.com">Email me</a>
+                <Link className="glass-button" to="/projects">Explore the work →</Link>
+            </div>
+            <nav className="audience-more" aria-label="Explore more">
+                <Link to="/experience">Experience</Link>
+                <Link to="/education">Education</Link>
+                <Link to="/msc">Studio work</Link>
+                <Link to="/research">Research</Link>
+                <Link to="/about">About</Link>
+            </nav>
+        </div>
+    );
+}

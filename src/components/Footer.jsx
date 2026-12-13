@@ -4,10 +4,16 @@ import { Link } from 'react-router-dom';
 const Footer = () => {
     return (
         <footer style={styles.footer} className="site-footer">
+            <div className="container footer-invitation">
+                <p className="eyebrow">ALWAYS CURIOUS. ALWAYS BUILDING.</p>
+                <h2>Good things start with a conversation.</h2>
+                <a className="footer-contact" href="mailto:kabiroscope@gmail.com">kabiroscope@gmail.com ↗</a>
+            </div>
             <div className="container site-footer-inner" style={styles.container}>
                 <div style={styles.left}>
-                    <p style={styles.wordmark}>Kabir Sharma</p>
-                    <p style={styles.text}>Product Designer & Design Engineer · Dublin · Stamp 1G</p>
+                    <p style={styles.wordmark}>Kabir.</p>
+                    <p style={styles.text}>Designed and built by me.</p>
+                    <p style={styles.text}>Hyderabad → Dublin</p>
                     <p style={styles.privacy}>Visits are counted anonymously, with no cookies.</p>
                 </div>
                 <div style={styles.links} className="site-footer-links">

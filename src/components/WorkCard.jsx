@@ -61,6 +61,17 @@ export const WORKS = [
 ];
 
 
+const PREMISES = {
+    settld: 'Making an unfamiliar city easier to call home.',
+    6: 'Can artificial intelligence make design systems more accessible?',
+    2: 'Bringing structure to workplace collaboration.',
+    pawfect: 'Connecting pet owners with clearer, simpler care.',
+    1: 'Helping every gram earn its place in your pack.',
+    5: 'Making room for your own opinion before the crowd.',
+    3: 'Understanding how people choose their next meal.',
+    'data-viz': 'Exploring the relationship between health and wealth.',
+};
+
 export const WorkCard = ({ w, featured }) => (
     <Link to={`/projects/${w.id}`} className={`work-card${featured ? ' work-card-featured' : ''}`} aria-label={`${w.title} case study`}>
         <div className="work-card-media">
@@ -72,7 +83,9 @@ export const WorkCard = ({ w, featured }) => (
                 <span className="work-card-status">{w.status}</span>
                 <span className="work-card-meta">{w.role} · {w.year}</span>
             </div>
+            <span className="work-card-category">{w.tags[0]}</span>
             <h2 className="work-card-title">{w.title}</h2>
+            <p className="work-card-premise">{PREMISES[w.id]}</p>
             <p className="work-card-desc">{w.desc}</p>
             <div className="work-card-foot">
                 <div className="work-card-tags">

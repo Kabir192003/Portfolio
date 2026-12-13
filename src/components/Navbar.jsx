@@ -4,10 +4,9 @@ import LogoMark from './LogoMark';
 
 const LINKS = [
     { to: '/projects', label: 'Work' },
-    { to: '/msc', label: 'Studio' },
+    { to: '/for-recruiters', label: 'Recruiters' },
+    { to: '/for-hiring-managers', label: 'Hiring managers' },
     { to: '/about', label: 'About' },
-    { to: '/experience', label: 'Experience' },
-    { to: '/education', label: 'Education' },
 ];
 
 const Navbar = () => {
@@ -127,7 +126,7 @@ const styles = {
     links: {
         display: 'flex',
         alignItems: 'center',
-        gap: '2.25rem',
+        gap: '1.4rem',
     },
     link: {
         fontFamily: 'var(--font-mono)',

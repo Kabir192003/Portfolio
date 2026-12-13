@@ -5,11 +5,11 @@ import { WORKS, WorkCard as Card } from '../components/WorkCard';
 
 const INK = '#141414';
 const PAPER = '#f2f0ea';
-const RULE = '#2e2bef';
+const RULE = 'var(--accent-color)';
 const MUTED = '#3a3833';
-const FAINT = '#8a8578';
+const FAINT = '#6b6355';
 const MONO = "'JetBrains Mono', monospace";
-const ANTON = "'Anton', sans-serif";
+const ANTON = "'Bricolage Grotesque', sans-serif";
 
 // kind drives the filter row: build = designed and built by me, client = client work,
 // research = research-led, data = data and visualisation.
@@ -50,12 +50,12 @@ const Projects = () => {
             </header>
 
             <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '0 clamp(1.25rem,3vw,3rem)' }}>
-                <div className="work-filters" role="tablist" aria-label="Filter case studies">
+                <div className="work-filters" role="group" aria-label="Filter case studies">
                     {FILTERS.map((f) => {
                         const count = f.key === 'all' ? WORKS.length : WORKS.filter((w) => w.kinds.includes(f.key)).length;
                         const on = filter === f.key;
                         return (
-                            <button key={f.key} role="tab" aria-selected={on} onClick={() => setFilter(f.key)} className={on ? 'on' : ''}>
+                            <button key={f.key} aria-pressed={on} onClick={() => setFilter(f.key)} className={on ? 'on' : ''}>
                                 {f.label} <span>{String(count).padStart(2, '0')}</span>
                             </button>
                         );
