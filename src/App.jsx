@@ -1,5 +1,5 @@
 import React from 'react';
-import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { HashRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 
 // Components
@@ -55,8 +55,9 @@ const AnimatedRoutes = () => {
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="projects" element={<Projects />} />
-          <Route path="for-recruiters" element={<AudienceOverview audience="recruiters" />} />
-          <Route path="for-hiring-managers" element={<AudienceOverview audience="hiring-managers" />} />
+          <Route path="speedrun" element={<AudienceOverview />} />
+          <Route path="for-recruiters" element={<Navigate to="/speedrun?view=recruiter" replace />} />
+          <Route path="for-hiring-managers" element={<Navigate to="/speedrun?view=hiring-manager" replace />} />
           <Route path="projects/1" element={<Project1 />} />
           <Route path="projects/2" element={<Project2 />} />
           <Route path="projects/3" element={<Project3 />} />

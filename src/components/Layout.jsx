@@ -8,6 +8,7 @@ import CustomCursor from './CustomCursor';
 const BASE_TITLE = 'Kabir Sharma · Product Designer & Design Engineer';
 const PAGE_TITLES = {
     '/projects': 'Work',
+    '/speedrun': 'Speedrun',
     '/for-recruiters': 'For recruiters',
     '/for-hiring-managers': 'For hiring managers',
     '/projects/settld': 'Settld case study',

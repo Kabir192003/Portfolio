@@ -152,8 +152,7 @@ const Home = () => {
                     <motion.p custom={0} variants={fade} initial="hidden" animate="visible" className="home-visa">
                         <span className="home-visa-tick" aria-hidden="true">✓</span>
                         <strong>Stamp 1G</strong>
-                        <span className="home-visa-sep" aria-hidden="true" />
-                        Eligible to work in Ireland, no visa sponsorship needed
+                        <span>Work eligible in Ireland · No sponsorship needed</span>
                     </motion.p>
                     <motion.p custom={0} variants={fade} initial="hidden" animate="visible" className="home-eyebrow">
                         Kabir Sharma <span>·</span> Product Designer &amp; Design Engineer <span>·</span> Dublin
@@ -164,15 +163,11 @@ const Home = () => {
                     <motion.p custom={2} variants={fade} initial="hidden" animate="visible" className="home-lede">
                         Product designer and engineer working at the intersection of human experience, technology and research.
                     </motion.p>
-                    <p className="home-current">Currently Product Design Engineer at Cimelium · ADAPT, Trinity College Dublin.</p>
                     <motion.div custom={3} variants={fade} initial="hidden" animate="visible" className="home-ctas">
                         <a href="#work" onClick={scrollToWork} className="home-btn home-btn-solid">See the work ↓</a>
                         <a href="./Kabir_Sharma_CV.pdf" target="_blank" rel="noreferrer" className="home-btn">Download CV</a>
                         <a href="mailto:kabiroscope@gmail.com" className="home-mail">kabiroscope@gmail.com</a>
                     </motion.div>
-                    <motion.p custom={4} variants={fade} initial="hidden" animate="visible" className="home-status">
-                        <span className="home-dot" /> Open to product designer and design engineer roles in Dublin or remote
-                    </motion.p>
                 </div>
 
                 <div className="home-photo">
@@ -271,9 +266,9 @@ const Home = () => {
 
             <style>{`
                 .home-hero { overflow-x: clip; max-width: 1320px; margin: 0 auto; padding: clamp(3rem, 7vw, 6rem) clamp(1.25rem, 3vw, 3rem) clamp(3rem, 6vw, 5rem); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: center; }
-                .home-visa { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0.55rem; margin: 0 0 1.8rem; padding: 0.55rem 1rem 0.55rem 0.55rem; border: 1px solid rgba(125,255,176,0.55); background: rgba(125,255,176,0.08); border-radius: 999px; font-family: ${MONO}; font-size: 0.76rem; letter-spacing: 0.03em; color: #e9fff1; line-height: 1.4; }
-                .home-visa strong { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #7dffb0; }
-                .home-visa-tick { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #7dffb0; color: ${NIGHT}; font-size: 0.75rem; font-weight: 700; }
+                .home-visa { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 0.35rem 0.6rem; margin: 0 0 1.8rem; padding: 0; border: 0; background: transparent; font-family: ${MONO}; font-size: 0.68rem; letter-spacing: 0.01em; color: #c9c8d4; line-height: 1.6; }
+                .home-visa strong { font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #b7d3bf; }
+                .home-visa-tick { flex: none; color: #b7d3bf; font-size: 0.75rem; }
                 .home-visa-sep { width: 1px; height: 14px; background: rgba(125,255,176,0.45); }
                 .home-hero-text > .home-visa { max-width: none; }
                 .home-eyebrow { font-family: ${MONO}; font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: ${MUTED}; margin: 0 0 1.6rem; }

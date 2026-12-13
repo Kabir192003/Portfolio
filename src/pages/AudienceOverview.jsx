@@ -1,5 +1,4 @@
-import { Link } from 'react-router-dom';
-import ExperienceNav from '../components/ExperienceNav';
+import { Link, useSearchParams } from 'react-router-dom';
 
 const PROJECTS = [
     { title: 'StyleBook AI', to: '/projects/6', category: 'AI · Design systems · Leadership', text: 'Led a team of four from research with 200+ designers to a live product and published Figma plugin. AI drafts the system; code verifies contrast; the person stays in control.' },
@@ -8,8 +7,9 @@ const PROJECTS = [
     { title: 'Work Hive', to: '/projects/2', category: 'Collaboration · Visual design · Backend', text: 'Worked in a team of five on a hiring platform with job-specific colleague endorsements. Contributed visual design and backend work across 18 screens on an IBM Carbon foundation.' },
 ];
 
-export default function AudienceOverview({ audience }) {
-    const recruiter = audience === 'recruiters';
+export default function AudienceOverview() {
+    const [searchParams] = useSearchParams();
+    const recruiter = searchParams.get('view') !== 'hiring-manager';
     const capabilities = recruiter ? [
         ['Design', 'Product and interaction design, Figma, design systems, prototyping and accessibility.'],
         ['Engineering', 'React, TypeScript, JavaScript, Python, FastAPI, Supabase and SQL.'],
@@ -24,12 +24,19 @@ export default function AudienceOverview({ audience }) {
 
     return (
         <div className="container section audience-page">
-            <ExperienceNav />
             <header>
-                <p className="eyebrow">The quick overview</p>
-                <h1>{recruiter ? 'For recruiters' : 'For hiring managers'}</h1>
-                <p className="audience-intro">{recruiter ? 'Role fit, experience and the practical details.' : 'What I bring to a team, with the work behind it.'}</p>
+                <p className="eyebrow">Speedrun · 60 seconds</p>
+                <h1>The 60-second version.</h1>
+                <p className="audience-intro">Design, engineering, research and AI. Choose what you want to know first.</p>
             </header>
+            <nav className="speedrun-views" aria-label="Choose your Speedrun view">
+                <Link to="/speedrun?view=recruiter" aria-current={recruiter ? 'page' : undefined}>
+                    <strong>For recruiters</strong><span>Role fit and essentials</span>
+                </Link>
+                <Link to="/speedrun?view=hiring-manager" aria-current={!recruiter ? 'page' : undefined}>
+                    <strong>For hiring managers</strong><span>Ownership, impact and how I work</span>
+                </Link>
+            </nav>
             {recruiter ? (
                 <section aria-labelledby="essentials-title">
                     <h2 id="essentials-title">The essentials</h2>

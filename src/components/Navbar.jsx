@@ -4,6 +4,7 @@ import LogoMark from './LogoMark';
 
 const LINKS = [
     { to: '/projects', label: 'Projects' },
+    { to: '/speedrun', label: 'Speedrun' },
     { to: '/experience', label: 'Experience' },
     { to: '/about', label: 'About' },
 ];
