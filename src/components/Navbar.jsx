@@ -3,9 +3,8 @@ import { NavLink, useLocation } from 'react-router-dom';
 import LogoMark from './LogoMark';
 
 const LINKS = [
-    { to: '/projects', label: 'Work' },
-    { to: '/for-recruiters', label: 'Recruiters' },
-    { to: '/for-hiring-managers', label: 'Hiring managers' },
+    { to: '/projects', label: 'Projects' },
+    { to: '/experience', label: 'Experience' },
     { to: '/about', label: 'About' },
 ];
 
@@ -108,6 +107,9 @@ const styles = {
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
+        maxWidth: 'none',
+        paddingLeft: 'clamp(1.25rem, 3vw, 4rem)',
+        paddingRight: 'clamp(1.25rem, 3vw, 4rem)',
         paddingTop: '1.1rem',
         paddingBottom: '1.1rem',
     },

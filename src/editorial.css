@@ -13,11 +13,10 @@
 .audience-page h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 2.5rem 0 1.25rem; }
 .audience-page h3 { font-size: 1.25rem; margin-bottom: 0.7rem; }
 .audience-intro { max-width: 65ch; font-size: 1.1rem; line-height: 1.7; }
-.audience-switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 2.5rem 0; border: 1px solid var(--border-strong); }
-.audience-switch a { padding: 1.2rem; font-family: var(--font-mono); font-size: 0.9rem; }
-.audience-switch a + a { border-left: 1px solid var(--border-strong); }
-.audience-switch span { display: block; font-size: 0.72rem; margin-top: 0.5rem; }
-.audience-switch .active { background: var(--accent-color); color: var(--accent-ink); }
+.experience-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; padding-bottom: 1.25rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border); }
+.experience-nav a { padding: 0.7rem 1rem; border: 1px solid var(--border-strong); font-family: var(--font-mono); font-size: 0.8rem; }
+.experience-nav .active { background: var(--accent-color); border-color: var(--accent-color); color: var(--accent-ink); }
+.experience-nav a:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 4px; }
 .audience-page a:focus-visible { outline: 3px solid var(--accent-color); outline-offset: 4px; }
 .audience-facts > div { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(0, 3fr); gap: 1.5rem; border-top: 1px solid var(--border); padding: 1.25rem 0; }
 .audience-facts dt { font-family: var(--font-mono); font-size: 0.8rem; }
@@ -35,5 +34,4 @@
 }
 @media (max-width: 600px) {
   .audience-facts > div, .audience-capabilities, .audience-evidence { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
-  .audience-switch a { padding: 1rem 0.75rem; font-size: 0.8rem; }
 }

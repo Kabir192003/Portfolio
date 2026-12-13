@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import ExperienceNav from '../components/ExperienceNav';
 
 const Experience = () => {
     const experiences = [
@@ -84,6 +85,7 @@ const Experience = () => {
             transition={{ duration: 0.6 }}
             className="container section experience-page"
         >
+            <ExperienceNav />
             <h1 style={styles.pageTitle}>Work Experience</h1>
             <p style={styles.intro}>Product Designer & Design Engineer: I design intuitive, research-driven products, and I have the technical ability to bring them to life. Based in Dublin on a Stamp 1G, so no sponsorship is needed.</p>
 

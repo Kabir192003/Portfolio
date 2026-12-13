@@ -1,4 +1,5 @@
-import { Link, NavLink } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import ExperienceNav from '../components/ExperienceNav';
 
 const PROJECTS = [
     { title: 'StyleBook AI', to: '/projects/6', category: 'AI · Design systems · Leadership', text: 'Led a team of four from research with 200+ designers to a live product and published Figma plugin. AI drafts the system; code verifies contrast; the person stays in control.' },
@@ -23,15 +24,12 @@ export default function AudienceOverview({ audience }) {
 
     return (
         <div className="container section audience-page">
+            <ExperienceNav />
             <header>
                 <p className="eyebrow">The quick overview</p>
                 <h1>{recruiter ? 'For recruiters' : 'For hiring managers'}</h1>
                 <p className="audience-intro">{recruiter ? 'Role fit, experience and the practical details.' : 'What I bring to a team, with the work behind it.'}</p>
             </header>
-            <nav className="audience-switch" aria-label="Choose your overview">
-                <NavLink to="/for-recruiters">Recruiters <span>Fit and essentials</span></NavLink>
-                <NavLink to="/for-hiring-managers">Hiring managers <span>Ownership and delivery</span></NavLink>
-            </nav>
             {recruiter ? (
                 <section aria-labelledby="essentials-title">
                     <h2 id="essentials-title">The essentials</h2>
