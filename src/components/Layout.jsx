@@ -5,7 +5,7 @@ import Footer from './Footer';
 import { trackDownload } from '../lib/analytics';
 import CustomCursor from './CustomCursor';
 
-const BASE_TITLE = 'Kabir Sharma · Product Designer & Design Engineer';
+const BASE_TITLE = 'Kabir Sharma · Product Designer';
 const PAGE_TITLES = {
     '/projects': 'Work',
     '/speedrun': 'Speedrun',
