@@ -16,9 +16,9 @@ import Project5 from './pages/Project5';
 import Project6 from './pages/Project6';
 import Project7 from './pages/Project7';
 import Project8 from './pages/Project8';
+import ProjectResearch from './pages/ProjectResearch';
 import Experience from './pages/Experience';
 import Education from './pages/Education';
-import Research from './pages/Research';
 import Contact from './pages/Contact';
 import About from './pages/About';
 import Msc from './pages/Msc';
@@ -66,13 +66,14 @@ const AnimatedRoutes = () => {
           <Route path="projects/6" element={<Project6 />} />
           <Route path="projects/pawfect" element={<Project7 />} />
           <Route path="projects/settld" element={<Project8 />} />
+          <Route path="projects/vr-research" element={<ProjectResearch />} />
           <Route path="msc" element={<Msc />} />
           <Route path="msc/:slug" element={<MscProject />} />
           <Route path="photography" element={<Project4 />} />
           <Route path="about" element={<About />} />
           <Route path="experience" element={<Experience />} />
           <Route path="education" element={<Education />} />
-          <Route path="research" element={<Research />} />
+          <Route path="research" element={<Navigate to="/projects/vr-research" replace />} />
           <Route path="contact" element={<Contact />} />
           <Route path="stats" element={<Stats />} />
         </Route>

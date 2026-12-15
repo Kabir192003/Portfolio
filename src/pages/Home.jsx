@@ -37,7 +37,7 @@ const CAPABILITIES = [
 ];
 
 const FEATURED_ID = 2;
-const SELECTED_IDS = ['settld', 6, 'pawfect', 1];
+const SELECTED_IDS = ['vr-research', 'settld', 6, 'pawfect'];
 
 const fade = {
     hidden: { opacity: 0, y: 14 },
@@ -161,7 +161,7 @@ const Home = () => {
                         Curiosity drives me.<br />Design gives it direction.<br /><em>Engineering makes it real.</em>
                     </motion.h1>
                     <motion.p custom={2} variants={fade} initial="hidden" animate="visible" className="home-lede">
-                        Product designer and engineer working at the intersection of human experience, technology and research.
+                        Product designer working at the intersection of human experience, research and technology.
                     </motion.p>
                     <motion.div custom={3} variants={fade} initial="hidden" animate="visible" className="home-ctas">
                         <a href="#work" onClick={scrollToWork} className="home-btn home-btn-solid">See the work ↓</a>

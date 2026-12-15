@@ -12,6 +12,7 @@ const PAGE_TITLES = {
     '/for-recruiters': 'For recruiters',
     '/for-hiring-managers': 'For hiring managers',
     '/projects/settld': 'Settld case study',
+    '/projects/vr-research': 'Immersive Media Study, IBM-mentored research',
     '/projects/6': 'StyleBook AI case study',
     '/projects/pawfect': 'PawFect case study',
     '/projects/2': 'Work Hive case study',

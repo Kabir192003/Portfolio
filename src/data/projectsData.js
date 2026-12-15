@@ -1421,6 +1421,133 @@ export const projectsData = {
 
         heroImage: `./pawfect/pf-cover.jpg`
     },
+    projectResearch: {
+        title: `Immersive Media Study`,
+        tagline: `An IBM-mentored study with 22 people: what changes, psychologically, when a virtual world lets you act instead of only watch.`,
+        category: `UX Research · IBM Mentorship · M.Sc. Research`,
+        v2: {
+            preview: { image: `./research/vr-hero.svg` },
+            process: [
+                { title: `Find the gap`, text: `Reviewed the literature: interactivity drives immersion, but its cost was unmeasured.` },
+                { title: `Frame the questions`, text: `Three research questions, the last one asking what designers should do.` },
+                { title: `Design the study`, text: `Same people in both conditions, order balanced, ethics approved.` },
+                { title: `Build the instrument`, text: `A 16-item questionnaire, piloted with three people and reworded.` },
+                { title: `Run 22 sessions`, text: `One to one, about 28 minutes each, on a Meta Quest 3.` },
+                { title: `Analyse and translate`, text: `Paired tests, effect sizes, per-person counts, then design observations.` }
+            ],
+            overview: {
+                summary: `My M.Sc. research paper at Trinity College Dublin, completed through the IBM Mentorship Programme. I was one of a small group of students selected for the programme, which paired me with Luna, a UX researcher at IBM. The study asks a question every product team faces in some form: when you give people more control, what do you gain, and what does it cost them? I tested it in VR, where the difference between watching and acting is starkest, with 22 people who each tried both.`,
+                problem: `Research shows interactivity is the strongest driver of immersion, but not what it costs. Does the extra mental effort undermine the experience? Designers choosing between passive and interactive experiences had little evidence either way.`,
+                role: `Solo researcher. I framed the questions, designed the study and questionnaire, wrote the ethics application, recruited and ran all 22 sessions, and did the analysis and write-up.`,
+                team: `Mentored by Luna, UX Researcher at IBM. Supervised by Carol O'Sullivan, Trinity College Dublin. Gareth, course director, M.Sc. Interactive Digital Media.`,
+                timeline: `2025 to 2026 · Paper submitted May 2026`,
+                collab: `Selection for the IBM Mentorship Programme gave me an industry researcher alongside my academic supervisor, and the two shaped the work in different ways. Carol, my supervisor, guided the academic rigour: the design, the analysis and the writing. Luna brought the industry guidance. Her questions were about what a practitioner could do with each result, which pushed me to turn statistics into design observations a team could act on. Gareth, our course director, was always available to talk through questions along the way.`,
+                stats: [
+                    { value: `22`, label: `Participants, each in both conditions` },
+                    { value: `16`, label: `Item questionnaire I designed and piloted` },
+                    { value: `19 / 22`, label: `Rated the experience higher when they could act` },
+                    { value: `4`, label: `Design observations for practitioners` }
+                ]
+            },
+            discovery: {
+                title: `Interactivity was known to help. Nobody had measured what it costs.`,
+                intro: `I started from the literature, looking for the question designers actually face rather than the one that is easiest to study. Three recent papers framed the gap.`,
+                findings: [
+                    { title: `Interactivity drives immersion`, text: `A 2024 review of presence, flow, immersion and narrative research found interactivity was the most consistent driver across all four traditions.`, ledTo: `RQ1: how does interactivity relate to presence and immersion?` },
+                    { title: `But effort has an emotional cost`, text: `A 2025 mixed reality study found higher cognitive load made tasks take 49% longer and raised anxiety and frustration.`, ledTo: `RQ2: does interactivity raise cognitive load, and does that hurt the experience?` },
+                    { title: `And the felt experience is under-studied`, text: `A 2025 review of 86 AR experience papers found usability and load are tested often, while emotional and immersive experience is rarely measured.`, ledTo: `RQ3: what can designers take from the difference?` }
+                ],
+                note: `Sources: Ahn et al. (2024), Wang et al. (2025), Hughes and Karwowski (2025), as cited in the paper.`
+            },
+            decisionsTitle: `The research decisions that made the results trustworthy`,
+            decisions: [
+                {
+                    image: `./research/vr-design.svg`, wide: true,
+                    title: `Test the same people in both conditions`,
+                    short: `Each person is their own comparison, which matters with 22 people.`,
+                    considered: `Two separate groups, one per condition, which is simpler to run.`,
+                    chose: `A within-subjects design: all 22 people tried both conditions in one session and answered the same questionnaire after each.`,
+                    why: `People differ widely in how they respond to VR: prior headset use, spatial ease, baseline anxiety. With only 22 people, two groups could differ by chance more than the conditions do. Comparing each person with themselves removes most of that noise.`
+                },
+                {
+                    title: `Balance the order, then check it`,
+                    short: `12 people watched first, 10 acted first, and order made no difference.`,
+                    considered: `Running every session in the same order, passive then interactive.`,
+                    chose: `Counterbalanced the order, then tested whether it mattered before pooling the data.`,
+                    why: `If everyone acted second, any gain could just be warming up to the headset. With the order balanced, the order-effect check found no significant difference on any composite (p from .39 to .60), so all 22 could be analysed together.`,
+                    points: [{ k: `Watched first`, v: `12 people` }, { k: `Acted first`, v: `10 people` }, { k: `Order effect`, v: `None significant` }]
+                },
+                {
+                    title: `Write one short questionnaire, not four long ones`,
+                    short: `16 items in under five minutes, so people answered while the memory was fresh.`,
+                    considered: `Established instruments back to back: a presence questionnaire, the System Usability Scale and NASA-TLX.`,
+                    chose: `A purpose-built 16-item questionnaire in four sections (cognitive load, usability, comfort and presence, overall experience), drawing on those frameworks. Two items reverse-scored to catch people agreeing by habit. Piloted with three people, then reworded.`,
+                    why: `Four full questionnaires after each condition would take longer than the VR itself, and fatigue would blur the answers. The trade-off is that scores can't be compared with published benchmarks, which I state in the limits.`
+                },
+                {
+                    title: `Recruit the public, not VR enthusiasts`,
+                    short: `14 of 22 had never used a headset, so results apply to ordinary users.`,
+                    considered: `Students from a technology course, who would be quick to recruit and comfortable in VR.`,
+                    chose: `General public participants through personal networks, a university pool and community boards, with no experience required.`,
+                    why: `Most people who will meet immersive experiences are not specialists. Enthusiasts react differently, so a design observation drawn from them may not hold for everyone else.`
+                },
+                {
+                    title: `Report what didn't move, not just what did`,
+                    short: `Effect sizes and person-by-person counts, including the people who went the other way.`,
+                    considered: `Reporting the significant results and stopping there.`,
+                    chose: `Effect sizes for every measure, item-level results, and how many people scored higher, the same or lower in each.`,
+                    why: `A p-value says a difference exists, not how big or how consistent it is. Showing that realism didn't change, and that 5 people found the interactive version less comfortable, is what makes the rest believable.`
+                }
+            ],
+            iterationsTitle: `How the work sharpened`,
+            iterations: [
+                {
+                    title: `The questionnaire, piloted`,
+                    feedback: `Three people outside the sample completed the draft questionnaire twice and gave written feedback on how clear each item was.`,
+                    change: `I reworded the items they found unclear before any real session, so participants were rating their experience, not puzzling over the wording.`
+                },
+                {
+                    title: `The analysis, made more honest`,
+                    feedback: `An early draft leaned on a "flow" score and read every result as a large, uniform win for interactivity.`,
+                    change: `The final paper drops flow, which a short questionnaire can't measure directly, reports effect sizes calculated on each person's change, and says plainly where the advantage was partial: clearest on overall experience and effort, weakest on comfort and presence.`
+                },
+                {
+                    title: `From statistics to something a designer can use`,
+                    feedback: `Luna's industry guidance kept coming back to one question: what would a practitioner do differently because of this result?`,
+                    change: `I rewrote the discussion around design observations, each tied to a specific result, such as calibrating mental demand rather than minimising it, and investing in agency before visual fidelity.`
+                }
+            ],
+            final: {
+                title: `What the study found`,
+                note: `All figures from the paper's tables. N = 22, 7-point scale where 4 is neutral.`,
+                screens: [
+                    { image: `./research/vr-results.svg`, title: `Better on every measure when people could act`, note: `Overall experience rose most (3.79 to 4.69). Mental effort rose too but stayed below neutral, so the extra demand read as engagement rather than strain.` },
+                    { image: `./research/vr-items.svg`, title: `Agency mattered more than realism`, note: `Feeling in control and knowing what to do rose sharply. Realism barely changed. "I felt overwhelmed" rose least of all the effort items.` },
+                    { image: `./research/vr-consistency.svg`, title: `Consistent, but not universal`, note: `19 of 22 people rated the overall experience higher when acting. Comfort and presence was the least consistent, and I report that.` }
+                ]
+            },
+            outcomes: {
+                title: `Four observations for designers`,
+                results: [
+                    `Calibrate effort, don't minimise it. Purposeful demand made the experience better; confusing demand would not.`,
+                    `Invest in agency before visual fidelity. Control and clarity moved scores; realism did not.`,
+                    `There is a middle ground. Small responsive touches between fully passive and fully interactive may give much of the benefit at lower cost.`,
+                    `Design for the people who go the other way. A few found interaction less comfortable, so offer a calmer path.`
+                ],
+                limitations: [
+                    `22 people from a convenience sample: findings are indicative, not general.`,
+                    `The questionnaire was built for this study, so scores can't be compared with published benchmarks.`,
+                    `The interactive session was longer and visually different, so results describe that experience as a whole, not interactivity alone.`
+                ],
+                next: [
+                    `Replicate with 60 to 80 people, enough to compare first-time and experienced users.`,
+                    `Add behavioural or physiological measures alongside self-report.`,
+                    `Match session length across conditions to isolate interactivity.`
+                ],
+                reflection: `The lesson I carry into product work goes beyond VR: giving people control costs them some effort, and that effort is usually worth it when it's the right kind. Doing this alongside an IBM researcher taught me the other half of research, which is making sure every finding ends in a decision someone can make.`
+            }
+        }
+    },
     project8: {
         title: `Settld`,
         v2: {

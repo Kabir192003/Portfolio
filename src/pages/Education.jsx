@@ -11,7 +11,7 @@ const Education = () => {
             period: 'Sep 2025 to Sep 2026',
             description: 'Design-focused coursework in user experience, interaction design, web accessibility (WCAG), visual design, interactive storytelling, and prototyping, complemented by full-stack development and immersive technologies.',
             topics: ['User experience', 'Interaction design', 'Web accessibility (WCAG)', 'Visual design', 'Prototyping', 'Interactive storytelling', 'User-centred design', 'Immersive experiences (AR/VR)'],
-            research: { title: 'Immersive Media and User Perception: The Psychology of Interaction', programme: 'IBM Mentorship Programme', description: 'M.Sc. research paper completed at Trinity College Dublin as part of the IBM Mentorship Programme.' },
+            research: { title: 'Immersive Media and User Perception: The Psychology of Interaction', programme: 'IBM Mentorship Programme', description: 'Selected for the IBM Mentorship Programme and mentored by Luna, a UX researcher at IBM, with Carol O\'Sullivan as my Trinity supervisor. A 22-person study of what changes when people can act in VR rather than only watch.' },
             capstone: { title: 'StyleBook AI', to: '/projects/6', text: 'A written brand brief in, a checked, exportable design system out. I led a team of four on product direction, UX design and technical implementation, and shipped it with a published Figma plugin.' }
         },
         {
@@ -68,6 +68,7 @@ const Education = () => {
                                     <h3 style={{ ...styles.capTitle, textTransform: 'none', lineHeight: 1.25 }}>{edu.research.title}</h3>
                                     <span style={{ ...styles.topic, alignSelf: 'flex-start', marginTop: '0.3rem' }}>{edu.research.programme}</span>
                                     <p style={styles.capText}>{edu.research.description}</p>
+                                    <Link to="/projects/vr-research" style={{ color: 'inherit', textDecoration: 'underline', fontWeight: 700 }}>Read the case study →</Link>
                                 </section>
                             )}
                             {edu.id === 1 && <Link to="/msc" style={{ display: 'inline-block', marginTop: '1rem', color: 'inherit', textDecoration: 'underline' }}>See my studio work from the course →</Link>}

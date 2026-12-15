@@ -12,7 +12,7 @@ const TrekMateLogo = () => (
 const Project1 = () => (
     <CaseStudyTemplate
         project={projectsData.project1}
-        nextProject={{ title: 'Work Hive', to: '/projects/2' }}
+        nextProject={{ title: 'This or That', to: '/projects/5' }}
         logo={<TrekMateLogo />}
     />
 );
