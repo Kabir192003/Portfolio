@@ -12,9 +12,9 @@ export default function AudienceOverview() {
     const recruiter = searchParams.get('view') !== 'hiring-manager';
     const capabilities = recruiter ? [
         ['Design', 'Product and interaction design, Figma, design systems, prototyping and accessibility.'],
-        ['Engineering', 'React, TypeScript, JavaScript, Python, FastAPI, Supabase and SQL.'],
+        ['Technical depth (differentiator)', 'I understand how products are built: React, TypeScript, Python, Supabase and SQL.'],
         ['Research and data', 'User research, usability testing, surveys, product analytics and data visualisation.'],
-        ['AI products', 'AI-assisted workflows, verification, RAG and interfaces that keep people in control.'],
+        ['AI experiences (differentiator)', 'Designing AI-assisted workflows that keep people in control and verify what the AI claims.'],
     ] : [
         ['Start with evidence', 'Use research to define the problem and scope before committing to screens or features.'],
         ['Connect design and code', 'Build reusable systems and working products so implementation constraints inform decisions early.'],
