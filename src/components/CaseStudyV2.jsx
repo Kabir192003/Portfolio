@@ -94,7 +94,6 @@ const CaseStudyV2 = ({ project, nextProject, logo }) => {
                 <div style={{ display: 'flex', gap: '0.8rem', flexWrap: 'wrap', marginBottom: '1.75rem' }}>
                     {project.liveLink && <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="cs2-btn cs2-btn-solid">View live product ↗</a>}
                     {v.links?.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="cs2-btn">{l.label}</a>)}
-                    {project.repoLink && <a href={project.repoLink} target="_blank" rel="noopener noreferrer" className="cs2-btn">View source</a>}
                 </div>
                 {ds && <button type="button" onClick={() => document.getElementById('design-system')?.scrollIntoView({ block: 'start' })} className="cs2-system-marker"><span className="cs2-system-dot" aria-hidden="true" /> Designed using {ds.name} <span aria-hidden="true">↓</span></button>}
                 <Visual {...v.preview} alt={`${project.title} preview`} eager />

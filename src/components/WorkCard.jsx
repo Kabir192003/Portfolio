@@ -14,7 +14,7 @@ export const WORKS = [
         role: 'Solo researcher · mentored by IBM',
         tags: ['UX research', 'IBM Mentorship', 'Experiment design'],
         desc: 'Selected for the IBM Mentorship Programme and mentored by an IBM UX researcher. A study of 22 people trying VR two ways, watching and acting: acting rated higher for 19 of 22, with effort up but below neutral. Ends in four design observations.',
-        img: './research/vr-hero.svg',
+        img: './research/vr-mockup.jpg',
     },
     {
         num: '03', id: 'settld', title: 'Settld', year: '2026', status: 'PUBLIC MVP', kinds: ['build', 'data', 'research'],

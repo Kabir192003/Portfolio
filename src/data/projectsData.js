@@ -788,7 +788,6 @@ export const projectsData = {
         timeline: `Feb to May 2026 first build (team of four) · Nov 2026 redesign`,
         role: `Research, product design and full-stack engineering. Technical lead on the first build, sole designer and engineer on the redesign`,
         liveLink: `https://this-or-that-smoky.vercel.app/home.html`,
-        repoLink: `https://github.com/Kabir192003/CS7025-Voting_App`,
         cover: `./tot2/tot-mockup.jpg`,
         overview: [
             `This or That is a community decision app. You post a two-sided choice you're stuck on ("Lisbon or Porto for a first long weekend?"), other people vote, and you see where the crowd lands. It started as a CS7025 team project at Trinity College Dublin, where I was technical lead on a team of four, and the first version was used by more than 25 beta testers.`,
@@ -1063,7 +1062,6 @@ export const projectsData = {
         timeline: `9 weeks build, 3 weeks research · Summer 2026`,
         role: `Project lead for a team of four: product direction, UX design and technical implementation`,
         liveLink: `https://stylebook.site`,
-        repoLink: `https://github.com/Kabir192003/StyleBookAI`,
         overview: [
             `StyleBook AI takes a plain-language brand description, such as "a calm, premium skincare brand aimed at Gen Z", and returns a complete design system: a colour palette with each colour assigned a role, a heading and body font pairing, a type scale, spacing and radius values, and styling for ten interface components. Every part is editable by hand, and the finished system exports as production code in nine formats or imports straight into Figma as editable components, through a plugin I built and published to the Figma Community.`,
             `It was my idea. I pitched it to a team of four at Trinity College Dublin and led it as project manager and lead engineer: I chose the stack, wrote the architecture and carried out the implementation across the AI pipeline, the token system, the live editor, the export formats, authentication, the database and the Figma plugin. Of 212 commits, 207 are mine. That says a lot about where the building happened and little about where the thinking happened, because two teammates' research and testing shaped several of the decisions I'm proudest of.`,

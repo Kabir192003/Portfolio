@@ -93,9 +93,6 @@ const CaseStudyTemplate = ({ project, nextProject, decisionsNote, decisionsHeadi
                     {project.liveLink && (
                         <a href={project.liveLink} target="_blank" rel="noopener noreferrer" style={{ background: RULE, color: PAPER, fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.04em', padding: '0.85rem 1.5rem', textDecoration: 'none' }}>View live product ↗</a>
                     )}
-                    {project.repoLink && (
-                        <a href={project.repoLink} target="_blank" rel="noopener noreferrer" style={{ border: `1px solid ${INK}`, color: INK, fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.04em', padding: '0.85rem 1.5rem', textDecoration: 'none' }}>View source</a>
-                    )}
                 </div>
             </div>
 

@@ -33,15 +33,6 @@ const Contact = () => {
                             >
                                 LinkedIn
                             </a>
-                            <a
-                                href="https://github.com/Kabir192003"
-                                style={{ ...styles.link, marginTop: '0.5rem' }}
-                                className="contact-link"
-                                target="_blank"
-                                rel="noreferrer"
-                            >
-                                GitHub
-                            </a>
                         </div>
                         <div style={styles.contactItem}>
                             <span style={styles.label}>CV</span>

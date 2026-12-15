@@ -26,7 +26,6 @@ const Footer = () => {
                     >
                         LinkedIn
                     </a>
-                    <a href="https://github.com/Kabir192003" style={styles.link} target="_blank" rel="noreferrer">GitHub</a>
                     <span style={styles.copyright}>© {new Date().getFullYear()}</span>
                 </div>
             </div>
