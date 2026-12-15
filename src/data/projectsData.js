@@ -6,6 +6,14 @@ export const projectsData = {
         title: `Trek Mate`,
         v2: {
             preview: { image: `./trekmate-v3/tm3-hero.jpg` },
+            process: [
+                { title: `Frame the job`, text: `Decide what to carry, not just what to buy.` },
+                { title: `Competitor gap`, text: `Stores sell single items; pack apps sell nothing.` },
+                { title: `Data model`, text: `Measured weights and like-for-like attributes.` },
+                { title: `Design system`, text: `A field-instrument look, checked for WCAG AA.` },
+                { title: `Calm the planner`, text: `Show the three swaps worth making.` },
+                { title: `Test end to end`, text: `Scripted run from swap to checkout.` }
+            ],
             overview: {
                 summary: `Trek Mate is an outdoor gear store for people who plan trips around weight. Its centre is the Pack Planner: set the trip, add gear from the store or what you already own, and see your base weight live, what's missing for those conditions, and which lighter swaps are worth making, ranked by what each gram saved costs you.`,
                 problem: `Hikers plan in one tool and shop in another. Pack apps add up weights but sell nothing; stores sell one product at a time and quote the maker's weight. "Is this lighter tent worth it for my pack?" gets worked out in a spreadsheet.`,
@@ -230,96 +238,139 @@ export const projectsData = {
                 ]
             },
             overview: {
-                summary: `Work Hive is a hiring platform built on proof. Candidates search and apply as usual, but every application can carry a short, named endorsement from someone who actually worked with them, written for that specific job. It moves the strongest hiring signal, a colleague who will vouch for you, from the end of the process to the front.`,
+                summary: `Work Hive is a hiring platform built on proof. Candidates search and apply as usual, but every application can carry a short, named endorsement from someone who actually worked with them, written for that specific job. As a team of five we took it from research to a working product. I set the visual direction on IBM Carbon's foundations, designed the screens and built the backend.`,
                 problem: `Recruiters skim self-reported resumes they find hard to trust. The proof they do trust, a reference, usually arrives at the very end, for finalists only, after most decisions are made.`,
-                role: `Visual design direction, adapting IBM Carbon for Work Hive, and backend development: Supabase schema, Row Level Security, auth and resume storage.`,
+                role: `Visual design direction and screen design on IBM Carbon foundations, plus the backend: Supabase schema, Row Level Security, auth and resume storage.`,
                 team: `Team of five.`,
-                timeline: `2026 · prototype first, then a production build`,
+                timeline: `2025 to 2026 · wireframes, high fidelity, then a production build`,
+                collab: `We researched and mapped the candidate journey together, then took the product through three fidelity stages, wireframes, high fidelity and a working build, walking every flow before moving on. Because I owned both the visual language and the data underneath it, design choices and what the backend could support were settled in the same conversation rather than handed over.`,
                 stats: [
-                    { value: `18`, label: `Screens on a real, persisted backend` },
-                    { value: `20`, label: `Database tables, every one RLS-protected` },
-                    { value: `100 / 111`, label: `Companies and jobs in a real database` }
+                    { value: `3`, label: `Fidelity stages: wireframe, high fidelity, production` },
+                    { value: `18`, label: `Screens designed on IBM Carbon foundations` },
+                    { value: `20`, label: `Database tables protected by Row Level Security` }
                 ]
             },
+            process: [
+                { title: `Research`, text: `Compared job boards, LinkedIn and reference checks: when does real proof appear?` },
+                { title: `Personas and journey`, text: `A job seeker and a recruiter; the candidate journey mapped in FigJam to find the low point.` },
+                { title: `Wireframes`, text: `Low-fidelity layouts for search, network and cost of living.` },
+                { title: `High fidelity`, text: `A first visual pass with the amber brand, walked flow by flow.` },
+                { title: `Carbon foundations`, text: `Production design on Carbon's grid, type and patterns, adapted to Work Hive.` },
+                { title: `Build and test`, text: `18 screens on a real backend; flows and data privacy tested.` }
+            ],
             discovery: {
-                title: `Every channel asks candidates to describe themselves`,
-                intro: `We compared job boards, LinkedIn and employer-side reference checks by one question: when does real proof appear, and who controls it?`,
+                title: `We mapped where confidence drops`,
+                intro: `We compared how job boards, LinkedIn and employer reference checks handle proof, then turned what we learned into two personas and a candidate journey map. The map made the problem visible: confidence drops at the moment of applying, exactly where proof is missing.`,
+                visuals: [
+                    { image: `./workhive/journey-map.svg`, caption: `Candidate journey map, redrawn from our FigJam board. The application stage is the low point.` },
+                    { image: `./workhive/personas.svg`, caption: `Two personas: the person applying and the person deciding.` }
+                ],
                 findings: [
-                    { title: `Resumes are claims`, text: `Job boards collect resumes and cover letters: self-description that recruiters skim and discount.`, ledTo: `Every place the interface asks for a claim, it also offers a way to show proof.` },
-                    { title: `Social proof is weak at the moment of applying`, text: `LinkedIn skill endorsements are one-click ticks; recommendations are written once, for no particular role, and sit on a profile, not an application.`, ledTo: `Endorsements requested for a specific job, and attached to that application.` },
-                    { title: `References arrive last`, text: `Reference-check tools run at the end, for finalists only, so most candidates never get to use their strongest signal.`, ledTo: `Proof that travels with every application from the first click.` }
+                    { title: `"Will my application even be noticed?"`, text: `The low point of the journey. Candidates apply into silence with nothing but self-reported claims, while recruiters like Emma struggle to trust unverified profiles.`, ledTo: `Endorsements requested for the specific job and attached to the application.` },
+                    { title: `"Is this company good? Is the salary fair?"`, text: `At the consideration stage, people compare roles using ratings and salary data they can't verify.`, ledTo: `Ratings labelled by their source, shown with their distribution, and salary insights.` },
+                    { title: `"Is this the right move for my life?"`, text: `The final decision depends on money and relocation as much as on the role itself.`, ledTo: `Cost of living and relocation tools that lead with the candidate's own currency.` }
                 ]
             },
-            decisionsTitle: `Designing proof people can trust`,
+            decisionsTitle: `The decisions that shaped Work Hive`,
             decisions: [
+                {
+                    image: `./workhive/search.jpg`,
+                    title: `Build on IBM Carbon, not from scratch`,
+                    short: `Enterprise patterns for a data-dense product, adapted to our brand.`,
+                    considered: `Design every pattern ourselves, use a consumer UI kit, or build on an enterprise design system.`,
+                    chose: `IBM Carbon's foundations: its grid, type hierarchy and patterns for navigation, filters, forms and data tables, adapted with an amber accent, charcoal navigation and our own endorsement and match components.`,
+                    why: `A hiring platform behaves like enterprise software: dense information, many filters, repeated actions and forms that must feel predictable. Carbon's patterns are proven for exactly that and built with accessibility in mind, which let us spend our design time on what was genuinely new: the endorsement experience.`
+                },
                 {
                     image: `./workhive/apply.jpg`,
                     title: `Endorsements scoped to the job`,
+                    short: `Proof travels with the application, from the first click.`,
                     considered: `Generic recommendations on a profile, or endorsements requested for a specific role and company.`,
                     chose: `An endorsement is requested from the job itself or during Apply; the endorser sees exactly what they're vouching for and states how they know the candidate.`,
-                    why: `A hiring team reads proof in context, for this role, instead of a compliment written years ago for no job in particular.`
+                    why: `It answers the journey's low point directly. A hiring team reads proof in context, for this role, instead of a compliment written years ago for no job in particular.`
                 },
                 {
                     image: `./workhive/ratings.jpg`,
                     title: `Ratings that say who gave them`,
-                    considered: `One star average per company, or scores labelled by source with their distribution.`,
-                    chose: `Every score is labelled as verified employee reviews or aggregated public sources, and shown with its distribution.`,
-                    why: `A 4.71 means little without knowing where it came from. Labelling the source lets candidates weigh it.`
+                    short: `Every score labelled by its source, with its distribution.`,
+                    considered: `One star average per company, or scores labelled by source.`,
+                    chose: `Each score is labelled as verified employee reviews or aggregated public sources, and shown with its distribution and the number of reviews.`,
+                    why: `A 4.71 means little without knowing where it came from. Labelling the source lets candidates decide how much to trust it.`
                 },
                 {
                     image: `./workhive/cost.jpg`,
                     title: `Money questions come first`,
-                    considered: `Salary as a form field, or currency as the first control.`,
+                    short: `Currency is the first control, not a buried setting.`,
+                    considered: `Salary as one more form field, or the candidate's currency as the first control.`,
                     chose: `Salary, cost of living and relocation lead with the candidate's currency and answer the real question: what salary would match my current life in the new city?`,
-                    why: `A move is a financial decision before it is a career one.`
-                },
-                {
-                    image: `./workhive/profile.jpg`,
-                    title: `Trust enforced in the database`,
-                    considered: `Hide private data in the interface, or isolate it where it lives.`,
-                    chose: `Row Level Security on all 20 tables, with public reference data split from private per-account data, written before any frontend.`,
-                    why: `A platform that holds applications, resumes and messages has to earn trust in its architecture, not by hiding a button.`
+                    why: `A move is a financial decision before it is a career one, so the tool starts with the number people actually need.`
                 }
             ],
-            iterationsTitle: `From prototype to a product that behaves like one`,
+            iterationsTitle: `Wireframe, high fidelity, production`,
             iterations: [
-                { title: `The prototype found the gaps cheaply`, feedback: `Walking every path as a candidate surfaced dead-end applies, ratings that ignored the selected company, and a network a new user couldn't grow.`, change: `Each became a requirement for the production build before any backend was written.` },
-                { image: `./workhive/connections.jpg`, title: `A new account was stuck`, feedback: `Endorsements depend on connections, so a brand-new account with none couldn't use the core loop.`, change: `An Add connection flow (suggested people on the platform, or someone added by hand) so the loop works for every account, not only a seeded demo user.` },
-                { title: `A security claim, tested`, feedback: `RLS policies are easy to get subtly wrong: a missing check can let a policy read correctly but write anywhere.`, change: `I signed up a second account and queried the API directly. The schema only counted as done once another person's applications, messages and profile came back empty.` },
-                { title: `A seed file too large to load`, feedback: `The first generated seed (278 KB) failed midway in the Supabase SQL editor with an unhelpful parser error.`, change: `Split it by table and removed duplicated arrays, which fixed reliability and shrank the file.` }
+                {
+                    images: [{ src: `./workhive/wf-search.jpg`, label: `Wireframe` }, { src: `./workhive/hifi-search.jpg`, label: `High fidelity` }, { src: `./workhive/search.jpg`, label: `Production`, tone: `after` }],
+                    title: `Search: from placeholder cards to a clear decision`,
+                    feedback: `Early cards held placeholder text and three equal buttons, and matching was a single on/off toggle.`,
+                    change: `Production cards lead with role, company and freshness, show match strength and how many people can endorse you, and make Get Endorsed the one primary action. "Get Vouched" became the plainer "Get Endorsed", and matching became a set of clear toggles for salary, profile, experience and skills.`
+                },
+                {
+                    images: [{ src: `./workhive/wf-network.jpg`, label: `Wireframe` }, { src: `./workhive/hifi-network.jpg`, label: `High fidelity` }, { src: `./workhive/connections.jpg`, label: `Production`, tone: `after` }],
+                    title: `From a network map to an explained match`,
+                    feedback: `The bubble map of companies was eye-catching, but it showed a match percentage without saying why the match was good.`,
+                    change: `Production shows the match with a plain-language reason (people in your network who worked there), gauges for skills, experience and salary, and the same three actions as search.`
+                },
+                {
+                    images: [{ src: `./workhive/wf-cost.jpg`, label: `Wireframe` }, { src: `./workhive/hifi-cost.jpg`, label: `High fidelity` }, { src: `./workhive/cost.jpg`, label: `Production`, tone: `after` }],
+                    title: `Cost of living: from a form to an answer`,
+                    feedback: `The first versions asked for six inputs before showing anything useful.`,
+                    change: `Production compares two cities side by side, currency first, with summary tiles that answer the real question and a category table underneath.`
+                },
+                {
+                    title: `A new account was stuck`,
+                    feedback: `Endorsements depend on connections, so a brand-new account with none couldn't use the core loop at all.`,
+                    change: `We added an Add connection flow, with suggested people on the platform or someone added by hand, so the loop works for every new user, not only a seeded demo account.`
+                },
+                {
+                    title: `A privacy claim, tested`,
+                    feedback: `Access rules are easy to get subtly wrong, and the interface alone can't prove that private data stays private.`,
+                    change: `I signed up a second account and queried the backend directly. The data layer only counted as done once another person's applications, messages and profile came back empty.`
+                }
             ],
             final: {
-                title: `The live product`,
+                title: `The working product`,
                 note: `Screenshots of the deployed product, with a seeded demo account for anyone who doesn't want to sign up.`,
                 screens: [
-                    { image: `./workhive/search.jpg`, title: `Search that respects the decision`, note: `Role, company, location and freshness first, then match strength and how many people in your network can endorse you. One primary action: Get Endorsed.` },
                     { image: `./workhive/apply.jpg`, title: `Apply Direct, with proof attached`, note: `Two steps, a real resume upload and an optional endorsement request for this exact job.` },
-                    { image: `./workhive/connections.jpg`, title: `A network you can grow`, note: `Suggested people already on the platform, or add someone by hand.` },
+                    { image: `./workhive/connections.jpg`, title: `An explained match`, note: `Why this match, in plain language, with skills, experience and salary fit.` },
+                    { image: `./workhive/ratings.jpg`, title: `Ratings with their source`, note: `Verified reviews and public sources kept apart, each with its distribution.` },
                     { image: `./workhive/profile.jpg`, title: `A profile built around proof`, note: `Endorsement score, endorsements received and given, then the usual fields.` }
                 ]
             },
             outcomes: {
-                title: `A working loop on a real backend`,
+                title: `A working loop, designed and built as a team`,
                 results: [
-                    `All 18 screens backed by real Postgres tables: nothing resets on reload.`,
-                    `Verified, not assumed: a second account could not read the first account's private data through direct API calls.`,
-                    `The core loop works end to end: search, apply with a real resume, request an endorsement, watch the score move.`
+                    `18 screens designed on IBM Carbon foundations, adapted with Work Hive's own identity and components.`,
+                    `The core loop works end to end: search, apply with a real resume, request an endorsement, watch the score move.`,
+                    `Every screen backed by real data, and private data verified as private from a second account.`
                 ],
                 limitations: [
-                    `Not yet running with real hiring teams, so success measures are planned, not results.`,
-                    `The live build is the candidate side; the hiring-team view is designed for but not built.`
+                    `Not yet tested with real hiring teams, so success measures are planned, not results.`,
+                    `The live build is the candidate side; the hiring-team view is designed for but not built.`,
+                    `Carbon shaped the design language and patterns; the UI uses our own React components rather than the Carbon component library.`
                 ],
                 next: [
-                    `Build the hiring-team view, where an endorsement proves its value.`,
-                    `Measure the endorsed application rate, request-to-endorsement time and replies with versus without proof.`
+                    `Usability sessions with job seekers and recruiters on the endorsement flow.`,
+                    `Design the hiring-team view, where an endorsement proves its value.`,
+                    `Measure the share of applications with an endorsement and how often teams reply.`
                 ],
-                reflection: `The distance between a design that looks finished and a product that behaves like one sits in the parts a click-through never shows: the tenth click, and what is still there tomorrow. On a platform that asks for people's applications and their colleagues' words, the most important design decisions are invisible: where data is isolated, and whether that claim has been tested.`
+                reflection: `Starting from Carbon taught me how much a design system frees a team: once navigation, forms and tables were settled, our discussions moved to the problem that mattered, making proof trustworthy. The journey map did the same for our priorities. Seeing the low point at the application stage turned "add endorsements somewhere" into the centre of the product.`
             }
         },
         glance: { problem: `Recruiters skim self-reported resumes, and the strongest proof, a colleague who will vouch for you, arrives last.`, did: `In a team of five, I led the visual design direction using IBM Carbon as a foundation and built the backend: the Postgres schema on Supabase, Row Level Security on all 20 tables, auth and resume storage.`, shipped: `A live hiring platform with 18 screens where named, job-specific endorsements travel with each application.`, result: `Every screen on real Postgres tables, and the security boundary tested from a second account.` },
         problemStatement: `Hiring runs on self-reported resumes that recruiters skim quickly and find hard to trust. The strongest signal, a colleague who will vouch for your work, usually appears only at the reference check near the end, after most decisions are made. Work Hive moves that proof to the front of the application.`,
         tagline: `A hiring platform where named, job-specific endorsements from real colleagues travel with your application`,
-        category: `Full-Stack Platform · Product Design · IBM Carbon`,
+        category: `Product Design · UX Research · IBM Carbon`,
         timeline: `Team of five · prototype first, then a production build`,
         role: `Visual design direction and backend, in a team of five: adapting IBM Carbon for Work Hive, plus the Supabase schema, Row Level Security, auth and storage`,
         liveLink: `https://kabir192003.github.io/WorkHive/`,
@@ -433,6 +484,13 @@ export const projectsData = {
         title: `The Hunger Games`,
         v2: {
             preview: { image: `./hg-mockup.jpg` },
+            process: [
+                { title: `Heuristic review`, text: `Both apps against Nielsen's ten principles.` },
+                { title: `Survey design`, text: `Twenty questions scoped to five journey stages.` },
+                { title: `Fieldwork`, text: `48 active users rated each stage and said why.` },
+                { title: `Synthesis`, text: `Affinity mapping in FigJam, checked against the scores.` },
+                { title: `Recommendations`, text: `Five principles and fixes for both platforms.` }
+            ],
             overview: {
                 summary: `Swiggy and Zomato do the same job but make opposite bets: one on speed, one on discovery. App-store ratings blend the whole journey into a single star, so they can't show where each app wins or loses people. I ran a mixed-methods study that broke the journey into stages to find out.`,
                 problem: `Brand loyalty and single-number ratings hide where, in a five-stage journey, each app actually earns or loses trust.`,
@@ -636,6 +694,13 @@ export const projectsData = {
         title: `This or That`,
         v2: {
             preview: { image: `./tot2/d-poll.jpg` },
+            process: [
+                { title: `Audit`, text: `Read every file of the first version: 9 problem areas.` },
+                { title: `Research`, text: `Social-influence studies set the core rule: vote first.` },
+                { title: `Visual system`, text: `Two inks with fixed meanings, not a generated look.` },
+                { title: `Seven screens`, text: `Desktop and mobile, light and dark.` },
+                { title: `Rebuild and test`, text: `Hardened backend with 32 integration tests.` }
+            ],
             overview: {
                 summary: `This or That lets people post a decision they're stuck on and have the community vote. The first version worked, but it showed the running score before you voted, which research shows pulls later votes toward the leader. I audited it, researched how crowds influence each other, and redesigned and rebuilt it around one rule: vote first, then see the crowd.`,
                 problem: `A poll is only worth something if the votes are independent. The original also looked generic, showed placeholder numbers, and had a committed database password and stored cross-site scripting.`,
@@ -858,6 +923,14 @@ export const projectsData = {
         v2: {
             links: [{ label: `Figma plugin ↗`, href: `https://www.figma.com/community/plugin/1672744768973480438` }],
             preview: { image: `./stylebook/sb-landing-after.jpg` },
+            process: [
+                { title: `Competitor analysis`, text: `Colour, type, token and AI tools each solved one slice.` },
+                { title: `Survey 200+ designers`, text: `Confirmed the scattered workflow was shared, not just ours.` },
+                { title: `Three directions per screen`, text: `Annotated wireframes for the landing page, AI page and Studio.` },
+                { title: `Token architecture`, text: `A week on four layers before building the editor.` },
+                { title: `AI with verification`, text: `The model drafts, code measures and repairs, the person decides.` },
+                { title: `Audit and ship`, text: `Accessibility audit, then the published Figma plugin.` }
+            ],
             overview: {
                 summary: `StyleBook AI turns a written brand description into a complete design system you can edit and export. The interesting part is not that it uses AI. It is that nothing the AI proposes reaches the user unchecked: every colour pair is measured in code, repaired if it fails, and explained from the real numbers, while the person stays in control of every decision.`,
                 problem: `Setting up a design system means separate tools for colour, type and accessibility, and checking everything by hand. AI generators can draft one in seconds, but they state contrast ratios they never calculated.`,
@@ -885,6 +958,7 @@ export const projectsData = {
                 {
                     image: `./stylebook/sb-journey.svg`,
                     title: `Where the AI sits in the flow`,
+                    short: `The AI drafts, code checks every claim, the person decides.`,
                     considered: `Let the model output a finished system; use a rules engine with no AI; or let the AI draft inside checks.`,
                     chose: `The AI drafts from a shortlist of real colours and fonts, code verifies every claim, and the person reviews and decides.`,
                     why: `A brief like "calm, premium, Gen Z" needs a model to hold everything in view at once, but only code can be trusted with arithmetic, and only the user knows if it feels like their brand.`
@@ -892,6 +966,7 @@ export const projectsData = {
                 {
                     image: `./stylebook/sb-verified.png`,
                     title: `Verified, not claimed`,
+                    short: `Contrast measured and repaired in code, never asserted by the model.`,
                     considered: `Prompt the model harder to get contrast right; show a warning; or measure and repair in code.`,
                     chose: `Measure every colour pair with real WCAG maths, repair by changing lightness while keeping hue, and regenerate the written rationale from the measured numbers.`,
                     why: `Better prompting reduced errors but could not guarantee them away. A panel that shows each change, by how much and why, lets people trust the output without trusting the model.`
@@ -899,6 +974,7 @@ export const projectsData = {
                 {
                     image: `./stylebook/sb-studio.png`,
                     title: `The person stays in control`,
+                    short: `Accept the first pass, or edit any token in Studio.`,
                     considered: `Auto-apply the AI's system, or make people edit raw tokens before they see anything.`,
                     chose: `Two speeds: accept the first pass and export in a minute, or open any token in Studio, edit it against a realistic interface, and watch the rationale update.`,
                     why: `Founders want a credible start; designers want control. Neither path should slow the other, and every edit is undoable.`
@@ -906,6 +982,7 @@ export const projectsData = {
                 {
                     image: `./stylebook/sb-tokens.svg`,
                     title: `A token architecture that makes edits land`,
+                    short: `Four layers, so one edit changes everything it should.`,
                     considered: `A flat list of tokens, or layered tokens with roles and overrides.`,
                     chose: `Four layers: raw tokens, semantic roles, an alias layer components read, and per-component overrides on top.`,
                     why: `A colour is only right next to a typeface, at a size, on a surface. Layers let one change flow through ten components in both themes. I spent a full week on this before building the editor.`
@@ -913,6 +990,18 @@ export const projectsData = {
             ],
             iterationsTitle: `What changed, and why`,
             iterations: [
+                {
+                    images: [{ src: `./stylebook/sb-wf-landing-v1.jpg`, label: `Direction A · prompt merged into the hero`, tone: `after` }, { src: `./stylebook/sb-wf-landing-v2.jpg`, label: `Direction B · canvas-first before/after` }, { src: `./stylebook/sb-wf-landing-v3.jpg`, label: `Direction C · the scroll story, refined` }],
+                    title: `Three directions for every key screen`,
+                    feedback: `Before committing, we wireframed three directions for each key screen (the landing page, the AI page and Studio) and annotated every one with what changed and why.`,
+                    change: `For the landing page, Direction A won: the prompt moved into the hero so people could try the product straight away. The same comparison shaped the AI page and Studio.`
+                },
+                {
+                    images: [{ src: `./stylebook/sb-wf-studio-v1.jpg`, label: `Studio A · accordion rail` }, { src: `./stylebook/sb-wf-studio-v2.jpg`, label: `Studio B · controls in a bottom drawer` }, { src: `./stylebook/sb-wf-studio-v3.jpg`, label: `Studio C · sticky sidebar (shipped)`, tone: `after` }],
+                    title: `Studio: where should the controls live?`,
+                    feedback: `Editing tokens needs many controls, but the live preview is what tells you whether a change works.`,
+                    change: `We compared an accordion rail, a bottom drawer and a sticky sidebar, each annotated, to balance control density against preview space. Direction C shipped: a sticky sidebar of controls, with the live preview filling the rest.`
+                },
                 {
                     images: [{ src: `./stylebook/sb-landing-before.jpg`, label: `Before · July: a 16,500 px scroll story, no prompt on the page` }, { src: `./stylebook/sb-landing-after.jpg`, label: `After · a working prompt in the first screen`, tone: `after` }],
                     title: `The landing page buried the product`,
@@ -1080,6 +1169,13 @@ export const projectsData = {
         title: `PawFect`,
         v2: {
             preview: { image: `./pawfect/pf-cover.jpg` },
+            process: [
+                { title: `Research`, text: `Market analysis and customer research with the clinic.` },
+                { title: `Jobs and rules`, text: `Six capability areas, written as rules engineers could build.` },
+                { title: `Prioritise by frequency`, text: `Daily needs got tabs; billing appears in context.` },
+                { title: `Three design passes`, text: `Template, then native, then native with varied layouts.` },
+                { title: `Through QA`, text: `Worked with engineers from discovery to release.` }
+            ],
             overview: {
                 summary: `PawFect is a pet care app for a veterinary and grooming clinic in Hyderabad. It puts the whole relationship between an owner, their dog and the clinic in one place: booking, a digital health passport, reminders worked out from the record, chat with the clinic team, and every price shown before you pay.`,
                 problem: `A dog's care was spread across a paper vaccine book, WhatsApp, phone calls and a bill that arrived last. Owners missed boosters and met prices too late; the clinic spent its day on the phone.`,
@@ -1329,6 +1425,14 @@ export const projectsData = {
         title: `Settld`,
         v2: {
             preview: { image: `./settld/v2-d-home.jpg` },
+            process: [
+                { title: `My own problem`, text: `Moving to Dublin, I could not answer where to live.` },
+                { title: `Survey 300+ students`, text: `Online and in person, across several universities.` },
+                { title: `Check the data`, text: `What open data could honestly support, before any design.` },
+                { title: `Design for trust`, text: `Provenance and confidence on every figure.` },
+                { title: `Build and back-test`, text: `Rent model checked against 132 published figures.` },
+                { title: `Grow the MVP`, text: `Commute lookup, cost of living and the Ask Settld assistant.` }
+            ],
             overview: {
                 summary: `Settld helps students choose where to live in Dublin before they sign a lease. It ranks 106 areas by your share of the rent, the real journey to college and what is nearby, and every figure says where it came from and how sure we are. Its point of view is that housing decisions are a trust problem, so provenance, confidence and honest uncertainty are product features, not footnotes.`,
                 problem: `Students sign leases for places they have never seen, on rent figures and commutes they cannot check. Listing sites show one flat, journey planners one trip, and most numbers online have no source or date.`,

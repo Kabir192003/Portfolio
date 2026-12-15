@@ -3,32 +3,32 @@ import { Link } from 'react-router-dom';
 
 export const WORKS = [
     {
-        num: '01', id: 'settld', title: 'Settld', year: '2026', status: 'PUBLIC MVP', kinds: ['build', 'data', 'research'],
+        num: '01', id: 2, title: 'Work Hive', year: '2026', status: 'LIVE', kinds: ['build', 'research'],
+        role: 'Team of five · visual design, screens and backend',
+        tags: ['IBM Carbon', 'Journey mapping', 'Team project'],
+        desc: 'A hiring platform where named, job-specific endorsements travel with every application. Taken from research and a journey map through wireframes and high fidelity to 18 screens on IBM Carbon foundations.',
+        img: './workhive/wh-mockup.jpg',
+    },
+    {
+        num: '02', id: 'settld', title: 'Settld', year: '2026', status: 'PUBLIC MVP', kinds: ['build', 'data', 'research'],
         role: 'Solo · research, design and build',
         tags: ['Open data', 'Routing', 'React'],
         desc: 'Helps students choose where to live in Dublin before they sign a lease: rent, the real journey to college and what is nearby, for 106 areas, with the source of every number shown. Built after surveying 300+ students.',
         img: './settld/settld-mockup.jpg',
     },
     {
-        num: '02', id: 6, title: 'StyleBook AI', year: '2026', status: 'LIVE', kinds: ['build', 'research'],
+        num: '03', id: 6, title: 'StyleBook AI', year: '2026', status: 'LIVE', kinds: ['build', 'research'],
         role: 'Project lead · team of four',
         tags: ['AI product', 'Design systems', 'Figma plugin'],
         desc: 'A written brand brief in, a checked, exportable design system out. Shaped by a survey of 200+ designers, with every AI-proposed colour pair measured and repaired in code.',
         img: './stylebook/sb-mockup.jpg',
     },
     {
-        num: '03', id: 'pawfect', title: 'PawFect', year: '2025', status: 'CLIENT WORK', kinds: ['client'],
+        num: '04', id: 'pawfect', title: 'PawFect', year: '2025', status: 'CLIENT WORK', kinds: ['client'],
         role: 'Product Associate · DreamWeavers',
         tags: ['Mobile app', 'Requirements', 'UX'],
         desc: 'A pet care app for a veterinary clinic in Hyderabad: booking, a digital health passport, reminders worked out from the record, and every price shown before you pay.',
         img: './pawfect/pf-mockup.jpg',
-    },
-    {
-        num: '04', id: 2, title: 'Work Hive', year: '2026', status: 'LIVE', kinds: ['build'],
-        role: 'Team of five · visual design and backend',
-        tags: ['IBM Carbon', 'Supabase', 'Security'],
-        desc: 'A hiring platform where named, job-specific endorsements from real colleagues travel with every application. 18 screens designed on a Carbon foundation, with a real Postgres backend.',
-        img: './workhive/wh-mockup.jpg',
     },
     {
         num: '05', id: 1, title: 'Trek Mate', year: '2026', status: 'LIVE', kinds: ['build'],

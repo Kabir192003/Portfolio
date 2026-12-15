@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 720" font-family="Georgia, 'Times New Roman', serif">
+  <rect width="1600" height="720" fill="#f2f0ea"/>
+  <text x="60" y="66" font-family="'Courier New', monospace" font-size="18" letter-spacing="3" fill="#2e2bef" font-weight="700">PERSONAS</text>
+  <text x="60" y="106" font-size="32" fill="#141414">Two sides of the same hiring decision.</text>
+
+  <!-- candidate -->
+  <g>
+    <rect x="60" y="140" width="720" height="520" fill="#fff" stroke="#141414" stroke-width="2"/>
+    <circle cx="130" cy="214" r="44" fill="#2e2bef"/>
+    <text x="130" y="228" text-anchor="middle" font-family="'Courier New', monospace" font-size="30" font-weight="700" fill="#f2f0ea">AM</text>
+    <text x="196" y="204" font-size="28" fill="#141414">Arjun Mehta</text>
+    <text x="196" y="236" font-family="'Courier New', monospace" font-size="15" fill="#3a3833">JOB SEEKER · PRODUCT MANAGER · 26 · BANGALORE</text>
+
+    <text x="96" y="300" font-family="'Courier New', monospace" font-size="14" font-weight="700" letter-spacing="1.5" fill="#2e2bef">WHO</text>
+    <text x="96" y="328" font-size="17" fill="#141414">A mid-level product manager exploring new roles</text>
+    <text x="96" y="352" font-size="17" fill="#141414">to grow faster, switching between job portals,</text>
+    <text x="96" y="376" font-size="17" fill="#141414">LinkedIn and company review sites.</text>
+
+    <text x="96" y="430" font-family="'Courier New', monospace" font-size="14" font-weight="700" letter-spacing="1.5" fill="#2e2bef">GOALS</text>
+    <text x="96" y="458" font-size="17" fill="#141414">· A clear growth path</text>
+    <text x="96" y="484" font-size="17" fill="#141414">· Transparent salary and benefits data</text>
+    <text x="96" y="510" font-size="17" fill="#141414">· Meaningful professional connections</text>
+
+    <text x="96" y="564" font-family="'Courier New', monospace" font-size="14" font-weight="700" letter-spacing="1.5" fill="#c2410c">FRUSTRATION</text>
+    <text x="96" y="592" font-size="17" fill="#141414">Inconsistent information and no salary transparency</text>
+    <text x="96" y="616" font-size="17" fill="#141414">make every decision slow and stressful.</text>
+  </g>
+
+  <!-- recruiter -->
+  <g>
+    <rect x="820" y="140" width="720" height="520" fill="#fff" stroke="#141414" stroke-width="2"/>
+    <circle cx="890" cy="214" r="44" fill="#141414"/>
+    <text x="890" y="228" text-anchor="middle" font-family="'Courier New', monospace" font-size="30" font-weight="700" fill="#f2f0ea">EC</text>
+    <text x="956" y="204" font-size="28" fill="#141414">Emma Collins</text>
+    <text x="956" y="236" font-family="'Courier New', monospace" font-size="15" fill="#3a3833">RECRUITER · TALENT ACQUISITION · 32 · DUBLIN</text>
+
+    <text x="856" y="300" font-family="'Courier New', monospace" font-size="14" font-weight="700" letter-spacing="1.5" fill="#2e2bef">WHO</text>
+    <text x="856" y="328" font-size="17" fill="#141414">Manages many open roles across departments,</text>
+    <text x="856" y="352" font-size="17" fill="#141414">working with hiring managers and team leads,</text>
+    <text x="856" y="376" font-size="17" fill="#141414">sourcing from several platforms at once.</text>
+
+    <text x="856" y="430" font-family="'Courier New', monospace" font-size="14" font-weight="700" letter-spacing="1.5" fill="#2e2bef">GOALS</text>
+    <text x="856" y="458" font-size="17" fill="#141414">· Quickly find high-quality candidates</text>
+    <text x="856" y="484" font-size="17" fill="#141414">· Verified, structured candidate profiles</text>
+    <text x="856" y="510" font-size="17" fill="#141414">· Shorter time to hire</text>
+
+    <text x="856" y="564" font-family="'Courier New', monospace" font-size="14" font-weight="700" letter-spacing="1.5" fill="#c2410c">FRUSTRATION</text>
+    <text x="856" y="592" font-size="17" fill="#141414">Incomplete profiles and unverified claims make</text>
+    <text x="856" y="616" font-size="17" fill="#141414">shortlisting good candidates slow.</text>
+  </g>
+
+  <text x="60" y="696" font-family="'Courier New', monospace" font-size="14" fill="#3a3833">Both sides wanted the same thing: proof they could trust, earlier in the process.</text>
+</svg>

@@ -117,6 +117,39 @@ const CaseStudyV2 = ({ project, nextProject, logo }) => {
                             ))}
                         </div>
                     )}
+                    {o.collab && (
+                        <div className="cs2-collab"><Label>How we worked</Label><p>{o.collab}</p></div>
+                    )}
+                    {v.process?.length > 0 && (
+                        <div className="cs2-process">
+                            <Label>Process</Label>
+                            <ol>
+                                {v.process.map((p, i) => (
+                                    <li key={p.title}>
+                                        <span className="cs2-pnum">{String(i + 1).padStart(2, '0')}</span>
+                                        <strong>{p.title}</strong>
+                                        <span>{p.text}</span>
+                                    </li>
+                                ))}
+                            </ol>
+                        </div>
+                    )}
+                    {v.decisions?.length > 0 && (
+                        <div className="cs2-glance">
+                            <Label>Key decisions at a glance</Label>
+                            <ol>
+                                {v.decisions.map((d, i) => (
+                                    <li key={d.title}>
+                                        <button type="button" onClick={() => document.getElementById(`decision-${i + 1}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
+                                            <span className="cs2-pnum">{String(i + 1).padStart(2, '0')}</span>
+                                            <span><strong>{d.title}</strong>{d.short && <em>{d.short}</em>}</span>
+                                            <span aria-hidden="true">↓</span>
+                                        </button>
+                                    </li>
+                                ))}
+                            </ol>
+                        </div>
+                    )}
                 </Section>
 
                 {ds && (
@@ -150,6 +183,7 @@ const CaseStudyV2 = ({ project, nextProject, logo }) => {
                 <Section num={2 + offset} name="Discovery" title={v.discovery.title}>
                     {v.discovery.intro && <p className="cs2-body">{v.discovery.intro}</p>}
                     {v.discovery.visual && <div style={{ margin: '1.75rem 0' }}><Visual {...v.discovery.visual} alt="Discovery" /></div>}
+                    {v.discovery.visuals?.map((vis, i) => <figure key={i} style={{ margin: '1.75rem 0 0' }}><Visual {...vis} alt={vis.caption || 'Discovery'} />{vis.caption && <figcaption className="cs2-note" style={{ marginTop: '0.6rem' }}>{vis.caption}</figcaption>}</figure>)}
                     <div className="cs2-findings">
                         {v.discovery.findings.map((f, i) => (
                             <div key={f.title} className="cs2-finding">
@@ -166,8 +200,8 @@ const CaseStudyV2 = ({ project, nextProject, logo }) => {
                 {/* 03 Design decisions */}
                 <Section num={3 + offset} name="Design decisions" title={v.decisionsTitle}>
                     <div className="cs2-stack">
-                        {v.decisions.map((d) => (
-                            <article key={d.title} className={`cs2-decision${d.wide || (d.image && d.image.endsWith(".svg")) ? " cs2-wide" : ""}`}>
+                        {v.decisions.map((d, di) => (
+                            <article key={d.title} id={`decision-${di + 1}`} className={`cs2-decision${d.wide || (d.image && d.image.endsWith(".svg")) ? " cs2-wide" : ""}`}>
                                 <Visual {...d} alt={d.title} />
                                 <div className="cs2-dtext">
                                     <h3>{d.title}</h3>
@@ -258,6 +292,24 @@ const CaseStudyV2 = ({ project, nextProject, logo }) => {
                 .cs2-stats { display: grid; border: 1px solid ${INK}; margin-top: 2rem; }
                 .cs2-stats > div { padding: 1.3rem 1.4rem; border-right: 1px solid ${INK}; display: flex; flex-direction: column; gap: 0.35rem; }
                 .cs2-stats > div:last-child { border-right: none; }
+                .cs2-pair img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; }
+                .cs2-collab { margin-top: 1.75rem; border-left: 4px solid ${RULE}; padding-left: 1.1rem; }
+                .cs2-collab p { margin: 0; font-size: 1.02rem; line-height: 1.6; max-width: 860px; }
+                .cs2-process { margin-top: 2rem; }
+                .cs2-process ol { list-style: none; margin: 0.4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border: 1px solid ${INK}; }
+                .cs2-process li { padding: 1rem 1.1rem; border-right: 1px solid ${INK}; display: flex; flex-direction: column; gap: 0.3rem; position: relative; }
+                .cs2-process li:last-child { border-right: none; }
+                .cs2-process strong { font-family: ${ANTON}; font-weight: 400; font-size: 1.05rem; text-transform: uppercase; line-height: 1.1; }
+                .cs2-process li > span:last-child { font-size: 0.9rem; line-height: 1.5; color: ${MUTED}; }
+                .cs2-pnum { font-family: ${MONO}; font-size: 0.7rem; font-weight: 700; color: ${RULE}; }
+                .cs2-glance { margin-top: 2rem; }
+                .cs2-glance ol { list-style: none; margin: 0.4rem 0 0; padding: 0; border-top: 2px solid ${INK}; }
+                .cs2-glance li { border-bottom: 1px solid ${INK}; }
+                .cs2-glance button { width: 100%; display: grid; grid-template-columns: 2.5rem 1fr auto; align-items: baseline; gap: 0.75rem; padding: 0.85rem 0; background: none; border: none; cursor: pointer; text-align: left; color: ${INK}; font: inherit; }
+                .cs2-glance button:hover strong { color: ${RULE}; }
+                .cs2-glance strong { font-family: ${ANTON}; font-weight: 400; font-size: 1.15rem; text-transform: uppercase; line-height: 1.15; display: block; }
+                .cs2-glance em { display: block; font-style: normal; font-size: 0.95rem; color: ${MUTED}; line-height: 1.5; margin-top: 0.2rem; }
+                .cs2-decision { scroll-margin-top: 90px; }
                 .cs2-stat-v { font-family: ${ANTON}; font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1; }
                 .cs2-stat-l { font-family: ${MONO}; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: ${MUTED}; line-height: 1.45; }
                 .cs2-findings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.75rem; }
@@ -296,6 +348,9 @@ const CaseStudyV2 = ({ project, nextProject, logo }) => {
                     .cs2-wide .cs2-dtext, .cs2-iter .cs2-itext { display: block !important; }
                     .cs2-stats { grid-template-columns: minmax(0, 1fr) !important; }
                     .cs2-stats > div { border-right: none; border-bottom: 1px solid ${INK}; }
+                    .cs2-process ol { grid-template-columns: minmax(0, 1fr); }
+                    .cs2-process li { border-right: none; border-bottom: 1px solid ${INK}; }
+                    .cs2-process li:last-child { border-bottom: none; }
                     .cs2-stats > div:last-child { border-bottom: none; }
                     .cs2-pair { grid-template-columns: minmax(0, 1fr) !important; }
                 }

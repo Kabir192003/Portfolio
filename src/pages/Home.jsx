@@ -36,8 +36,8 @@ const CAPABILITIES = [
     { area: 'Data', edge: true, text: 'Analytics, survey analysis and back-tested models, so decisions rest on numbers. Settld’s rent model is checked against 132 published figures.' },
 ];
 
-const FEATURED_ID = 'settld';
-const SELECTED_IDS = [6, 'pawfect', 2, 1];
+const FEATURED_ID = 2;
+const SELECTED_IDS = ['settld', 6, 'pawfect', 1];
 
 const fade = {
     hidden: { opacity: 0, y: 14 },

@@ -1,10 +1,10 @@
 import { Link, useSearchParams } from 'react-router-dom';
 
 const PROJECTS = [
+    { title: 'Work Hive', to: '/projects/2', category: 'Collaboration · Visual design · Backend', text: 'Team of five, from research and a candidate journey map through wireframes and high fidelity to 18 screens on IBM Carbon foundations. I set the visual direction and built the backend.' },
     { title: 'StyleBook AI', to: '/projects/6', category: 'AI · Design systems · Leadership', text: 'Led a team of four from research with 200+ designers to a live product and published Figma plugin. AI drafts the system; code verifies contrast; the person stays in control.' },
     { title: 'Settld', to: '/projects/settld', category: 'Research · Product design · Data · Engineering', text: 'Surveyed 300+ students and designed and built a public MVP bringing rent, journeys and nearby amenities together for 106 Dublin areas, with sources shown.' },
     { title: 'Cimelium · ADAPT, Trinity', to: '/experience', category: 'Product ownership · Design · Engineering', text: 'Own the brand, site and product design, and the product decisions behind engineering. Work includes a design system covering 20 screens and a Python reconciliation engine for 13,700+ customer records.' },
-    { title: 'Work Hive', to: '/projects/2', category: 'Collaboration · Visual design · Backend', text: 'Worked in a team of five on a hiring platform with job-specific colleague endorsements. Contributed visual design and backend work across 18 screens on an IBM Carbon foundation.' },
 ];
 
 export default function AudienceOverview() {
