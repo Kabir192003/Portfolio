@@ -41,10 +41,10 @@ export default function AudienceOverview() {
                 <section aria-labelledby="essentials-title">
                     <h2 id="essentials-title">The essentials</h2>
                     <dl className="audience-facts">
-                        <div><dt>Current role</dt><dd>Product Design Engineer at Cimelium · ADAPT Research Centre, Trinity College Dublin. July 2026–present.</dd></div>
+                        <div><dt>Current role</dt><dd>Product Designer at Cimelium · ADAPT Centre, Trinity College Dublin, July 2026–present. Also Product &amp; Design Consultant at Napkin, Dublin, since December 2026.</dd></div>
                         <div><dt>Looking for</dt><dd>Product designer and design engineer roles, bringing research, design and implementation together.</dd></div>
                         <div><dt>Location and eligibility</dt><dd>Dublin. Open to Dublin-based or remote roles. Stamp 1G; no visa sponsorship needed.</dd></div>
-                        <div><dt>Experience</dt><dd>Cimelium, AnamVR consulting, DreamWeavers and Divine Labs (IIT Delhi). <Link to="/experience">Read my experience →</Link></dd></div>
+                        <div><dt>Experience</dt><dd>Cimelium, Napkin, AnamVR consulting, DreamWeavers and Divine Labs (IIT Delhi). <Link to="/experience">Read my experience →</Link></dd></div>
                         <div><dt>Education</dt><dd>M.Sc. Interactive Digital Media, Trinity College Dublin; B.Tech Computer Science and Engineering, Anurag University. <Link to="/education">View education →</Link></dd></div>
                     </dl>
                     <p className="audience-summary">Five live products. Eight case studies. An engineering foundation and hands-on product design experience.</p>

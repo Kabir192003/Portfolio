@@ -5,65 +5,52 @@ const Experience = () => {
     const experiences = [
         {
             id: 0,
-            role: 'Product Design Engineer',
-            company: 'Cimelium · ADAPT Research Centre, Trinity College Dublin',
+            role: 'Product Designer',
+            company: 'Cimelium · ADAPT Centre, Trinity College Dublin',
             period: 'Jul 2026 to present',
-            context: 'Cimelium is an early-stage AI platform for the art market, funded by Enterprise Ireland with funds managed through Trinity. In a small team I own the design of the brand, site and product, and the product decisions behind its engineering.',
-            groups: [
-                {
-                    label: 'Design',
-                    bullets: [
-                        'To turn interest from prospective partners into conversations, designed and launched cimelium.com, including the pilot partner programme section and a "Book a call" flow, giving the company a live route for partner sign-ups.',
-                        'To shape the product\'s direction, audited 30+ art-world and art-tech platforms in FigJam on colour, typography and UI patterns, and presented 11 visual identity directions that drove stakeholder decisions on brand tone and imagery.',
-                        'To keep the product consistent as it grows, built the core design system with WCAG-compliant contrast and tested components in isolation in Storybook. It now covers 20 screens across the site and product.',
-                        'Designed AI-assisted enquiry management dashboards with automated reply drafting, matching and follow-up automation. Leadership approved the concepts, which are now being built on the design system.'
-                    ]
-                },
-                {
-                    label: 'Product engineering',
-                    bullets: [
-                        'Owned product decisions across a five-sprint rebuild of the multi-repository app-starter platform and led its module system and generator design, working alongside fellow developers and reporting to the manager for his input. Signed off UAT on independently re-verified numbers, with zero unaccepted differences.',
-                        'To build safely with AI agents, set up Agent SCRUM, where agents plan, build and test while a separate agent verifies each stage, and approved every production change against its diffs and tests, so nothing merged on a failing check across all five sprints.',
-                        'To give the business one reliable set of customer data, developed a Python contact reconciliation engine using FastAPI, fuzzy matching and duplicate detection, streamlining data validation and Odoo integration across 13,700+ customer records.',
-                        'To keep AI training data consistent, built a Python (OpenCV, NumPy) pipeline that crops about 3,700 museum images, then reviewed and classified each one against defined criteria and escalated edge cases.',
-                        'Introduced early, structured UI testing on the team\'s builds, catching usability issues before development went further and cutting development time by 20%.'
-                    ]
-                }
+            context: 'Cimelium is an early-stage AI platform for the art market, funded by Enterprise Ireland with funds managed through Trinity. I design the product, the design system and the site in a small team.',
+            bullets: [
+                'Designed Figma wireframes and high-fidelity prototypes for AI-assisted enquiries and follow-ups. Refined them with fellow developers and the manager until approved for development.',
+                'Extended Meta\'s open-source Astryx into a reusable design system used across 20 screens, with WCAG-aligned contrast and component testing in Storybook. Designed and launched cimelium.com.',
+                'Audited 30+ art and art-tech platforms in FigJam and presented 11 visual directions. Used Claude Design and Google Stitch to explore and iterate on concepts.',
+                'Introduced structured UI testing during Agile sprints alongside developers, catching usability issues early and reducing development time by 20%.'
             ]
         },
         {
             id: 1,
-            role: 'Project Consultant',
-            company: 'AnamVR (via Irish Student Consulting Group), Dublin',
-            period: 'Oct 2025 to Dec 2025',
+            role: 'Product & Design Consultant',
+            company: 'Napkin, Dublin',
+            period: 'Dec 2026 to present',
             bullets: [
-                "Ran a full UX audit of AnamVR's immersive product suite, synthesising qualitative research into a structured insight report with prioritised design recommendations.",
-                'Identified critical usability gaps in the VR onboarding and interaction flows; the recommendations were adopted into the next product roadmap cycle.',
-                'Presented findings directly to the founders and senior stakeholders, and delivered the three-month engagement on time.'
+                'Shape core UX and feature priorities with the founders of an early-stage AI platform for ad agencies.'
             ]
         },
         {
             id: 2,
-            role: 'Product Associate',
-            company: 'DreamWeavers, Hyderabad',
-            period: 'Feb 2025 to Aug 2025',
+            role: 'UX Consultant',
+            company: 'AnamVR (student project), Dublin',
+            period: 'Oct 2025 to Dec 2025',
             bullets: [
-                'Led market analysis and customer research for PawFect, a client pet care app, turning findings into product requirements, use cases and specifications.',
-                'Defined requirements and use cases alongside engineers, documented decisions and stayed involved through QA and release, cutting feature delivery time by 25%.',
-                'Analysed user behaviour and product data, including Google Analytics 4 funnel tracking, into recommendations that contributed to a 15% lift in product performance.',
-                'Handled SEO for the PawFect product and designed WCAG-aligned interfaces.',
-                'Used structured analysis to pressure-test ideas and align stakeholders before any build work began, reducing ambiguity across multiple releases.'
+                'Audited VR onboarding and interaction flows through usability sessions. Presented prioritised findings to the founders, with recommendations adopted into the product roadmap.'
             ]
         },
         {
             id: 3,
-            role: 'UI/UX Design Intern',
+            role: 'Product Associate (UX & Product Design)',
+            company: 'DreamWeavers, Hyderabad',
+            period: 'Feb 2025 to Aug 2025',
+            bullets: [
+                'Synthesised customer research into six core product capabilities and supporting user stories for PawFect.',
+                'Designed workflows and UI across 30+ booking, healthcare, payment and messaging screens. Worked with developers through QA and release, cutting feature delivery time by 25%.'
+            ]
+        },
+        {
+            id: 4,
+            role: 'UX Designer Intern',
             company: 'Divine Labs (IIT Delhi)',
             period: 'Mar 2024 to May 2024',
             bullets: [
-                'Collected and surveyed user data and ran usability tests with the students and professors who used the LMS daily, documenting findings and iterating on feedback, which improved key metrics by 40%.',
-                'Restructured interaction flows in data-dense dashboards for the LMS and the Unimoni portal after a systematic review of user behaviour, reducing usability issues by 25%.',
-                'Designed WCAG-aligned interfaces with Google Material Design, used Playwright for automated UI tests and Jira to track work.'
+                'Used surveys and usability tests to refine data-dense learning management dashboards in Figma, delivering WCAG-aligned Material Design interfaces for engineering handoff.'
             ]
         }
     ];

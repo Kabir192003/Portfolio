@@ -13,7 +13,8 @@ const TIMELINE = [
     { year: '2025', label: 'B.Tech completed, 8.09 GPA', place: 'Anurag University, Hyderabad' },
     { year: '2025', label: 'Product Associate', place: 'DreamWeavers' },
     { year: '2025', label: 'M.Sc. Interactive Digital Media begins', place: 'Trinity College Dublin' },
-    { year: '2026', label: 'Product Design Engineer', place: 'Cimelium · ADAPT, Trinity College Dublin' },
+    { year: '2026', label: 'Product Designer', place: 'Cimelium · ADAPT, Trinity College Dublin' },
+    { year: '2026', label: 'Product & Design Consultant', place: 'Napkin, Dublin' },
 ];
 
 const INTEREST_STATS = [
@@ -140,7 +141,7 @@ const About = () => {
                             I started in computer science, not design, at Anurag University in Hyderabad. The pivot happened during an internship at Divine Labs, restructuring dashboards nobody could actually navigate, and realising the interesting problem wasn't the code underneath, it was the decisions about what a person sees first and what they never need to see at all.
                         </p>
                         <p style={{ fontSize: '1.08rem', lineHeight: 1.8, marginBottom: '1.5rem' }}>
-                            That's what took me from a Product Associate role at DreamWeavers, shaping requirements alongside engineers, to Trinity College Dublin for a Master's in Interactive Digital Media, and now to Cimelium, an Enterprise Ireland funded startup at ADAPT, Trinity College Dublin, where I'm the Product Design Engineer: I designed the brand, the site and the product, and I own the product decisions behind the engineering. The pattern underneath all of it is the same: engineering background, design instincts, and an unwillingness to leave a decision unexamined just because it's inconvenient to check.
+                            That's what took me from a Product Associate role at DreamWeavers, shaping requirements alongside engineers, to Trinity College Dublin for a Master's in Interactive Digital Media, and now to Cimelium, an Enterprise Ireland funded startup at ADAPT, Trinity College Dublin, where I'm the Product Designer: I designed the brand, the site and the product, and I own the product decisions behind the engineering. The pattern underneath all of it is the same: engineering background, design instincts, and an unwillingness to leave a decision unexamined just because it's inconvenient to check.
                         </p>
                         <blockquote style={{ borderLeft: `3px solid ${RULE}`, paddingLeft: '1.5rem', margin: '1.75rem 0' }}>
                             <span style={{ fontFamily: "'Caveat', cursive", fontSize: '1.9rem', color: INK, lineHeight: 1.3 }}>
