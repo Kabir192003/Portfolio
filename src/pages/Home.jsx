@@ -24,9 +24,9 @@ const STATS = [
 // Grouped like the CV's skills section, so the site and the CV say the same thing.
 const STACK = [
     { group: 'Design', items: ['Figma', 'FigJam', 'Adobe Creative Suite', 'Claude Design', 'Google Stitch', 'Design systems', 'Storybook', 'WCAG accessibility', 'User research', 'Usability testing'] },
-    { group: 'Engineering', edge: true, items: ['TypeScript', 'JavaScript', 'React', 'Next.js', 'Vite', 'Node.js', 'FastAPI', 'Supabase', 'REST APIs', 'Git', 'GitHub Actions', 'Playwright'] },
-    { group: 'Data & analytics', edge: true, items: ['Python', 'OpenCV', 'NumPy', 'SQL', 'Postgres', 'Qlik Sense', 'Google Analytics 4', 'Funnel analysis', 'Data visualisation'] },
-    { group: 'AI & workflow', edge: true, items: ['Claude Code', 'Claude API', 'Gemini API', 'Cursor', 'RAG (pgvector)', 'Jira', 'Scrum', 'AWS'] },
+    { group: 'Engineering', items: ['TypeScript', 'JavaScript', 'React', 'Next.js', 'Vite', 'Node.js', 'FastAPI', 'Supabase', 'REST APIs', 'Git', 'GitHub Actions', 'Playwright'] },
+    { group: 'Data & analytics', items: ['Python', 'OpenCV', 'NumPy', 'SQL', 'Postgres', 'Qlik Sense', 'Google Analytics 4', 'Funnel analysis', 'Data visualisation'] },
+    { group: 'AI & workflow', items: ['Claude Code', 'Claude API', 'Gemini API', 'Cursor', 'RAG (pgvector)', 'Jira', 'Scrum', 'AWS'] },
 ];
 
 const CAPABILITIES = [
@@ -161,7 +161,7 @@ const Home = () => {
                         Curiosity drives me.<br />Design gives it direction.<br /><em>Engineering makes it real.</em>
                     </motion.h1>
                     <motion.p custom={2} variants={fade} initial="hidden" animate="visible" className="home-lede">
-                        Product designer working at the intersection of human experience, research and technology.
+                        Product designer and engineer working at the intersection of human experience, technology and research.
                     </motion.p>
                     <motion.div custom={3} variants={fade} initial="hidden" animate="visible" className="home-ctas">
                         <a href="#work" onClick={scrollToWork} className="home-btn home-btn-solid">See the work ↓</a>
@@ -236,7 +236,7 @@ const Home = () => {
                 <div className="home-section-head">
                     <div>
                         <span className="home-kicker">Tech stack</span>
-                        <h2 id="stack-h" className="home-h2">The tools I <em>design with.</em></h2>
+                        <h2 id="stack-h" className="home-h2">The tools I <em>ship with.</em></h2>
                     </div>
                     <a href="./Kabir_Sharma_CV.pdf" target="_blank" rel="noreferrer" className="home-link">Full CV (PDF) →</a>
                 </div>
@@ -244,7 +244,7 @@ const Home = () => {
                     {STACK.map((g) => (
                         <div key={g.group} className="home-stack-group">
                             <div className="home-stack-head">
-                                <h3>{g.group}{g.edge && <span className="home-stack-edge">Differentiator</span>}</h3>
+                                <h3>{g.group}</h3>
                                 <span>{String(g.items.length).padStart(2, '0')}</span>
                             </div>
                             <ul>
@@ -378,7 +378,6 @@ const Home = () => {
                 .home-stack-group { padding: 1.4rem 1.4rem 1.6rem; border-right: 1px solid ${INK}; }
                 .home-stack-group:last-child { border-right: none; }
                 .home-stack-head { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 2px solid ${INK}; padding-bottom: 0.6rem; margin-bottom: 1rem; }
-                .home-stack-edge { display: block; margin-top: 0.35rem; font-family: ${MONO}; font-size: 0.6rem; letter-spacing: 0.1em; font-weight: 700; color: ${RULE}; }
                 .home-stack-head h3 { font-family: ${ANTON}; font-size: 1.25rem; text-transform: uppercase; margin: 0; }
                 .home-stack-head span { font-family: ${MONO}; font-size: 0.7rem; color: ${RULE}; font-weight: 700; }
                 .home-stack ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
