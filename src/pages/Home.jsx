@@ -155,7 +155,7 @@ const Home = () => {
                         <span>Work eligible in Ireland · No sponsorship needed</span>
                     </motion.p>
                     <motion.p custom={0} variants={fade} initial="hidden" animate="visible" className="home-eyebrow">
-                        Kabir Sharma <span>·</span> Product Designer <span>·</span> Dublin
+                        Kabir Sharma <span>·</span> Product Designer &amp; Design Engineer <span>·</span> Dublin
                     </motion.p>
                     <motion.h1 custom={1} variants={fade} initial="hidden" animate="visible" className="home-title">
                         Curiosity drives me.<br />Design gives it direction.<br /><em>Engineering makes it real.</em>
