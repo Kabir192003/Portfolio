@@ -26,20 +26,20 @@ const useCaseStudyFonts = () => {
         const stylesheet = document.createElement('link');
         stylesheet.id = 'case-study-fonts';
         stylesheet.rel = 'stylesheet';
-        stylesheet.href = 'https://fonts.googleapis.com/css2?family=Anton&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500;700&display=swap';
+        stylesheet.href = 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500;700&display=swap';
         document.head.append(preconnect1, preconnect2, stylesheet);
     }, []);
 };
 
 const SectionHeading = ({ num, children }) => (
     <div style={{ display: 'flex', alignItems: 'baseline', gap: '1rem', marginBottom: '1.25rem' }}>
-        <span style={{ fontFamily: "'Anton', sans-serif", fontSize: '1.4rem', color: RULE }}>{String(num).padStart(2, '0')}</span>
-        <h2 style={{ fontFamily: "'Anton', sans-serif", fontSize: 'clamp(1.5rem, 2.6vw, 2rem)', textTransform: 'uppercase' }}>{children}</h2>
+        <span style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: '1.4rem', color: RULE }}>{String(num).padStart(2, '0')}</span>
+        <h2 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: 'clamp(1.5rem, 2.6vw, 2rem)', }}>{children}</h2>
     </div>
 );
 
 const MONO = "'JetBrains Mono', monospace";
-const ANTON = "'Anton', sans-serif";
+const ANTON = "'Bricolage Grotesque', sans-serif";
 
 // Mobile products show their screens in a phone frame. Full-length captures can
 // scroll inside the frame, so a long screen reads the way it does on a phone.
@@ -86,7 +86,7 @@ const CaseStudyTemplate = ({ project, nextProject, decisionsNote, decisionsHeadi
                 <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.75rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: RULE }}>{project.category}</span>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
                     {logo && <div style={{ flex: 'none' }}>{logo}</div>}
-                    <h1 style={{ fontFamily: "'Anton', sans-serif", fontSize: 'clamp(2.6rem, 7vw, 5.2rem)', textTransform: 'uppercase', lineHeight: 0.98, margin: '0.8rem 0 1.1rem' }}>{project.title}</h1>
+                    <h1 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: 'clamp(2.6rem, 7vw, 5.2rem)', lineHeight: 0.98, margin: '0.8rem 0 1.1rem' }}>{project.title}</h1>
                 </div>
                 {project.tagline && <p style={{ fontSize: '1.2rem', fontStyle: 'italic', color: MUTED, maxWidth: '680px', lineHeight: 1.6, marginBottom: '1.75rem' }}>{project.tagline}</p>}
                 <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
@@ -105,7 +105,7 @@ const CaseStudyTemplate = ({ project, nextProject, decisionsNote, decisionsHeadi
             <div style={{ borderTop: `1px solid ${INK}`, borderBottom: `1px solid ${INK}`, maxWidth: '1100px', margin: '0 auto', display: 'grid', gridTemplateColumns: `repeat(${n}, 1fr)` }}>
                 {project.impactMetrics.map((m, i) => (
                     <div key={m.label} style={{ padding: '1.75rem clamp(1rem, 2vw, 1.75rem)', borderRight: i < n - 1 ? `1px solid ${INK}` : 'none' }}>
-                        <span style={{ fontFamily: "'Anton', sans-serif", fontSize: 'clamp(1.6rem, 3vw, 2.4rem)', display: 'block', lineHeight: 1 }}>{m.value}</span>
+                        <span style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: 'clamp(1.6rem, 3vw, 2.4rem)', display: 'block', lineHeight: 1 }}>{m.value}</span>
                         <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.68rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: MUTED }}>{m.label}</span>
                     </div>
                 ))}
@@ -186,7 +186,7 @@ const CaseStudyTemplate = ({ project, nextProject, decisionsNote, decisionsHeadi
                         <SectionHeading num={nextSection()}>What makes it different</SectionHeading>
                         <div style={{ background: INK, color: PAPER, padding: 'clamp(1.5rem, 3vw, 2.25rem)' }}>
                             <span style={{ display: 'inline-block', fontFamily: MONO, fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', padding: '4px 10px', background: project.differentiator.status === 'Live' ? RULE : 'transparent', border: `1px solid ${project.differentiator.status === 'Live' ? RULE : PAPER}`, color: PAPER }}>{project.differentiator.status}</span>
-                            <h3 style={{ fontFamily: ANTON, fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', textTransform: 'uppercase', lineHeight: 1.05, margin: '1rem 0 0.9rem' }}>{project.differentiator.title}</h3>
+                            <h3 style={{ fontFamily: ANTON, fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', lineHeight: 1.05, margin: '1rem 0 0.9rem' }}>{project.differentiator.title}</h3>
                             <p style={{ fontSize: '1.08rem', lineHeight: 1.7, maxWidth: '760px', color: 'rgba(242,240,234,0.88)' }}>{project.differentiator.body}</p>
                             <div className="cs-diff-points" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1rem 2rem', marginTop: '1.5rem' }}>
                                 {project.differentiator.points.map((pt) => (
@@ -215,7 +215,7 @@ const CaseStudyTemplate = ({ project, nextProject, decisionsNote, decisionsHeadi
                             {project.principles.map((pr, i) => (
                                 <div key={pr.title} style={{ borderTop: `4px solid ${INK}`, paddingTop: '1rem' }}>
                                     <span style={{ fontFamily: MONO, fontSize: '0.72rem', color: RULE, letterSpacing: '0.1em' }}>P{i + 1}</span>
-                                    <h3 style={{ fontFamily: ANTON, fontSize: '1.2rem', textTransform: 'uppercase', lineHeight: 1.1, margin: '0.4rem 0 0.55rem' }}>{pr.title}</h3>
+                                    <h3 style={{ fontFamily: ANTON, fontSize: '1.2rem', lineHeight: 1.1, margin: '0.4rem 0 0.55rem' }}>{pr.title}</h3>
                                     <p style={{ fontSize: '0.94rem', lineHeight: 1.65, color: MUTED }}>{pr.desc}</p>
                                 </div>
                             ))}
@@ -228,8 +228,8 @@ const CaseStudyTemplate = ({ project, nextProject, decisionsNote, decisionsHeadi
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.25rem' }}>
                         {project.process.map((p) => (
                             <div key={p.step} style={{ border: `1px solid ${INK}`, padding: '1.5rem' }}>
-                                <span style={{ fontFamily: "'Anton', sans-serif", fontSize: '1.6rem', color: RULE, display: 'block', marginBottom: '0.5rem' }}>{p.step}</span>
-                                <h3 style={{ fontFamily: "'Anton', sans-serif", fontSize: '1.1rem', textTransform: 'uppercase', marginBottom: '0.5rem' }}>{p.title}</h3>
+                                <span style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: '1.6rem', color: RULE, display: 'block', marginBottom: '0.5rem' }}>{p.step}</span>
+                                <h3 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: '1.1rem', marginBottom: '0.5rem' }}>{p.title}</h3>
                                 <p style={{ fontSize: '0.92rem', lineHeight: 1.6, color: MUTED }}>{p.desc}</p>
                             </div>
                         ))}
@@ -262,8 +262,8 @@ const CaseStudyTemplate = ({ project, nextProject, decisionsNote, decisionsHeadi
 
                 <section>
                     <div style={{ display: 'flex', alignItems: 'baseline', gap: '1rem', marginBottom: '0.5rem' }}>
-                        <span style={{ fontFamily: "'Anton', sans-serif", fontSize: '1.4rem', color: RULE }}>{String(nextSection()).padStart(2, '0')}</span>
-                        <h2 style={{ fontFamily: "'Anton', sans-serif", fontSize: 'clamp(1.5rem, 2.6vw, 2rem)', textTransform: 'uppercase' }}>{decisionsHeading || 'Key decisions'}</h2>
+                        <span style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: '1.4rem', color: RULE }}>{String(nextSection()).padStart(2, '0')}</span>
+                        <h2 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: 'clamp(1.5rem, 2.6vw, 2rem)', }}>{decisionsHeading || 'Key decisions'}</h2>
                     </div>
                     <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.78rem', color: MUTED, marginBottom: '2rem' }}>
                         {decisionsNote || 'Every screen below is a screenshot of the live, deployed product, not a mockup.'}
@@ -296,7 +296,7 @@ const CaseStudyTemplate = ({ project, nextProject, decisionsNote, decisionsHeadi
                                     </div>
                                     )}
                                     <div style={{ order: 1 }}>
-                                        <h3 style={{ fontFamily: "'Anton', sans-serif", fontSize: '1.35rem', textTransform: 'uppercase', marginBottom: '0.6rem' }}>{dec.title}</h3>
+                                        <h3 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: '1.35rem', marginBottom: '0.6rem' }}>{dec.title}</h3>
                                         <p style={{ fontSize: '0.98rem', lineHeight: 1.7, color: MUTED }}>{dec.description}</p>
                                     </div>
                                 </div>
@@ -342,7 +342,7 @@ const CaseStudyTemplate = ({ project, nextProject, decisionsNote, decisionsHeadi
                     <div style={{ display: 'flex', flexDirection: 'column' }}>
                         {project.challenges.map((c) => (
                             <div key={c.title} style={{ borderTop: `1px solid ${INK}`, padding: '1.5rem 0' }}>
-                                <h3 style={{ fontFamily: "'Anton', sans-serif", fontSize: '1.2rem', textTransform: 'uppercase', marginBottom: '0.6rem' }}>{c.title}</h3>
+                                <h3 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: '1.2rem', marginBottom: '0.6rem' }}>{c.title}</h3>
                                 <p style={{ fontSize: '0.98rem', lineHeight: 1.7, color: MUTED }}>{c.solution}</p>
                             </div>
                         ))}
@@ -357,7 +357,7 @@ const CaseStudyTemplate = ({ project, nextProject, decisionsNote, decisionsHeadi
                         <div>
                             {project.metrics.items.map((m) => (
                                 <div key={m.name} className="cs-metric-row" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 0.42fr) minmax(0, 1fr)', gap: '1.5rem', borderTop: `1px solid ${INK}`, padding: '1.1rem 0', alignItems: 'baseline' }}>
-                                    <h3 style={{ fontFamily: ANTON, fontSize: '1.1rem', textTransform: 'uppercase', lineHeight: 1.15 }}>{m.name}</h3>
+                                    <h3 style={{ fontFamily: ANTON, fontSize: '1.1rem', lineHeight: 1.15 }}>{m.name}</h3>
                                     <p style={{ fontSize: '0.98rem', lineHeight: 1.65, color: MUTED, margin: 0 }}>{m.why}</p>
                                 </div>
                             ))}
@@ -371,7 +371,7 @@ const CaseStudyTemplate = ({ project, nextProject, decisionsNote, decisionsHeadi
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem', marginBottom: '1.5rem' }}>
                         {project.outcomes.map((o, idx) => (
                             <div key={idx} style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
-                                <span style={{ color: RULE, fontFamily: "'Anton', sans-serif", flex: 'none' }}>→</span>
+                                <span style={{ color: RULE, fontFamily: "'Bricolage Grotesque', sans-serif", flex: 'none' }}>→</span>
                                 <p style={{ fontSize: '1rem', lineHeight: 1.7, margin: 0 }}>{o}</p>
                             </div>
                         ))}
@@ -390,7 +390,7 @@ const CaseStudyTemplate = ({ project, nextProject, decisionsNote, decisionsHeadi
             {nextProject && (
                 <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '3rem clamp(1.25rem, 3vw, 2rem) 4rem', borderTop: `1px solid ${INK}`, marginTop: '2.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
                     <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.75rem', color: MUTED, textTransform: 'uppercase' }}>Next case study</span>
-                    <Link to={nextProject.to} style={{ fontFamily: "'Anton', sans-serif", fontSize: '1.5rem', textTransform: 'uppercase', color: INK, textDecoration: 'none' }}>{nextProject.title} →</Link>
+                    <Link to={nextProject.to} style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: '1.5rem', color: INK, textDecoration: 'none' }}>{nextProject.title} →</Link>
                 </div>
             )}
             <div style={{ borderTop: `4px solid ${INK}` }} />

@@ -38,7 +38,7 @@ const Project4 = () => {
             <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '3.5rem clamp(1.25rem,3vw,2rem) 2rem' }}>
                 <Link to="/about" style={{ display: 'inline-block', marginBottom: '1.5rem', fontFamily: "'JetBrains Mono', monospace", fontSize: '0.78rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: MUTED, textDecoration: 'none' }}>← Back to about</Link>
                 <span style={{ display: 'block', fontFamily: "'JetBrains Mono', monospace", fontSize: '0.75rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: RULE }}>Design foundation</span>
-                <h1 style={{ fontFamily: "'Anton', sans-serif", fontSize: 'clamp(2.4rem, 6vw, 4.2rem)', textTransform: 'uppercase', lineHeight: 1.02, margin: '0.8rem 0 1.25rem' }}>
+                <h1 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: 'clamp(2.4rem, 6vw, 4.2rem)', lineHeight: 1.02, margin: '0.8rem 0 1.25rem' }}>
                     Lens &amp; Light
                 </h1>
                 <p style={{ fontSize: '1.1rem', color: MUTED, maxWidth: '640px', lineHeight: 1.7 }}>

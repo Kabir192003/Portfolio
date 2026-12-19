@@ -18,7 +18,7 @@ const MONO = "'JetBrains Mono', monospace";
 
 const wrap = { maxWidth: '1100px', margin: '0 auto', padding: '0 clamp(1.25rem,3vw,2rem)' };
 const label = { fontFamily: MONO, fontSize: '0.72rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: RULE };
-const h2 = { fontFamily: "'Anton', sans-serif", fontSize: 'clamp(1.6rem, 3.5vw, 2.4rem)', textTransform: 'uppercase', lineHeight: 1.05, margin: '0.5rem 0 1rem' };
+const h2 = { fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: 'clamp(1.6rem, 3.5vw, 2.4rem)', lineHeight: 1.05, margin: '0.5rem 0 1rem' };
 
 const Section = ({ eyebrow, title, children }) => (
     <section style={{ borderTop: `1px solid ${INK}`, padding: '2.5rem 0' }}>
@@ -59,7 +59,7 @@ const MscProject = ({ slug: fixedSlug }) => {
             <div style={{ borderTop: `4px solid ${INK}` }} />
             <header style={{ ...wrap, padding: '3rem clamp(1.25rem,3vw,2rem) 2rem' }}>
                 <Link to={p.backTo || '/msc'} style={{ ...label, textDecoration: 'none' }}>{p.backLabel || '← Studio work'}</Link>
-                <h1 style={{ fontFamily: "'Anton', sans-serif", fontSize: 'clamp(2.4rem, 6.5vw, 4.8rem)', textTransform: 'uppercase', lineHeight: 0.98, margin: '0.9rem 0 1rem' }}>{p.title}</h1>
+                <h1 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: 'clamp(2.4rem, 6.5vw, 4.8rem)', lineHeight: 0.98, margin: '0.9rem 0 1rem' }}>{p.title}</h1>
                 <div style={{ fontFamily: MONO, fontSize: '0.78rem', color: FAINT, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
                     {p.module} · {p.tool}
                 </div>
@@ -122,7 +122,7 @@ const MscProject = ({ slug: fixedSlug }) => {
                 <div className="msc-stats" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0,1fr))', border: `1px solid ${INK}` }}>
                     {p.stats.map((s, i) => (
                         <div key={s.label} style={{ padding: '1.25rem', borderLeft: i ? `1px solid ${INK}` : 'none' }}>
-                            <div style={{ fontFamily: "'Anton', sans-serif", fontSize: '2.2rem', lineHeight: 1 }}>{s.value}</div>
+                            <div style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: '2.2rem', lineHeight: 1 }}>{s.value}</div>
                             <div style={{ fontFamily: MONO, fontSize: '0.7rem', color: FAINT, marginTop: '0.4rem', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{s.label}</div>
                         </div>
                     ))}

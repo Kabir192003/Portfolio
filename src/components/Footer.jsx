@@ -53,6 +53,7 @@ const styles = {
     },
     wordmark: {
         fontFamily: 'var(--font-logo)',
+        fontWeight: 700,
         fontSize: '1rem',
         fontWeight: 600,
         color: 'var(--text-primary)',

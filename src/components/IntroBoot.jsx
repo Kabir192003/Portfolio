@@ -114,7 +114,7 @@ const IntroBoot = () => {
             </div>
 
             <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', padding: '1.4rem clamp(1.25rem,3vw,3rem)', borderTop: `1px solid ${INK}` }}>
-                <span style={{ fontFamily: "'Anton', sans-serif", fontSize: '1.6rem', textTransform: 'uppercase', color: INK }}>Kabir<span style={{ color: RULE }}>::</span>Scope<span style={{ color: RULE }}>()</span></span>
+                <span style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: '1.6rem', color: INK }}>Kabir<span style={{ color: RULE }}>::</span>Scope<span style={{ color: RULE }}>()</span></span>
                 <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.72rem', letterSpacing: '0.1em', color: MUTED, minWidth: '14em', textAlign: 'right' }}>{BOOT_LINES[lineIdx]}</span>
             </div>
         </div>

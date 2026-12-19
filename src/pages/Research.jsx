@@ -16,8 +16,8 @@ const OBJECTIVES = [
 
 const SectionHeading = ({ num, children }) => (
     <div style={{ display: 'flex', alignItems: 'baseline', gap: '1rem', marginBottom: '1.25rem' }}>
-        <span style={{ fontFamily: "'Anton', sans-serif", fontSize: '1.4rem', color: RULE }}>{num}</span>
-        <h2 style={{ fontFamily: "'Anton', sans-serif", fontSize: 'clamp(1.5rem, 2.6vw, 2rem)', textTransform: 'uppercase' }}>{children}</h2>
+        <span style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: '1.4rem', color: RULE }}>{num}</span>
+        <h2 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: 'clamp(1.5rem, 2.6vw, 2rem)', }}>{children}</h2>
     </div>
 );
 
@@ -31,7 +31,7 @@ const Research = () => {
         >
             <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '3.5rem clamp(1.25rem,3vw,2rem) 2rem' }}>
                 <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.75rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: RULE }}>Research · IBM Mentorship Program</span>
-                <h1 style={{ fontFamily: "'Anton', sans-serif", fontSize: 'clamp(2.2rem, 5vw, 3.8rem)', textTransform: 'uppercase', lineHeight: 1.02, margin: '0.8rem 0 1.25rem' }}>
+                <h1 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: 'clamp(2.2rem, 5vw, 3.8rem)', lineHeight: 1.02, margin: '0.8rem 0 1.25rem' }}>
                     Immersive Media and User Perception
                 </h1>
                 <p style={{ fontSize: '1.1rem', color: MUTED, maxWidth: '680px', lineHeight: 1.7 }}>
@@ -81,7 +81,7 @@ const Research = () => {
                     <div style={{ display: 'flex', flexDirection: 'column' }}>
                         {OBJECTIVES.map((o, idx) => (
                             <div key={o} style={{ borderTop: `1px solid ${INK}`, padding: '1.5rem 0', display: 'flex', gap: '1.25rem', alignItems: 'flex-start' }}>
-                                <span style={{ fontFamily: "'Anton', sans-serif", fontSize: '1.1rem', color: RULE, flex: 'none' }}>{String(idx + 1).padStart(2, '0')}</span>
+                                <span style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: '1.1rem', color: RULE, flex: 'none' }}>{String(idx + 1).padStart(2, '0')}</span>
                                 <p style={{ fontSize: '1rem', lineHeight: 1.7, margin: 0 }}>{o}</p>
                             </div>
                         ))}

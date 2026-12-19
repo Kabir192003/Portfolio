@@ -9,7 +9,7 @@ const PAPER = '#f2f0ea';
 const RULE = '#2e2bef';
 const MUTED = '#3a3833';
 const MONO = "'JetBrains Mono', monospace";
-const ANTON = "'Anton', sans-serif";
+const ANTON = "'Bricolage Grotesque', sans-serif";
 
 const PAGE_NAMES = {
     '/': 'Home',
@@ -117,7 +117,7 @@ const Stats = () => {
             <div style={{ borderTop: `4px solid ${INK}` }} />
             <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '2.5rem clamp(1.25rem, 3vw, 2rem) 4rem' }}>
                 <span style={{ ...label, color: RULE, letterSpacing: '0.16em' }}>Private · site analytics</span>
-                <h1 style={{ fontFamily: ANTON, fontSize: 'clamp(2.6rem, 7vw, 5rem)', textTransform: 'uppercase', lineHeight: 0.98, margin: '0.8rem 0 1.1rem' }}>Visitors</h1>
+                <h1 style={{ fontFamily: ANTON, fontSize: 'clamp(2.6rem, 7vw, 5rem)', lineHeight: 0.98, margin: '0.8rem 0 1.1rem' }}>Visitors</h1>
 
                 {(status === 'locked' || status === 'wrong') && (
                     <form onSubmit={submit} style={{ maxWidth: 460, borderLeft: `4px solid ${RULE}`, paddingLeft: '1.25rem' }}>
@@ -202,7 +202,7 @@ const Stats = () => {
                         </div>
 
                         <section style={{ marginTop: '3rem' }}>
-                            <h2 style={{ fontFamily: ANTON, fontSize: '1.5rem', textTransform: 'uppercase', marginBottom: '1rem' }}>Visitors per day</h2>
+                            <h2 style={{ fontFamily: ANTON, fontSize: '1.5rem', marginBottom: '1rem' }}>Visitors per day</h2>
                             <Chart daily={daily} max={max} />
                             <p style={{ ...label, textTransform: 'none', letterSpacing: 0, marginTop: '0.9rem', maxWidth: 720, lineHeight: 1.7 }}>
                                 A visitor counts once per day. Someone who comes back tomorrow counts again, because the site deliberately doesn't recognise people across days.
@@ -344,7 +344,7 @@ const niceMax = (v) => {
 function Table({ title, head, rows, empty }) {
     return (
         <section>
-            <h2 style={{ fontFamily: ANTON, fontSize: '1.5rem', textTransform: 'uppercase', marginBottom: '0.6rem' }}>{title}</h2>
+            <h2 style={{ fontFamily: ANTON, fontSize: '1.5rem', marginBottom: '0.6rem' }}>{title}</h2>
             {rows.length === 0 ? (
                 <p style={{ ...label, textTransform: 'none', letterSpacing: 0, padding: '1rem 0', borderTop: `1px solid ${INK}` }}>{empty}</p>
             ) : (
@@ -379,7 +379,7 @@ function Devices({ devices }) {
     const total = devices.reduce((t, d) => t + d.visitors, 0);
     return (
         <section>
-            <h2 style={{ fontFamily: ANTON, fontSize: '1.5rem', textTransform: 'uppercase', marginBottom: '0.6rem' }}>Phone or laptop</h2>
+            <h2 style={{ fontFamily: ANTON, fontSize: '1.5rem', marginBottom: '0.6rem' }}>Phone or laptop</h2>
             {total === 0 ? (
                 <p style={{ ...label, textTransform: 'none', letterSpacing: 0, padding: '1rem 0', borderTop: `1px solid ${INK}` }}>No visitors yet.</p>
             ) : (

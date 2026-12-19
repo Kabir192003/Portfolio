@@ -40,7 +40,7 @@ const Projects = () => {
             <header style={{ maxWidth: '1400px', margin: '0 auto', padding: '3.5rem clamp(1.25rem,3vw,3rem) 2rem', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '2rem', flexWrap: 'wrap' }}>
                 <div>
                     <span style={{ fontFamily: MONO, fontSize: '0.72rem', letterSpacing: '0.18em', color: FAINT, textTransform: 'uppercase' }}>08 case studies · 05 live products</span>
-                    <h1 style={{ fontFamily: ANTON, fontSize: 'clamp(3rem, 9vw, 6.5rem)', lineHeight: 0.9, textTransform: 'uppercase', margin: '0.6rem 0 0' }}>
+                    <h1 style={{ fontFamily: ANTON, fontSize: 'clamp(3rem, 9vw, 6.5rem)', lineHeight: 0.9, margin: '0.6rem 0 0' }}>
                         Work<span style={{ color: RULE }}>.</span>
                     </h1>
                 </div>

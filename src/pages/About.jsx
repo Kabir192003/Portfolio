@@ -90,7 +90,7 @@ const FaqRow = ({ item, open, onToggle }) => (
                 color: INK,
             }}
         >
-            <span style={{ fontFamily: "'Anton', sans-serif", fontSize: 'clamp(1.05rem, 2.2vw, 1.4rem)', textTransform: 'uppercase', letterSpacing: '0.01em' }}>{item.q}</span>
+            <span style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: 'clamp(1.05rem, 2.2vw, 1.4rem)', letterSpacing: '0.01em' }}>{item.q}</span>
             <span style={{ flex: 'none', width: '1.6rem', height: '1.6rem', border: `1px solid ${INK}`, display: 'grid', placeItems: 'center', fontFamily: "'JetBrains Mono', monospace", fontSize: '1rem', color: open ? RULE : INK, borderColor: open ? RULE : INK, transform: open ? 'rotate(45deg)' : 'none', transition: 'transform 0.2s' }}>+</span>
         </button>
         <div style={{ maxHeight: open ? '400px' : '0px', overflow: 'hidden', transition: 'max-height 0.35s ease' }}>
@@ -111,7 +111,7 @@ const About = () => {
             {/* Hero */}
             <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '3.5rem clamp(1.25rem,3vw,2rem) 2.5rem' }}>
                 <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.75rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: RULE }}>About</span>
-                <h1 style={{ fontFamily: "'Anton', sans-serif", fontSize: 'clamp(2.4rem, 6vw, 4.2rem)', textTransform: 'uppercase', lineHeight: 1.02, margin: '0.8rem 0 1.25rem' }}>
+                <h1 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: 'clamp(2.4rem, 6vw, 4.2rem)', lineHeight: 1.02, margin: '0.8rem 0 1.25rem' }}>
                     What the case studies<br />don't show.
                 </h1>
                 <p style={{ fontSize: '1.1rem', color: MUTED, maxWidth: '640px', lineHeight: 1.7 }}>
@@ -164,7 +164,7 @@ const About = () => {
                 <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', position: 'relative', padding: '0 1rem 2.5rem' }} className="about-route-map">
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem', flex: 'none' }}>
                         <BuddhaMark />
-                        <h3 style={{ fontFamily: "'Anton', sans-serif", fontSize: '1.3rem', textTransform: 'uppercase' }}>Hyderabad</h3>
+                        <h3 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: '1.3rem', }}>Hyderabad</h3>
                         <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.7rem', color: MUTED }}>WHERE IT STARTED</span>
                     </div>
 
@@ -175,7 +175,7 @@ const About = () => {
 
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem', flex: 'none' }}>
                         <SpireMark />
-                        <h3 style={{ fontFamily: "'Anton', sans-serif", fontSize: '1.3rem', textTransform: 'uppercase' }}>Dublin</h3>
+                        <h3 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: '1.3rem', }}>Dublin</h3>
                         <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.7rem', color: MUTED }}>WHERE IT'S GOING</span>
                     </div>
                 </div>
@@ -183,7 +183,7 @@ const About = () => {
                 <div style={{ borderTop: `1px solid ${INK}`, display: 'grid', gridTemplateColumns: `repeat(${TIMELINE.length}, 1fr)`, gap: '1rem' }} className="about-timeline-grid">
                     {TIMELINE.map((t) => (
                         <div key={t.year + t.label} style={{ borderLeft: `1px solid ${INK}`, paddingLeft: '0.85rem', paddingTop: '1rem' }}>
-                            <span style={{ fontFamily: "'Anton', sans-serif", fontSize: '1.1rem', color: RULE, display: 'block' }}>{t.year}</span>
+                            <span style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: '1.1rem', color: RULE, display: 'block' }}>{t.year}</span>
                             <span style={{ fontSize: '0.88rem', display: 'block', marginTop: '0.3rem', lineHeight: 1.4 }}>{t.label}</span>
                             <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.68rem', color: MUTED, display: 'block', marginTop: '0.3rem' }}>{t.place}</span>
                         </div>
@@ -211,7 +211,7 @@ const About = () => {
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                         {INTEREST_STATS.map((s) => (
                             <div key={s.label} style={{ borderTop: `1px solid ${INK}`, paddingTop: '0.9rem' }}>
-                                <h3 style={{ fontFamily: "'Anton', sans-serif", fontSize: '1.8rem', margin: 0 }}>{s.value}</h3>
+                                <h3 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: '1.8rem', margin: 0 }}>{s.value}</h3>
                                 <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.72rem', letterSpacing: '0.06em', textTransform: 'uppercase', color: MUTED }}>{s.label}</span>
                             </div>
                         ))}
@@ -243,7 +243,7 @@ const About = () => {
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '2rem', marginBottom: '2.5rem' }}>
                     {CAPABILITIES.map((c) => (
                         <div key={c.area} style={{ borderTop: `2px solid ${INK}`, paddingTop: '0.9rem' }}>
-                            <h3 style={{ fontFamily: "'Anton', sans-serif", fontSize: '1.15rem', letterSpacing: '0.02em', marginBottom: '0.6rem' }}>{c.area}</h3>
+                            <h3 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: '1.15rem', letterSpacing: '0.02em', marginBottom: '0.6rem' }}>{c.area}</h3>
                             <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.8rem', color: MUTED, lineHeight: 1.7 }}>{c.items}</p>
                         </div>
                     ))}

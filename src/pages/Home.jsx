@@ -377,7 +377,7 @@ const Home = () => {
                 .home-stack-group { padding: 1.4rem 1.4rem 1.6rem; border-right: 1px solid ${INK}; }
                 .home-stack-group:last-child { border-right: none; }
                 .home-stack-head { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 2px solid ${INK}; padding-bottom: 0.6rem; margin-bottom: 1rem; }
-                .home-stack-head h3 { font-family: ${ANTON}; font-size: 1.25rem; text-transform: uppercase; margin: 0; }
+                .home-stack-head h3 { font-family: ${ANTON}; font-size: 1.25rem; margin: 0; }
                 .home-stack-head span { font-family: ${MONO}; font-size: 0.7rem; color: ${RULE}; font-weight: 700; }
                 .home-stack ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
                 .home-stack li { font-family: ${MONO}; font-size: 0.74rem; border: 1px solid ${INK}; padding: 5px 9px; background: #fff; transition: background 0.2s, color 0.2s; }
@@ -387,7 +387,7 @@ const Home = () => {
                 .home-caps > div { border-top: 2px solid ${INK}; padding-top: 1rem; display: flex; flex-direction: column; }
                 .home-cap-num { font-family: ${MONO}; font-size: 0.7rem; color: ${FAINT}; display: flex; align-items: center; gap: 0.6rem; }
                 .home-cap-edge { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: ${RULE}; border: 1px solid ${RULE}; padding: 1px 6px; }
-                .home-caps h3 { font-family: ${ANTON}; font-size: 1.35rem; text-transform: uppercase; margin: 0.35rem 0 0.6rem; }
+                .home-caps h3 { font-family: ${ANTON}; font-size: 1.35rem; margin: 0.35rem 0 0.6rem; }
                 .home-caps p { font-size: 0.98rem; line-height: 1.6; color: ${MUTED}; margin: 0 0 1rem; }
                 .home-cap-tools { margin-top: auto; font-family: ${MONO}; font-size: 0.7rem; line-height: 1.7; color: ${INK}; }
 

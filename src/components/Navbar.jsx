@@ -122,6 +122,7 @@ const styles = {
     },
     logoText: {
         fontFamily: 'var(--font-logo)',
+        fontWeight: 700,
         fontSize: '1.15rem',
         letterSpacing: '0.02em',
         color: 'var(--text-primary)',
