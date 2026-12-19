@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { lensFor } from '../data/lenses';
+import { lensFor, rememberLens, currentLens } from '../data/lenses';
 import { motion } from 'framer-motion';
 import { WORKS, WorkCard } from '../components/WorkCard';
 
@@ -135,7 +135,9 @@ const Doodles = () => (
 );
 
 const Home = () => {
-    const lens = lensFor(useParams().lens);
+    const param = useParams().lens;
+    if (param) rememberLens(param);
+    const lens = lensFor(param || currentLens());
     const featured = WORKS.find((w) => w.id === lens.featured);
     const selected = lens.selected.map((id) => WORKS.find((w) => w.id === id)).filter(Boolean);
     const scrollToWork = (e) => {

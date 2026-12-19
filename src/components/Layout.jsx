@@ -1,4 +1,4 @@
-import { LENSES } from '../data/lenses';
+import { LENSES, currentLens } from '../data/lenses';
 import React, { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
@@ -6,7 +6,6 @@ import Footer from './Footer';
 import { trackDownload } from '../lib/analytics';
 import CustomCursor from './CustomCursor';
 
-const BASE_TITLE = 'Kabir Sharma · Product Designer';
 const PAGE_TITLES = {
     '/projects': 'Work',
     '/speedrun': 'Speedrun',
@@ -34,8 +33,8 @@ const Layout = () => {
     const { pathname } = useLocation();
     useEffect(() => {
         const page = PAGE_TITLES[pathname];
-        const lens = pathname.startsWith('/for/') && LENSES[pathname.slice(5)];
-        document.title = page ? `${page} · Kabir Sharma` : lens ? `Kabir Sharma · ${lens.title}` : BASE_TITLE;
+        const lens = (pathname.startsWith('/for/') && LENSES[pathname.slice(5)]) || LENSES[currentLens()];
+        document.title = page ? `${page} · Kabir Sharma` : `Kabir Sharma · ${lens.title}`;
     }, [pathname]);
 
     // Count CV downloads from any link to the PDF, wherever it sits on the site.

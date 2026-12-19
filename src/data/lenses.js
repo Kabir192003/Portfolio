@@ -45,3 +45,9 @@ export const LENSES = {
     },
 };
 export const lensFor = (key) => LENSES[key] || LENSES.default;
+
+// The role a visitor arrived through, kept for the whole visit so Experience and the
+// case studies can lead with the same angle. Only set by a /for/:lens link.
+const KEY = 'kabiroscope:lens';
+export const rememberLens = (key) => { try { if (LENSES[key] && key !== 'default') sessionStorage.setItem(KEY, key); } catch { /* private mode */ } };
+export const currentLens = () => { try { const k = sessionStorage.getItem(KEY); return LENSES[k] ? k : 'default'; } catch { return 'default'; } };
