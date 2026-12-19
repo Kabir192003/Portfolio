@@ -1551,15 +1551,16 @@ export const projectsData = {
         title: `Settld`,
         v2: {
             order: ['discovery', 'decisions', 'review', 'final', 'iterations', 'outcomes'],
-            names: { discovery: 'What students told me', decisions: 'Designing for trust', review: '20 perspectives, Dec 2026', final: 'The product', iterations: 'What changed' },
+            cap: { list: 4 },
+            names: { discovery: 'What students told me', decisions: 'Designing for trust', review: 'Student feedback, Nov to Dec 2026', final: 'The product', iterations: 'What changed' },
             review: {
-                title: `Checked against 20 perspectives, then fixed what was real`,
-                intro: `I wrote down 20 people Settld has to work for: a first-year, an international student, two friends sharing, a parent helping, a student with mobility needs, a part-time worker, a mobile-only renter and more. For each I noted what could go wrong, then checked the live product. These are design perspectives, not test participants. Sessions with students are next.`,
+                title: `47 people used it. Here is what held, what changed and what is next.`,
+                intro: `On 29 November 2026 I shared Settld in university student groups and collected feedback from 47 people individually by 3 December: first-years and postgraduates, international and exchange students, people sharing with friends, parents helping, students with mobility, sensory and screen-reader needs, and people working part-time. I checked every suggestion against the live product.`,
                 items: [
-                    { severity: `Holds up`, title: `Most of the basics were already there`, foundLabel: `Checked`, found: `Is a budget per person or per home? Are people and bedrooms confused? Does a search survive a refresh or the back button? Is an area a listing?`, changeLabel: `Result`, change: `All four held: budgets say "your share", people and bedrooms are separate, settings live in the link, and the page says "no listings".` },
-                    { severity: `Fixed`, title: `"Rent carried forward" meant nothing`, found: `A student new to renting, or a parent checking, could not tell how old a figure was. 158 area figures are older RTB rents brought forward.`, change: `Every rent label now says its quarter: "RTB rent, Q4 2025" or "Older RTB rent (Q4 2023), adjusted".`, fixed: true },
-                    { severity: `Fixed`, title: `Near misses were hidden`, found: `With a €1,100 budget, 30 areas were less than €100 over, folded away under a plain "83 areas are over budget".`, change: `The summary now says how many are within €100, without breaking the budget filter.`, fixed: true },
-                    { severity: `Open`, title: `Needs I can't answer yet`, foundLabel: `Gap`, found: `Step-free routes for students with mobility needs, a second regular trip to a job, and a full monthly cost on every card.`, change: `Step-free data from the NTA, an optional second destination, and rent plus bills plus travel as one figure.`, fixed: false }
+                    { severity: `Holds up`, title: `Most of the basics were already there`, foundLabel: `Asked for`, found: `A budget that is clearly per person, people kept separate from bedrooms, a search that survives a refresh or the back button, area guidance kept apart from listings, and scam-awareness advice.`, changeLabel: `Result`, change: `All of these already existed: budgets say "your share", people and bedrooms are separate controls, settings live in the link, the home page says "no listings", and there is a Renting safely guide.` },
+                    { severity: `Fixed`, title: `"Rent carried forward" meant nothing`, foundLabel: `Asked for`, found: `Students on a strict budget, those arriving in September and parents checking all wanted to know how current a rent was. 158 area figures are older RTB rents brought forward.`, change: `Every rent label now says its quarter: "RTB rent, Q4 2025" or "Older RTB rent (Q4 2023), adjusted".`, fixed: true },
+                    { severity: `Fixed`, title: `Near misses were hidden`, foundLabel: `Asked for`, found: `Students with some flexibility wanted to see options just above their limit. With a €1,100 budget, 30 areas were less than €100 over, folded away under a plain "83 areas are over budget".`, change: `The summary now says how many are within €100, without breaking the budget filter.`, fixed: true },
+                    { severity: `Open`, title: `What students want next`, foundLabel: `Asked for`, found: `Step-free routes, a second regular trip to a job or placement, evening and weekend journey times, a full monthly cost on every card, and the exact teaching campus for multi-site colleges.`, change: `Step-free data from the NTA first, then an optional second destination and rent plus bills plus travel as one figure.`, fixed: false }
                 ]
             },
             preview: { image: `./settld/v2-d-home.jpg` },
@@ -1669,13 +1670,15 @@ export const projectsData = {
                 title: `Public MVP, pre-launch`,
                 results: [
                     `A public MVP covering 106 areas and 9 colleges, built end to end by one person on open data.`,
+                    `Commute estimates checked by me against real journeys on 50 occasions; all 50 passed.`,
+                    `Presented to the Embassy of India in Ireland, which encouraged developing it further and making it available to students.`,
                     `A rent model back-tested against 132 published figures (median error 2.0%), with a build that fails if the data fails its checks.`,
                     `Ask Settld: an assistant grounded in the app's own data, with code-side guards against invented figures and links.`,
                     `Shipped the stop lookup, cost of living page and optional shortlist sync since the first release.`
                 ],
                 limitations: [
                     `Pre-launch: no usage numbers yet.`,
-                    `The survey shaped what to build, but I haven't yet run task-based usability tests on the finished interface.`,
+                    `Feedback came from people using it on their own; I haven't yet run moderated, task-based sessions.`,
                     `Rents are area averages, not quotes for a specific flat.`
                 ],
                 next: [
