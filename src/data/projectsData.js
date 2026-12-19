@@ -892,8 +892,18 @@ export const projectsData = {
     project6: {
         title: `StyleBook AI`,
         v2: {
-            names: { review: 'Walkthrough, Dec 2026' },
-            order: ['ds', 'discovery', 'decisions', 'review', 'final', 'outcomes'],
+            names: { review: 'Walkthrough, Dec 2026', review2: 'User testing, Aug 2026' },
+            order: ['ds', 'discovery', 'decisions', 'review2', 'review', 'final', 'outcomes'],
+            review2: {
+                title: `20 people used it. Here is what they valued and asked for.`,
+                intro: `On 24 August 2026, 20 people used StyleBook at Trinity Business School: first-time users and design students, professional designers, React, Tailwind and Flutter developers, an accessibility specialist, freelancers and an agency owner. For each I noted what they valued, what got in the way and what they suggested, then checked every suggestion against the product.`,
+                items: [
+                    { severity: `What they valued`, title: `One place, AI plus control`, foundLabel: `Liked`, found: `A complete system in one place, AI generation next to manual Studio controls, developer-ready exports, and contrast verification built in.`, changeLabel: `Kept`, change: `These stay the core of the product.` },
+                    { severity: `Already there`, title: `Several asks were already built`, foundLabel: `Asked for`, found: `Example prompts for people facing an empty box, measured contrast ratios rather than claims, Flutter and Tailwind exports, and a dashboard of named projects.`, changeLabel: `Result`, change: `All four already existed. The lesson was discoverability: people asked for things they had not found.` },
+                    { severity: `Fixed`, title: `Get to the generator faster`, foundLabel: `Asked for`, found: `Time-pressed users wanted direct access instead of a long intro before they could type a brief.`, change: `The intro now runs in about 1.2 seconds, once per session, and the brief box is the first thing on the page.`, fixed: true },
+                    { severity: `Next`, title: `Control, proof and handover`, foundLabel: `Asked for`, found: `Lock individual tokens and regenerate the rest; simulate colour-vision deficiency; preview a storefront, not just swatches; share a branded style guide with a client.`, change: `Token locking first, since designers asked for it most directly, then colour-vision simulation.`, fixed: false }
+                ]
+            },
             review: {
                 title: `Using it as a designer with a real brief`,
                 intro: `I went back to the live product as a designer with a brief ("a calm, premium skincare brand for Gen Z") and generated, edited and previewed a system. This was a persona walkthrough against the live build, not a study with outside participants.`,

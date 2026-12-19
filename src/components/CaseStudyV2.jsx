@@ -78,8 +78,24 @@ const CaseStudyV2 = ({ project, nextProject, logo }) => {
     const ds = v.designSystem;
     // Shorter by default: a recruiter skims, so each section shows its strongest items only.
     const cap = { findings: 3, decisions: 3, iterations: 2, screens: 3, list: 2, ...(v.cap || {}) };
-    const renderOrder = (v.order || ['ds', 'discovery', 'decisions', 'iterations', 'review', 'final', 'outcomes']).filter((k) => k === 'ds' ? !!ds : k === 'review' ? !!v.review : !!v[k]);
+    const renderOrder = (v.order || ['ds', 'discovery', 'decisions', 'iterations', 'review', 'final', 'outcomes']).filter((k) => k === 'ds' ? !!ds : k.startsWith('review') ? !!v[k] : !!v[k]);
     const n = (k) => renderOrder.indexOf(k) + 2;
+    const renderReview = (k) => v[k] && (
+            <Section num={n(k)} name={v.names?.[k] || 'Evaluation'} title={v[k].title}>
+                {v[k].intro && <p className="cs2-body">{v[k].intro}</p>}
+                <div className="cs2-review">
+                    {v[k].items.map((it, i) => (
+                        <article key={it.title} className="cs2-review-item">
+                            <span className="cs2-fnum">{String(i + 1).padStart(2, '0')} · {it.severity}</span>
+                            <h3>{it.title}</h3>
+                            <p><Label tone={MUTED}>{it.foundLabel || 'Found'}</Label>{it.found}</p>
+                            <p><Label>{it.changeLabel || (it.fixed ? 'Fixed' : 'Next')}</Label>{it.change}</p>
+                        </article>
+                    ))}
+                </div>
+                {v[k].note && <p className="cs2-note">{v[k].note}</p>}
+            </Section>
+        );
     const sections = {
         ds: (
             <>
@@ -207,22 +223,8 @@ const CaseStudyV2 = ({ project, nextProject, logo }) => {
                 </Section>
             </>
         ),
-        review: v.review && (
-            <Section num={n('review')} name={v.names?.review || 'Evaluation'} title={v.review.title}>
-                {v.review.intro && <p className="cs2-body">{v.review.intro}</p>}
-                <div className="cs2-review">
-                    {v.review.items.map((it, i) => (
-                        <article key={it.title} className="cs2-review-item">
-                            <span className="cs2-fnum">{String(i + 1).padStart(2, '0')} · {it.severity}</span>
-                            <h3>{it.title}</h3>
-                            <p><Label tone={MUTED}>{it.foundLabel || 'Found'}</Label>{it.found}</p>
-                            <p><Label>{it.changeLabel || (it.fixed ? 'Fixed' : 'Next')}</Label>{it.change}</p>
-                        </article>
-                    ))}
-                </div>
-                {v.review.note && <p className="cs2-note">{v.review.note}</p>}
-            </Section>
-        ),
+        review: renderReview('review'),
+        review2: renderReview('review2'),
     };
 
     return (
