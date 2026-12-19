@@ -76,7 +76,154 @@ const CaseStudyV2 = ({ project, nextProject, logo }) => {
     const v = project.v2;
     const o = v.overview;
     const ds = v.designSystem;
-    const offset = ds ? 1 : 0;
+    // Shorter by default: a recruiter skims, so each section shows its strongest items only.
+    const cap = { findings: 3, decisions: 3, iterations: 2, screens: 3, list: 2, ...(v.cap || {}) };
+    const renderOrder = (v.order || ['ds', 'discovery', 'decisions', 'iterations', 'review', 'final', 'outcomes']).filter((k) => k === 'ds' ? !!ds : k === 'review' ? !!v.review : !!v[k]);
+    const n = (k) => renderOrder.indexOf(k) + 2;
+    const sections = {
+        ds: (
+            <>
+                {ds && (
+                    <div id="design-system" className="cs2-system-anchor">
+                        <Section num={n('ds')} name={v.names?.ds || "Design system"} title={ds.title}>
+                            <div className="cs2-system-intro">
+                                <div>
+                                    <Label>Design foundation</Label>
+                                    <a href={ds.href} target="_blank" rel="noopener noreferrer" className="cs2-system-link">{ds.name} ↗</a>
+                                </div>
+                                <p className="cs2-body">{ds.intro}</p>
+                            </div>
+                            <div className="cs2-findings">
+                                {ds.foundations.slice(0, 3).map((f, i) => <div className="cs2-finding" key={f.title}>
+                                    <span className="cs2-fnum">{String(i + 1).padStart(2, '0')}</span>
+                                    <h3>{f.title}</h3><p>{f.text}</p>
+                                </div>)}
+                            </div>
+                            <p className="cs2-note">{ds.note}</p>
+                            <div className="cs2-system-evidence">
+                                {ds.evidence.map((e) => <figure key={e.title} className="cs2-screen">
+                                    <Visual image={e.image} alt={`${project.title}: ${e.title}`} />
+                                    <figcaption><h3>{e.title}</h3><p>{e.note}</p></figcaption>
+                                </figure>)}
+                            </div>
+                        </Section>
+                    </div>
+                )}
+            </>
+        ),
+        discovery: (
+            <>
+                {v.discovery && (<>
+                {/* Discovery */}
+                <Section num={n('discovery')} name={v.names?.discovery || "Discovery"} title={v.discovery.title}>
+                    {v.discovery.intro && <p className="cs2-body">{v.discovery.intro}</p>}
+                    {v.discovery.visual && <div style={{ margin: '1.75rem 0' }}><Visual {...v.discovery.visual} alt="Discovery" /></div>}
+                    {v.discovery.visuals?.slice(0, 1).map((vis, i) => <figure key={i} style={{ margin: '1.75rem 0 0' }}><Visual {...vis} alt={vis.caption || 'Discovery'} />{vis.caption && <figcaption className="cs2-note" style={{ marginTop: '0.6rem' }}>{vis.caption}</figcaption>}</figure>)}
+                    <div className="cs2-findings">
+                        {v.discovery.findings.slice(0, cap.findings).map((f, i) => (
+                            <div key={f.title} className="cs2-finding">
+                                <span className="cs2-fnum">{String(i + 1).padStart(2, '0')}</span>
+                                <h3>{f.title}</h3>
+                                <p>{f.text}</p>
+                                {f.ledTo && <p className="cs2-led"><strong>Led to:</strong> {f.ledTo}</p>}
+                            </div>
+                        ))}
+                    </div>
+                    {v.discovery.note && <p className="cs2-note">{v.discovery.note}</p>}
+                </Section>
+                </>)}
+            </>
+        ),
+        decisions: (
+            <>
+                {/* 03 Design decisions */}
+                <Section num={n('decisions')} name={v.names?.decisions || "Design decisions"} title={v.decisionsTitle}>
+                    <div className="cs2-stack">
+                        {v.decisions.slice(0, cap.decisions).map((d, di) => (
+                            <article key={d.title} id={`decision-${di + 1}`} className={`cs2-decision${d.wide || (d.image && d.image.endsWith(".svg")) ? " cs2-wide" : ""}`}>
+                                <Visual {...d} alt={d.title} />
+                                <div className="cs2-dtext">
+                                    <h3>{d.title}</h3>
+                                    {v.showConsidered && d.considered && <p><Label tone={MUTED}>Options considered</Label>{d.considered}</p>}
+                                    {d.text ? <p>{d.text}</p> : (<>
+                                    <p><Label>Chose</Label>{d.chose}</p>
+                                    <p><Label tone={MUTED}>Why</Label>{d.why}</p></>)}
+                                    {v.showPoints && d.points && <dl className="cs2-points">{d.points.map((pt) => <div key={pt.k}><dt>{pt.k}</dt><dd>{pt.v}</dd></div>)}</dl>}
+                                </div>
+                            </article>
+                        ))}
+                    </div>
+                </Section>
+            </>
+        ),
+        iterations: (
+            <>
+                {v.iterations?.length > 0 && (<>
+                {/* 04 Iterations */}
+                <Section num={n('iterations')} name={v.names?.iterations || "Iterations"} title={v.iterationsTitle}>
+                    <div className="cs2-stack">
+                        {v.iterations.slice(0, cap.iterations).map((it) => (
+                            <article key={it.title} className="cs2-iter">
+                                {(it.image || it.images || it.phones) && <Visual {...it} alt={it.title} />}
+                                <div className="cs2-itext">
+                                    <h3>{it.title}</h3>
+                                    {it.feedback && <p><Label tone={MUTED}>{v.iterLabels?.[0] || 'What we saw'}</Label>{it.feedback}</p>}
+                                    <p><Label>{v.iterLabels?.[1] || 'What changed'}</Label>{it.change}</p>
+                                </div>
+                            </article>
+                        ))}
+                    </div>
+                </Section>
+                </>)}
+            </>
+        ),
+        final: (
+            <>
+                {/* 05 Final experience */}
+                <Section num={n('final')} name={v.names?.final || "Final experience"} title={v.final.title}>
+                    {v.final.note && <p className="cs2-note" style={{ marginTop: 0 }}>{v.final.note}</p>}
+                    <div className="cs2-final">
+                        {v.final.screens.slice(0, cap.screens).map((s) => (
+                            <figure key={s.title} className={`cs2-screen${s.phones ? ' cs2-screen-phones' : ''}`}>
+                                <Visual {...s} alt={s.title} />
+                                <figcaption><h3>{s.title}</h3><p>{s.note}</p></figcaption>
+                            </figure>
+                        ))}
+                    </div>
+                    {project.liveLink && <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="cs2-btn cs2-btn-solid" style={{ marginTop: '2rem', display: 'inline-block' }}>Try the live product ↗</a>}
+                </Section>
+            </>
+        ),
+        outcomes: (
+            <>
+                {/* 06 Outcomes */}
+                <Section num={n('outcomes')} name={v.names?.outcomes || "Outcomes"} title={v.outcomes.title}>
+                    <div className="cs2-outcomes">
+                        {v.outcomes.results?.length > 0 && <div><Label>Results</Label><ul>{v.outcomes.results.slice(0, cap.list).map((r) => <li key={r}>{r}</li>)}</ul></div>}
+                        {v.outcomes.limitations?.length > 0 && <div><Label tone="#c2410c">Limitations</Label><ul>{v.outcomes.limitations.slice(0, cap.list).map((r) => <li key={r}>{r}</li>)}</ul></div>}
+                        {v.outcomes.next?.length > 0 && <div><Label tone={MUTED}>Next</Label><ul>{v.outcomes.next.slice(0, cap.list).map((r) => <li key={r}>{r}</li>)}</ul></div>}
+                    </div>
+                    {v.outcomes.reflection && <blockquote className="cs2-quote">{v.outcomes.reflection}</blockquote>}
+                </Section>
+            </>
+        ),
+        review: v.review && (
+            <Section num={n('review')} name={v.names?.review || 'Evaluation'} title={v.review.title}>
+                {v.review.intro && <p className="cs2-body">{v.review.intro}</p>}
+                <div className="cs2-review">
+                    {v.review.items.map((it, i) => (
+                        <article key={it.title} className="cs2-review-item">
+                            <span className="cs2-fnum">{String(i + 1).padStart(2, '0')} · {it.severity}</span>
+                            <h3>{it.title}</h3>
+                            <p><Label tone={MUTED}>Found</Label>{it.found}</p>
+                            <p><Label>{it.fixed ? 'Fixed' : 'Next'}</Label>{it.change}</p>
+                        </article>
+                    ))}
+                </div>
+                {v.review.note && <p className="cs2-note">{v.review.note}</p>}
+            </Section>
+        ),
+    };
 
     return (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }} style={{ background: PAPER, color: INK, fontFamily: "'Source Serif 4', serif" }}>
@@ -117,9 +264,9 @@ const CaseStudyV2 = ({ project, nextProject, logo }) => {
                         </div>
                     )}
                     {o.collab && (
-                        <div className="cs2-collab"><Label>How we worked</Label><p>{o.collab}</p></div>
+                        <div className="cs2-collab"><Label>{o.collabLabel || 'How we worked'}</Label><p>{o.collab}</p></div>
                     )}
-                    {v.process?.length > 0 && (
+                    {v.showProcess && v.process?.length > 0 && (
                         <div className="cs2-process">
                             <Label>Process</Label>
                             <ol>
@@ -133,7 +280,7 @@ const CaseStudyV2 = ({ project, nextProject, logo }) => {
                             </ol>
                         </div>
                     )}
-                    {v.decisions?.length > 0 && (
+                    {v.showGlance && v.decisions?.length > 0 && (
                         <div className="cs2-glance">
                             <Label>Key decisions at a glance</Label>
                             <ol>
@@ -151,108 +298,7 @@ const CaseStudyV2 = ({ project, nextProject, logo }) => {
                     )}
                 </Section>
 
-                {ds && (
-                    <div id="design-system" className="cs2-system-anchor">
-                        <Section num={2} name="Design system" title={ds.title}>
-                            <div className="cs2-system-intro">
-                                <div>
-                                    <Label>Design foundation</Label>
-                                    <a href={ds.href} target="_blank" rel="noopener noreferrer" className="cs2-system-link">{ds.name} ↗</a>
-                                </div>
-                                <p className="cs2-body">{ds.intro}</p>
-                            </div>
-                            <div className="cs2-findings">
-                                {ds.foundations.map((f, i) => <div className="cs2-finding" key={f.title}>
-                                    <span className="cs2-fnum">{String(i + 1).padStart(2, '0')}</span>
-                                    <h3>{f.title}</h3><p>{f.text}</p>
-                                </div>)}
-                            </div>
-                            <p className="cs2-note">{ds.note}</p>
-                            <div className="cs2-system-evidence">
-                                {ds.evidence.map((e) => <figure key={e.title} className="cs2-screen">
-                                    <Visual image={e.image} alt={`${project.title}: ${e.title}`} />
-                                    <figcaption><h3>{e.title}</h3><p>{e.note}</p></figcaption>
-                                </figure>)}
-                            </div>
-                        </Section>
-                    </div>
-                )}
-
-                {/* Discovery */}
-                <Section num={2 + offset} name="Discovery" title={v.discovery.title}>
-                    {v.discovery.intro && <p className="cs2-body">{v.discovery.intro}</p>}
-                    {v.discovery.visual && <div style={{ margin: '1.75rem 0' }}><Visual {...v.discovery.visual} alt="Discovery" /></div>}
-                    {v.discovery.visuals?.map((vis, i) => <figure key={i} style={{ margin: '1.75rem 0 0' }}><Visual {...vis} alt={vis.caption || 'Discovery'} />{vis.caption && <figcaption className="cs2-note" style={{ marginTop: '0.6rem' }}>{vis.caption}</figcaption>}</figure>)}
-                    <div className="cs2-findings">
-                        {v.discovery.findings.map((f, i) => (
-                            <div key={f.title} className="cs2-finding">
-                                <span className="cs2-fnum">{String(i + 1).padStart(2, '0')}</span>
-                                <h3>{f.title}</h3>
-                                <p>{f.text}</p>
-                                {f.ledTo && <p className="cs2-led"><strong>Led to:</strong> {f.ledTo}</p>}
-                            </div>
-                        ))}
-                    </div>
-                    {v.discovery.note && <p className="cs2-note">{v.discovery.note}</p>}
-                </Section>
-
-                {/* 03 Design decisions */}
-                <Section num={3 + offset} name="Design decisions" title={v.decisionsTitle}>
-                    <div className="cs2-stack">
-                        {v.decisions.map((d, di) => (
-                            <article key={d.title} id={`decision-${di + 1}`} className={`cs2-decision${d.wide || (d.image && d.image.endsWith(".svg")) ? " cs2-wide" : ""}`}>
-                                <Visual {...d} alt={d.title} />
-                                <div className="cs2-dtext">
-                                    <h3>{d.title}</h3>
-                                    {d.considered && <p><Label tone={MUTED}>Options considered</Label>{d.considered}</p>}
-                                    <p><Label>Chose</Label>{d.chose}</p>
-                                    <p><Label tone={MUTED}>Why</Label>{d.why}</p>
-                                    {d.points && <dl className="cs2-points">{d.points.map((pt) => <div key={pt.k}><dt>{pt.k}</dt><dd>{pt.v}</dd></div>)}</dl>}
-                                </div>
-                            </article>
-                        ))}
-                    </div>
-                </Section>
-
-                {/* 04 Iterations */}
-                <Section num={4 + offset} name="Iterations" title={v.iterationsTitle}>
-                    <div className="cs2-stack">
-                        {v.iterations.map((it) => (
-                            <article key={it.title} className="cs2-iter">
-                                {(it.image || it.images || it.phones) && <Visual {...it} alt={it.title} />}
-                                <div className="cs2-itext">
-                                    <h3>{it.title}</h3>
-                                    {it.feedback && <p><Label tone={MUTED}>What we saw</Label>{it.feedback}</p>}
-                                    <p><Label>What changed</Label>{it.change}</p>
-                                </div>
-                            </article>
-                        ))}
-                    </div>
-                </Section>
-
-                {/* 05 Final experience */}
-                <Section num={5 + offset} name="Final experience" title={v.final.title}>
-                    {v.final.note && <p className="cs2-note" style={{ marginTop: 0 }}>{v.final.note}</p>}
-                    <div className="cs2-final">
-                        {v.final.screens.map((s) => (
-                            <figure key={s.title} className={`cs2-screen${s.phones ? ' cs2-screen-phones' : ''}`}>
-                                <Visual {...s} alt={s.title} />
-                                <figcaption><h3>{s.title}</h3><p>{s.note}</p></figcaption>
-                            </figure>
-                        ))}
-                    </div>
-                    {project.liveLink && <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="cs2-btn cs2-btn-solid" style={{ marginTop: '2rem', display: 'inline-block' }}>Try the live product ↗</a>}
-                </Section>
-
-                {/* 06 Outcomes */}
-                <Section num={6 + offset} name="Outcomes" title={v.outcomes.title}>
-                    <div className="cs2-outcomes">
-                        <div><Label>Results</Label><ul>{v.outcomes.results.map((r) => <li key={r}>{r}</li>)}</ul></div>
-                        <div><Label tone="#c2410c">Limitations</Label><ul>{v.outcomes.limitations.map((r) => <li key={r}>{r}</li>)}</ul></div>
-                        <div><Label tone={MUTED}>Next</Label><ul>{v.outcomes.next.map((r) => <li key={r}>{r}</li>)}</ul></div>
-                    </div>
-                    {v.outcomes.reflection && <blockquote className="cs2-quote">{v.outcomes.reflection}</blockquote>}
-                </Section>
+                {renderOrder.map((k) => <React.Fragment key={k}>{sections[k]}</React.Fragment>)}
             </main>
 
             {nextProject && (
@@ -338,11 +384,15 @@ const CaseStudyV2 = ({ project, nextProject, logo }) => {
                 .cs2-outcomes ul { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem; }
                 .cs2-outcomes li { font-size: 0.97rem; line-height: 1.55; }
                 .cs2-quote { margin: 2.25rem 0 0; border-left: 4px solid ${RULE}; padding-left: 1.25rem; font-size: 1.1rem; font-style: italic; line-height: 1.65; max-width: 860px; }
+                .cs2-review { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2rem; margin-top: 1.5rem; }
+                .cs2-review-item { border-top: 2px solid ${INK}; padding-top: 0.9rem; }
+                .cs2-review-item h3 { font-family: ${ANTON}; font-size: 1.2rem; text-transform: uppercase; line-height: 1.15; margin: 0.35rem 0 0.6rem; }
+                .cs2-review-item p { font-size: 0.97rem; line-height: 1.6; color: ${MUTED}; margin: 0 0 0.8rem; }
                 .cs2-phone-scroll::-webkit-scrollbar { display: none; }
                 @media (max-width: 860px) {
                     .cs2-system-intro, .cs2-system-evidence { grid-template-columns: minmax(0, 1fr); }
                     .cs2-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-                    .cs2-findings, .cs2-outcomes, .cs2-final { grid-template-columns: minmax(0, 1fr); }
+                    .cs2-findings, .cs2-outcomes, .cs2-final, .cs2-review { grid-template-columns: minmax(0, 1fr); }
                     .cs2-decision, .cs2-iter { grid-template-columns: minmax(0, 1fr); }
                     .cs2-wide .cs2-dtext, .cs2-iter .cs2-itext { display: block !important; }
                     .cs2-stats { grid-template-columns: minmax(0, 1fr) !important; }

@@ -19,7 +19,7 @@ export const WORKS = [
     {
         num: '03', id: 'settld', title: 'Settld', year: '2026', status: 'PUBLIC MVP', kinds: ['build', 'data', 'research'],
         role: 'Solo · research, design and build',
-        tags: ['Open data', 'Routing', 'React'],
+        tags: ['Product design', 'Research', 'Open data'],
         desc: 'Helps students choose where to live in Dublin before they sign a lease: rent, the real journey to college and what is nearby, for 106 areas, with the source of every number shown. Built after surveying 300+ students.',
         img: './settld/settld-mockup.jpg',
     },
@@ -40,14 +40,14 @@ export const WORKS = [
     {
         num: '06', id: 1, title: 'Trek Mate', year: '2026', status: 'LIVE', kinds: ['build'],
         role: 'Team of four · visual design and backend',
-        tags: ['E-commerce', 'React', 'TypeScript'],
-        desc: 'An outdoor gear store designed around the whole pack. A live planner shows your base weight and ranks lighter swaps by what each gram saved costs you.',
+        tags: ['E-commerce', 'Visual design', 'Team project'],
+        desc: 'A calculation-heavy interface made legible: a live pack planner shows your base weight and ranks lighter swaps by what each gram saved costs you.',
         img: './trekmate-v3/tm3-mockup.jpg',
     },
     {
         num: '07', id: 5, title: 'This or That', year: '2026', status: 'LIVE', kinds: ['build', 'research'],
-        role: 'Research, redesign and full stack',
-        tags: ['Redesign', 'Research', 'Node + Postgres'],
+        role: 'Solo redesign · research and interaction design',
+        tags: ['Redesign', 'Research', 'Interaction design'],
         desc: 'A community decision app, redesigned around one finding: people vote differently once they can see the crowd. Results stay hidden until you vote.',
         img: './tot2/tot-mockup.jpg',
     },
@@ -71,7 +71,7 @@ export const WORKS = [
 const PREMISES = {
     settld: 'Making an unfamiliar city easier to call home.',
     6: 'Can artificial intelligence make design systems more accessible?',
-    2: 'Bringing structure to workplace collaboration.',
+    2: 'Letting the people you worked with vouch for you.',
     pawfect: 'Connecting pet owners with clearer, simpler care.',
     1: 'Helping every gram earn its place in your pack.',
     5: 'Making room for your own opinion before the crowd.',

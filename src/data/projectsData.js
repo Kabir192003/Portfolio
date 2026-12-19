@@ -5,6 +5,7 @@ export const projectsData = {
     project1: {
         title: `Trek Mate`,
         v2: {
+            names: { discovery: 'The gap', decisions: 'Making the maths legible', final: 'The store', iterations: 'Trade-offs' },
             preview: { image: `./trekmate-v3/tm3-hero.jpg` },
             process: [
                 { title: `Frame the job`, text: `Decide what to carry, not just what to buy.` },
@@ -95,7 +96,7 @@ export const projectsData = {
         },
         glance: { problem: `Hikers plan their pack in one app and shop in another, and work out whether a lighter item is worth it in a spreadsheet.`, did: `In a team of four, I led the visual design direction and built the backend: the product data model and the pack, readiness and swap logic behind every screen.`, shipped: `A live gear store with a Pack Planner that shows your base weight and ranks lighter swaps by cost per gram saved.`, result: `On the sample pack, the top three swaps take base weight from 7.99 kg to 6.09 kg for $379, verified end to end in a real browser.` },
         problemStatement: `People trying to carry less plan in one place and shop in another. Pack apps add up weights but sell nothing; gear stores sell one product at a time and quote the maker's weight. So the real question, "is this lighter tent worth the money for my pack?", gets worked out by hand in a spreadsheet.`,
-        tagline: `An outdoor gear store for independent makers, designed around the whole pack instead of the single product`,
+        tagline: `An outdoor gear store built around one calculation: what each gram you save will cost you`,
         category: `E-commerce · Product Design`,
         timeline: `Team of four · concept to live build`,
         role: `Visual design direction and backend, in a team of four: the design system and look, plus the data model and the pack and swap logic every screen reads from`,
@@ -219,11 +220,23 @@ export const projectsData = {
     project2: {
         title: `Work Hive`,
         v2: {
+            order: ['ds', 'discovery', 'decisions', 'review', 'final', 'outcomes'],
+            names: { review: 'Walkthrough, Dec 2026' },
+            review: {
+                title: `Using it as a job seeker showed four problems. All four are fixed.`,
+                intro: `I went back to the live demo as a job seeker and worked through real tasks: find a product design role, open it, check who replied to my endorsement requests. This was a persona walkthrough against the live build, not a study with outside participants. Sessions with job seekers are next.`,
+                items: [
+                    { severity: `High`, title: `Search ignored what you typed`, found: `The field opened with "Product Designer" already in it, yet listed all 111 roles. Pressing Enter did nothing.`, change: `The field starts empty, Enter searches, and a query matches title, function and skills. The heading says what it matched.`, fixed: true },
+                    { severity: `Medium`, title: `Every listing read the same`, found: `105 of 111 demo roles shared one template sentence, so the cards could not be told apart.`, change: `Each listing now describes its own scope, drawn from the role's function, industry and skills.`, fixed: true },
+                    { severity: `Medium`, title: `A job title where a person belongs`, found: `"Category Head, Apparel Group sent a message", next to blank grey avatars. On a product about trusting people, faceless activity undercut the idea.`, change: `Activity names a person, with their role underneath, and every avatar shows initials.`, fixed: true },
+                    { severity: `Medium`, title: `Small targets and crowded chrome`, found: `Save and dismiss were 26 by 24 pixel icons. The logo hung over the section nav, and below 1,180 pixels the top bar scrolled sideways.`, change: `36 pixel labelled buttons, the logo inside the bar, and the account links collapse to icons on smaller laptops.`, fixed: true }
+                ]
+            },
             preview: { image: `./workhive/search.jpg` },
             designSystem: {
                 name: `IBM Carbon Design System`,
                 href: `https://carbondesignsystem.com/`,
-                title: `Built on Carbon, adapted for Work Hive`,
+                title: `Carbon's patterns, Work Hive's own look`,
                 intro: `I used IBM’s Carbon Design System as the foundation for the visual direction. A hiring platform has a lot in common with enterprise software: dense information, complex filters, repeated actions and forms that need to feel predictable. Carbon gave us a consistent starting point rather than designing those patterns from scratch.`,
                 foundations: [
                     { title: `Typography and layout`, text: `Structured navigation, aligned grids, clear hierarchy and IBM Plex Mono for metadata and scores. Figtree gives the main interface a more approachable voice.` },
@@ -355,12 +368,13 @@ export const projectsData = {
                     `Every screen backed by real data, and private data verified as private from a second account.`
                 ],
                 limitations: [
+                    `Cold start: endorsements need connections, and connections need users. The add-connection flow eases it, but a real launch would need a seeded network, such as one employer's alumni.`,
                     `Not yet tested with real hiring teams, so success measures are planned, not results.`,
                     `The live build is the candidate side; the hiring-team view is designed for but not built.`,
                     `Carbon shaped the design language and patterns; the UI uses our own React components rather than the Carbon component library.`
                 ],
                 next: [
-                    `Usability sessions with job seekers and recruiters on the endorsement flow.`,
+                    `Five usability sessions with job seekers on search and the endorsement request.`,
                     `Design the hiring-team view, where an endorsement proves its value.`,
                     `Measure the share of applications with an endorsement and how often teams reply.`
                 ],
@@ -483,6 +497,8 @@ export const projectsData = {
     project3: {
         title: `The Hunger Games`,
         v2: {
+            order: ['decisions', 'discovery', 'final', 'outcomes'],
+            names: { decisions: 'Method', discovery: 'What I found', final: 'Recommendations', outcomes: 'Reflection' },
             preview: { image: `./hg-mockup.jpg` },
             process: [
                 { title: `Heuristic review`, text: `Both apps against Nielsen's ten principles.` },
@@ -694,97 +710,53 @@ export const projectsData = {
         title: `This or That`,
         v2: {
             preview: { image: `./tot2/d-poll.jpg` },
-            process: [
-                { title: `Audit`, text: `Read every file of the first version: 9 problem areas.` },
-                { title: `Research`, text: `Social-influence studies set the core rule: vote first.` },
-                { title: `Visual system`, text: `Two inks with fixed meanings, not a generated look.` },
-                { title: `Seven screens`, text: `Desktop and mobile, light and dark.` },
-                { title: `Rebuild and test`, text: `Hardened backend with 32 integration tests.` }
-            ],
+            order: ['discovery', 'decisions', 'final', 'outcomes'],
+            names: { discovery: 'The insight', decisions: 'The rule, applied', final: 'The result', outcomes: 'What I learned' },
             overview: {
-                summary: `This or That lets people post a decision they're stuck on and have the community vote. The first version worked, but it showed the running score before you voted, which research shows pulls later votes toward the leader. I audited it, researched how crowds influence each other, and redesigned and rebuilt it around one rule: vote first, then see the crowd.`,
-                problem: `A poll is only worth something if the votes are independent. The original also looked generic, showed placeholder numbers, and had a committed database password and stored cross-site scripting.`,
-                role: `Research, product design and full-stack engineering. Technical lead on the first build; sole designer and engineer on the redesign.`,
-                team: `Team of four (first build), then solo (redesign).`,
-                timeline: `Feb to May 2026 first build · Nov 2026 redesign`,
+                summary: `This or That lets people post a decision they're stuck on and have the community vote. The first version showed the running score before you voted, and research shows that pulls later votes toward whoever is ahead. I redesigned it around one rule: vote first, then see the crowd.`,
+                problem: `A poll is only worth something if the votes are independent. Showing the tally first quietly breaks that.`,
+                role: `Research and product design on the redesign, which I also built.`,
+                team: `Team of four on the first version, solo on the redesign.`,
+                timeline: `Feb to May 2026 first version · Nov 2026 redesign`,
                 stats: [
-                    { value: `9`, label: `Problem areas in the audit, 4 critical` },
-                    { value: `6`, label: `Peer-reviewed or primary sources behind the design` },
-                    { value: `32`, label: `Integration tests against real Postgres` },
+                    { value: `1`, label: `Rule the whole redesign follows` },
+                    { value: `6`, label: `Published sources behind it` },
                     { value: `25+`, label: `Beta testers on the first version` }
                 ]
             },
             discovery: {
                 title: `Showing the score changes the score`,
-                intro: `I read every file of the first version, then the research on social influence. All of it pointed the same way.`,
+                visual: { images: [{ src: `./tot2/d-feed.jpg`, label: `Before you vote: only the count` }, { src: `./tot2/d-feed-voted.jpg`, label: `After: the split, the verdict, n`, tone: `after` }] },
                 findings: [
-                    { title: `Visible tallies distort outcomes`, text: `In Salganik, Dodds and Watts' MusicLab study, seeing download counts made results more unequal and harder to predict. In Muchnik, Aral and Taylor's experiment, one early upvote raised the chance of the next positive rating by about 32%.`, ledTo: `Results and arguments hidden until you vote.` },
-                    { title: `Small samples lie`, text: `Sorting by raw percentage ranks 2 out of 2 above 100 out of 101.`, ledTo: `No "leaning" label under 10 votes, and arguments ranked by the Wilson lower bound.` },
-                    { title: `The app had real, hidden problems`, text: `A committed production password, usernames reaching innerHTML unescaped, a schema out of sync with the code, and topics silently dropped.`, ledTo: `A rebuilt backend where each audit finding maps to a tested fix.` }
-                ],
-                note: `I also checked a claim I wanted to make: a meta-analysis of 63 conditions found the choice-overload effect close to zero, so "fewer choices are better" is not why the format is binary. The reason is legibility.`
+                    { title: `Visible tallies distort outcomes`, text: `In the MusicLab study, seeing download counts made results more unequal and less predictable. In another experiment, one early upvote raised the chance of the next positive rating by about 32%.`, ledTo: `Results and arguments stay hidden until you vote.` },
+                    { title: `Small samples lie`, text: `Sorting by raw percentage ranks 2 out of 2 above 100 out of 101.`, ledTo: `No verdict under 10 votes, and n is always on screen.` },
+                    { title: `Lurkers still matter`, text: `Some people only want to see outcomes. Forcing a vote would push them to vote at random.`, ledTo: `A "just show me" option that records a non-vote.` }
+                ]
             },
-            decisionsTitle: `Every rule follows from vote first`,
+            decisionsTitle: `Every screen follows from vote first`,
             decisions: [
-                {
-                    image: `./tot2/d-feed.jpg`,
-                    title: `A feed that shows the count, not the winner`,
-                    considered: `Live percentages on every card, as before, or only the number of votes until you pick.`,
-                    chose: `Cards show the question, two tappable options and only how many votes so far. "Just show me the results" records a non-vote for lurkers.`,
-                    why: `Each vote should reflect the voter's view, not the counter's, without shutting out people who only want outcomes.`
-                },
-                {
-                    image: `./tot2/d-poll.jpg`,
-                    title: `Results called like elections`,
-                    considered: `A pie chart, or a single split bar with a verdict.`,
-                    chose: `One bar with a dashed 50% line, and verdicts from one server rule set: Too early (under 10), Too close (within 6 points), Leaning, Landslide (70%+).`,
-                    why: `With two options, one bar, one margin and one verdict say everything, and n is always shown.`
-                },
-                {
-                    image: `./tot2/d-ask.jpg`,
-                    title: `Help people ask better questions`,
-                    considered: `A blank form, or a composer that coaches.`,
-                    chose: `A live preview of the card plus a five-point check: is it a question, are the options distinct, do they fit on a button, is there context, is a topic chosen.`,
-                    why: `Well-written prompts drive participation more than any feed tweak.`
-                }
-            ],
-            iterationsTitle: `From the first build to the redesign`,
-            iterations: [
-                { images: [{ src: `./tot2/d-onboarding.jpg`, label: `Topics now match the database` }, { src: `./tot2/d-profile.jpg`, label: `A real record replaces placeholders`, tone: `after` }], title: `Fixing what the interface hid`, feedback: `The UI offered 16 topics while the database held 6, so most picks vanished; the hero's "1,240 active votes" and the profile ("Kelly") were hard-coded.`, change: `12 working topics with example questions, and a profile built from your real voting record.` },
-                { title: `A visual system that isn't a default`, feedback: `The first version had the generated look: gradients, a safe typeface, identical feature cards. A first cobalt in the redesign was too heavy in review.`, change: `Two flat inks with fixed meanings (denim for THIS, marigold for THAT), a scoreboard face for numbers, and a calmer denim that still passes AA.` },
-                { title: `Counters that stay right under load`, feedback: `Stored vote counts risk drifting when many people vote at once.`, change: `Voting locks the poll row in the same transaction; a test fires 30 simultaneous voters at one poll to prove totals stay exact.` }
+                { image: `./tot2/d-feed.jpg`, title: `A feed that shows the count, not the winner`, text: `Cards show the question, two big options and how many people have voted. Not who is winning. Your vote reflects your view, not the counter's.` },
+                { image: `./tot2/d-poll.jpg`, title: `Results called like elections`, text: `One bar with a dashed 50% line, and a plain verdict: Too early, Too close, Leaning or Landslide. With two options, one bar and one sentence say everything.` },
+                { image: `./tot2/d-ask.jpg`, title: `Help people ask better questions`, text: `A live preview of the card and a five-point check as you type: is it a question, are the options distinct, do they fit on a button. Better questions drive more votes than any feed tweak.` }
             ],
             final: {
                 title: `The redesigned app`,
-                note: `Screens from the redesign on its sample content: the people and decisions are fictional, generated for demonstration.`,
+                note: `Sample content: the people and decisions are fictional.`,
                 screens: [
-                    { image: `./tot2/d-feed-voted.jpg`, title: `One tap, and the split slides in`, note: `No page load: the card becomes the split bar with verdict, n and margin, and tells you if you sided with the majority. Undo for 10 minutes.` },
-                    { image: `./tot2/d-poll.jpg`, title: `A results desk`, note: `Big percentages, the verdict and margin, how the split moved over time, and arguments grouped by side.` },
-                    { phones: [`./tot2/m-feed.jpg`, `./tot2/m-poll.jpg`, `./tot2/m-ask.jpg`, `./tot2/m-profile.jpg`], title: `On a phone`, note: `Every percentage printed as text, and THIS and THAT differ in lightness as well as hue, so they stay distinct for colour-blind users.` }
+                    { phones: [`./tot2/m-feed.jpg`, `./tot2/m-poll.jpg`, `./tot2/m-ask.jpg`, `./tot2/m-profile.jpg`], title: `On a phone`, note: `Every percentage is printed as text, and THIS and THAT differ in lightness as well as hue, so they stay distinct for colour-blind users.` }
                 ]
             },
             outcomes: {
-                title: `Safe, honest, and opinionated`,
-                results: [
-                    `All 9 audit problem areas fixed, including the 4 critical ones, each covered by a test.`,
-                    `A hardened backend: environment-only secrets, zod validation, strict CSP, rate limits, row locks and row-level security.`,
-                    `Every major design decision grounded in published research, with the unsupported claims left out.`
-                ],
-                limitations: [
-                    `The redesign has just shipped: no usage data on it yet.`,
-                    `The 25+ beta testers used the first version, not the redesign.`
-                ],
-                next: [
-                    `Measure time to first vote and the peek rate, to see what vote-first costs in participation.`,
-                    `Track how often askers report what they chose.`
-                ],
-                reflection: `The most useful thing I did was go back to something that already worked and read all of it. A running app hides its problems well. The second lesson was letting research set the core rule instead of taste: hiding the tally is a small interface decision with a large effect on whether the numbers mean anything.`
+                title: `Let research set the rule, not taste`,
+                results: [`The redesign is live. It has no usage data yet: the 25+ beta testers used the first version.`],
+                next: [`Measure time to first vote and how often people pick "just show me", to see what vote-first costs in participation.`],
+                reflection: `Hiding the tally is a tiny interface decision with a large effect on whether the numbers mean anything. I'd rather make one change like that than ten cosmetic ones.`
             }
         },
         glance: { problem: `The first version worked, but it showed the live tally before you voted (so later votes copied the crowd), looked generic, and had security problems serious enough to block a public launch.`, did: `Audited every file, researched how crowds influence each other, then redesigned and rebuilt the product: research, product design and full-stack engineering.`, shipped: `A live two-sided decision app: vote first and then see the split, arguments grouped by side, verdicts called like an election, and a hardened Node and Postgres backend.`, result: `9 problem areas found (4 critical) and fixed, design grounded in 6 peer-reviewed or primary sources, 7 screens on desktop and mobile, 32 integration tests.` },
         problemStatement: `This or That lets people post a decision they're stuck on and have the community vote. The first version worked, but it showed the running score before you voted, which research shows pulls later votes toward the leader. It also looked generic, displayed placeholder numbers, and had a committed database password and stored cross-site scripting. The redesign asked one question: what would a poll look like if every vote had to be honest?`,
         tagline: `A community decision app, redesigned around one finding: people vote differently once they can see the crowd`,
-        category: `Product Redesign · Research · Full Stack`,
+        category: `Product Redesign · Research · Interaction Design`,
         timeline: `Feb to May 2026 first build (team of four) · Nov 2026 redesign`,
         role: `Research, product design and full-stack engineering. Technical lead on the first build, sole designer and engineer on the redesign`,
         liveLink: `https://this-or-that-smoky.vercel.app/home.html`,
@@ -920,6 +892,18 @@ export const projectsData = {
     project6: {
         title: `StyleBook AI`,
         v2: {
+            names: { review: 'Walkthrough, Dec 2026' },
+            order: ['ds', 'discovery', 'decisions', 'review', 'final', 'outcomes'],
+            review: {
+                title: `Using it as a designer with a real brief`,
+                intro: `I went back to the live product as a designer with a brief ("a calm, premium skincare brand for Gen Z") and generated, edited and previewed a system. This was a persona walkthrough against the live build, not a study with outside participants.`,
+                items: [
+                    { severity: `High`, title: `Accent text was never checked`, found: `The verifier repaired body text, muted text and buttons, but the preview also uses the accent as text: the active nav item, soft badges, tabs. A light teal accent read at about 3.3:1, below AA, in a product that promises verified contrast.`, change: `A separate accent-for-text token is now repaired to 5:1 against the surface, keeping the hue. Every accent-as-text style uses it.`, fixed: true },
+                    { severity: `Medium`, title: `Held on a blank intro`, found: `The "undesigned" intro ran for nearly three seconds on every visit, before you could type a brief.`, change: `About 1.2 seconds, and only on the first visit of a session.`, fixed: true },
+                    { severity: `Low`, title: `A label on top of content`, found: `The fixed "tokens 00/24" counter sat over the hero's palette caption.`, change: `It appears only once the hero has scrolled away.`, fixed: true },
+                    { severity: `Open`, title: `Taste varies run to run`, found: `One skincare brief returned two near-identical whites in a five-colour palette; another returned warm umbers that fit the brief well.`, change: `Penalise near-duplicate swatches in the repair step, and show two options when a palette looks weak.`, fixed: false }
+                ]
+            },
             links: [{ label: `Figma plugin ↗`, href: `https://www.figma.com/community/plugin/1672744768973480438` }],
             preview: { image: `./stylebook/sb-landing-after.jpg` },
             process: [
@@ -1166,6 +1150,9 @@ export const projectsData = {
     project7: {
         title: `PawFect`,
         v2: {
+            order: ['discovery', 'iterations', 'decisions', 'final', 'outcomes'],
+            names: { discovery: 'The brief', iterations: 'Three design passes', decisions: 'Promises the app keeps', final: 'The app', outcomes: 'Reflection' },
+            cap: { iterations: 3 },
             preview: { image: `./pawfect/pf-cover.jpg` },
             process: [
                 { title: `Research`, text: `Market analysis and customer research with the clinic.` },
@@ -1424,6 +1411,9 @@ export const projectsData = {
         tagline: `An IBM-mentored study with 22 people: what changes, psychologically, when a virtual world lets you act instead of only watch.`,
         category: `UX Research · IBM Mentorship · M.Sc. Research`,
         v2: {
+            order: ['discovery', 'decisions', 'final', 'iterations', 'outcomes'],
+            names: { discovery: 'The question', decisions: 'Method', final: 'Results', iterations: 'How the study changed', outcomes: 'What it means for design' },
+            cap: { list: 4, decisions: 4, iterations: 3 },
             preview: { image: `./research/vr-hero.svg` },
             process: [
                 { title: `Find the gap`, text: `Reviewed the literature: interactivity drives immersion, but its cost was unmeasured.` },
@@ -1439,6 +1429,7 @@ export const projectsData = {
                 role: `Solo researcher. I framed the questions, designed the study and questionnaire, wrote the ethics application, recruited and ran all 22 sessions, and did the analysis and write-up.`,
                 team: `Mentored by Luna, UX Researcher at IBM. Supervised by Carol O'Sullivan, Trinity College Dublin. Gareth, course director, M.Sc. Interactive Digital Media.`,
                 timeline: `2025 to 2026 · Paper submitted May 2026`,
+                collabLabel: `Guidance`,
                 collab: `Selection for the IBM Mentorship Programme gave me an industry researcher alongside my academic supervisor, and the two shaped the work in different ways. Carol, my supervisor, guided the academic rigour: the design, the analysis and the writing. Luna brought the industry guidance. Her questions were about what a practitioner could do with each result, which pushed me to turn statistics into design observations a team could act on. Gareth, our course director, was always available to talk through questions along the way.`,
                 stats: [
                     { value: `22`, label: `Participants, each in both conditions` },
@@ -1528,7 +1519,7 @@ export const projectsData = {
                 title: `Four observations for designers`,
                 results: [
                     `Calibrate effort, don't minimise it. Purposeful demand made the experience better; confusing demand would not.`,
-                    `Invest in agency before visual fidelity. Control and clarity moved scores; realism did not.`,
+                    `Invest in agency before visual fidelity. Control and clarity moved scores; realism did not. Applied to a product: given the choice between a polished onboarding video and a rough step where people try the feature themselves, this argues for the second.`,
                     `There is a middle ground. Small responsive touches between fully passive and fully interactive may give much of the benefit at lower cost.`,
                     `Design for the people who go the other way. A few found interaction less comfortable, so offer a calmer path.`
                 ],
@@ -1549,6 +1540,8 @@ export const projectsData = {
     project8: {
         title: `Settld`,
         v2: {
+            order: ['discovery', 'decisions', 'final', 'iterations', 'outcomes'],
+            names: { discovery: 'What students told me', decisions: 'Designing for trust', final: 'The product', iterations: 'What changed' },
             preview: { image: `./settld/v2-d-home.jpg` },
             process: [
                 { title: `My own problem`, text: `Moving to Dublin, I could not answer where to live.` },
@@ -1675,6 +1668,7 @@ export const projectsData = {
         },
         glance: { problem: `Students sign Dublin leases for places they have never seen, on rent figures and commutes they cannot check.`, did: `Surveyed 300+ students across several universities, then designed and built the whole product alone: research, UX, visual design, data pipeline and routing.`, shipped: `A live web app that ranks 106 Dublin areas by your share of the rent, the real journey to college at 8am and nearby groceries and jobs, with the source of every number shown.`, result: `Rent model back-tested against 132 published figures, with a 2% median error. Pre-launch, so no usage numbers yet.` },
         problemStatement: `Every year thousands of students land in Dublin and sign a lease for a place they have never seen, in one of the most expensive rental markets in Europe. The rent figures are scattered, the commute is a guess, and the listing sites only show what a landlord wants shown. Settld lets a student compare Dublin areas on rent, the real timetabled journey to their college, groceries and part-time work, and says where every number came from.`,
+        liveLink: `https://which-dublin.vercel.app`,
         tagline: `A free, open-data tool that helps students and renters choose where to live in Dublin before they sign a lease, with the source and confidence of every figure shown`,
         category: `Web App · Product Design · Data · Full Stack`,
         timeline: `Nov 2026 · Solo · Public MVP, pre-launch`,

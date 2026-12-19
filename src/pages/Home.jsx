@@ -15,7 +15,7 @@ const NIGHT = '#15161f';
 const GLOW = '#a9b4ff';
 
 const STATS = [
-    { value: '5', label: 'Live products, designed and built' },
+    { value: '5', label: 'Live products you can try' },
     { value: '500+', label: 'People surveyed for my products' },
     { value: '8', label: 'Case studies' },
     { value: 'M.Sc.', label: 'Interactive Digital Media, Trinity College Dublin' },
@@ -23,17 +23,16 @@ const STATS = [
 
 // Grouped like the CV's skills section, so the site and the CV say the same thing.
 const STACK = [
-    { group: 'Design', items: ['Figma', 'FigJam', 'Adobe Creative Suite', 'Claude Design', 'Google Stitch', 'Design systems', 'Storybook', 'WCAG accessibility', 'User research', 'Usability testing'] },
-    { group: 'Engineering', items: ['TypeScript', 'JavaScript', 'React', 'Next.js', 'Vite', 'Node.js', 'FastAPI', 'Supabase', 'REST APIs', 'Git', 'GitHub Actions', 'Playwright'] },
-    { group: 'Data & analytics', items: ['Python', 'OpenCV', 'NumPy', 'SQL', 'Postgres', 'Qlik Sense', 'Google Analytics 4', 'Funnel analysis', 'Data visualisation'] },
-    { group: 'AI & workflow', items: ['Claude Code', 'Claude API', 'Gemini API', 'Cursor', 'RAG (pgvector)', 'Jira', 'Scrum', 'AWS'] },
+    { group: 'Design', items: ['Figma', 'FigJam', 'Design systems', 'Prototyping', 'WCAG accessibility', 'User research', 'Usability testing', 'Adobe Creative Suite'] },
+    { group: 'Build', items: ['React', 'TypeScript', 'Next.js', 'Supabase', 'Python', 'SQL'] },
+    { group: 'AI', items: ['Claude', 'Gemini API', 'Cursor'] },
 ];
 
 const CAPABILITIES = [
+    { area: 'Research', text: 'Surveys, interviews, competitor reviews and controlled studies. My M.Sc. study, mentored by an IBM UX researcher, tested 22 people in a within-subjects design.' },
     { area: 'Product design', text: 'Flows, interfaces and design systems that feel obvious to use, from the Settld interface to the brand, site and platform UI for Cimelium.' },
-    { area: 'Research', text: 'Every product starts from evidence: 300+ students surveyed for Settld, 200+ designers for StyleBook, and usability testing before handoff.' },
-    { area: 'Engineering', edge: true, text: 'I can build what I design, on real backends, so designs ship as intended and trade-offs get made with engineers, not around them.' },
-    { area: 'Data', edge: true, text: 'Analytics, survey analysis and back-tested models, so decisions rest on numbers. Settld’s rent model is checked against 132 published figures.' },
+    { area: 'Accessibility', text: 'Contrast, focus order, tap targets and plain language, checked as I design rather than patched at the end.' },
+    { area: 'I can build it', edge: true, text: 'I prototype in real code on real data, so designs ship as intended and trade-offs get made with engineers, not around them.' },
 ];
 
 const FEATURED_ID = 2;
@@ -155,13 +154,13 @@ const Home = () => {
                         <span>Work eligible in Ireland · No sponsorship needed</span>
                     </motion.p>
                     <motion.p custom={0} variants={fade} initial="hidden" animate="visible" className="home-eyebrow">
-                        Kabir Sharma <span>·</span> Product Designer &amp; Design Engineer <span>·</span> Dublin
+                        Kabir Sharma <span>·</span> Product Designer <span>·</span> Dublin
                     </motion.p>
                     <motion.h1 custom={1} variants={fade} initial="hidden" animate="visible" className="home-title">
-                        Curiosity drives me.<br />Design gives it direction.<br /><em>Engineering makes it real.</em>
+                        Curiosity drives me.<br />Research guides it.<br /><em>Design makes it clear.</em>
                     </motion.h1>
                     <motion.p custom={2} variants={fade} initial="hidden" animate="visible" className="home-lede">
-                        Product designer and engineer working at the intersection of human experience, technology and research.
+                        Product designer working where people, research and technology meet. I start with what people actually do, and I can build what I design, so it ships the way it was meant to.
                     </motion.p>
                     <motion.div custom={3} variants={fade} initial="hidden" animate="visible" className="home-ctas">
                         <a href="#work" onClick={scrollToWork} className="home-btn home-btn-solid">See the work ↓</a>
@@ -216,14 +215,14 @@ const Home = () => {
                 <div className="home-section-head">
                     <div>
                         <span className="home-kicker">What I do</span>
-                        <h2 className="home-h2">Design first, <em>with an engineer’s edge.</em></h2>
+                        <h2 className="home-h2">Research first, <em>then design.</em></h2>
                     </div>
                     <Link to="/experience" className="home-link">Experience →</Link>
                 </div>
                 <div className="home-caps">
                     {CAPABILITIES.map((c, i) => (
                         <div key={c.area}>
-                            <span className="home-cap-num">{String(i + 1).padStart(2, '0')}{c.edge && <span className="home-cap-edge">Differentiator</span>}</span>
+                            <span className="home-cap-num">{String(i + 1).padStart(2, '0')}{c.edge && <span className="home-cap-edge">Bonus</span>}</span>
                             <h3>{c.area}</h3>
                             <p>{c.text}</p>
                         </div>
@@ -236,7 +235,7 @@ const Home = () => {
                 <div className="home-section-head">
                     <div>
                         <span className="home-kicker">Tech stack</span>
-                        <h2 id="stack-h" className="home-h2">The tools I <em>ship with.</em></h2>
+                        <h2 id="stack-h" className="home-h2">Tools, <em>briefly.</em></h2>
                     </div>
                     <a href="./Kabir_Sharma_CV.pdf" target="_blank" rel="noreferrer" className="home-link">Full CV (PDF) →</a>
                 </div>

@@ -28,7 +28,7 @@ export default function AudienceOverview() {
             <header>
                 <p className="eyebrow">Speedrun · 60 seconds</p>
                 <h1>The 60-second version.</h1>
-                <p className="audience-intro">Design, engineering, research and AI. Choose what you want to know first.</p>
+                <p className="audience-intro">Research, design and the craft to build it. Choose what you want to know first.</p>
             </header>
             <nav className="speedrun-views" aria-label="Choose your Speedrun view">
                 <Link to="/speedrun?view=recruiter" aria-current={recruiter ? 'page' : undefined}>
@@ -43,17 +43,17 @@ export default function AudienceOverview() {
                     <h2 id="essentials-title">The essentials</h2>
                     <dl className="audience-facts">
                         <div><dt>Current role</dt><dd>Product Designer at Cimelium · ADAPT Centre, Trinity College Dublin, July 2026–present. Also Product &amp; Design Consultant at Napkin, Dublin, since December 2026.</dd></div>
-                        <div><dt>Looking for</dt><dd>Product designer and design engineer roles, bringing research, design and implementation together.</dd></div>
+                        <div><dt>Looking for</dt><dd>Product designer and UX designer roles, where research shapes what gets built.</dd></div>
                         <div><dt>Location and eligibility</dt><dd>Dublin. Open to Dublin-based or remote roles. Stamp 1G; no visa sponsorship needed.</dd></div>
                         <div><dt>Experience</dt><dd>Cimelium, Napkin, AnamVR consulting, DreamWeavers and Divine Labs (IIT Delhi). <Link to="/experience">Read my experience →</Link></dd></div>
                         <div><dt>Education</dt><dd>M.Sc. Interactive Digital Media, Trinity College Dublin; B.Tech Computer Science and Engineering, Anurag University. <Link to="/education">View education →</Link></dd></div>
                     </dl>
-                    <p className="audience-summary">Five live products. Eight case studies. An engineering foundation and hands-on product design experience.</p>
+                    <p className="audience-summary">Five live products. Eight case studies. Research-led product design, with an engineering foundation as a bonus.</p>
                 </section>
             ) : (
                 <section aria-labelledby="contribution-title">
                     <h2 id="contribution-title">From understanding the problem to shipping the product</h2>
-                    <p className="audience-intro">I connect research, product decisions, interface design and engineering. I can work through the details with developers and build what I design.</p>
+                    <p className="audience-intro">I connect research, product decisions and interface design. I can also work through the details with developers, and build what I design when it helps.</p>
                     <div className="audience-evidence">
                         {PROJECTS.map((project) => (
                             <article key={project.title}>
