@@ -5,7 +5,7 @@ import { projectsData } from '../data/projectsData';
 const ProjectResearch = () => (
     <CaseStudyTemplate
         project={projectsData.projectResearch}
-        nextProject={{ title: 'Settld', to: '/projects/settld' }}
+        nextProject={{ title: 'PawFect', to: '/projects/pawfect' }}
     />
 );
 

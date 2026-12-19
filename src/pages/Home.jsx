@@ -35,8 +35,8 @@ const CAPABILITIES = [
     { area: 'I can build it', edge: true, text: 'I prototype in real code on real data, so designs ship as intended and trade-offs get made with engineers, not around them.' },
 ];
 
-const FEATURED_ID = 2;
-const SELECTED_IDS = ['vr-research', 'settld', 6, 'pawfect'];
+const FEATURED_ID = 'settld';
+const SELECTED_IDS = [6, 2, 'vr-research', 'pawfect'];
 
 const fade = {
     hidden: { opacity: 0, y: 14 },

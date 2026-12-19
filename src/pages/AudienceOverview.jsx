@@ -1,10 +1,10 @@
 import { Link, useSearchParams } from 'react-router-dom';
 
 const PROJECTS = [
+    { title: 'Settld', to: '/projects/settld', category: 'Research · Product design · Data · Engineering', text: 'Surveyed 300+ students and designed and built a public MVP bringing rent, journeys and nearby amenities together for 106 Dublin areas, with sources shown.' },
+    { title: 'StyleBook AI', to: '/projects/6', category: 'AI · Design systems · Leadership', text: 'Led a team of four from research with 200+ designers to a live product and published Figma plugin. AI drafts the system; code verifies contrast; the person stays in control.' },
     { title: 'Work Hive', to: '/projects/2', category: 'Collaboration · Visual design · Backend', text: 'Team of five, from research and a candidate journey map through wireframes and high fidelity to 18 screens on IBM Carbon foundations. I set the visual direction and built the backend.' },
     { title: 'Immersive Media Study', to: '/projects/vr-research', category: 'UX research · IBM Mentorship', text: 'Selected for the IBM Mentorship Programme and mentored by Luna, a UX researcher at IBM. Designed and ran a 22-person study of watching versus acting in VR, and turned the results into four design observations.' },
-    { title: 'StyleBook AI', to: '/projects/6', category: 'AI · Design systems · Leadership', text: 'Led a team of four from research with 200+ designers to a live product and published Figma plugin. AI drafts the system; code verifies contrast; the person stays in control.' },
-    { title: 'Settld', to: '/projects/settld', category: 'Research · Product design · Data · Engineering', text: 'Surveyed 300+ students and designed and built a public MVP bringing rent, journeys and nearby amenities together for 106 Dublin areas, with sources shown.' },
     { title: 'Cimelium · ADAPT, Trinity', to: '/experience', category: 'Product ownership · Design · Engineering', text: 'Own the brand, site and product design, and the product decisions behind engineering. Work includes a design system covering 20 screens and a Python reconciliation engine for 13,700+ customer records.' },
 ];
 

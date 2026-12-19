@@ -3,32 +3,32 @@ import { Link } from 'react-router-dom';
 
 export const WORKS = [
     {
-        num: '01', id: 2, title: 'Work Hive', year: '2026', status: 'LIVE', kinds: ['build', 'research'],
-        role: 'Team of five · visual design, screens and backend',
-        tags: ['IBM Carbon', 'Journey mapping', 'Team project'],
-        desc: 'A hiring platform where named, job-specific endorsements travel with every application. Taken from research and a journey map through wireframes and high fidelity to 18 screens on IBM Carbon foundations.',
-        img: './workhive/wh-mockup.jpg',
-    },
-    {
-        num: '02', id: 'vr-research', title: 'Immersive Media Study', year: '2026', status: 'RESEARCH', kinds: ['research'],
-        role: 'Solo researcher · mentored by IBM',
-        tags: ['UX research', 'IBM Mentorship', 'Experiment design'],
-        desc: 'Selected for the IBM Mentorship Programme and mentored by an IBM UX researcher. A study of 22 people trying VR two ways, watching and acting: acting rated higher for 19 of 22, with effort up but below neutral. Ends in four design observations.',
-        img: './research/vr-mockup.jpg',
-    },
-    {
-        num: '03', id: 'settld', title: 'Settld', year: '2026', status: 'PUBLIC MVP', kinds: ['build', 'data', 'research'],
+        num: '01', id: 'settld', title: 'Settld', year: '2026', status: 'PUBLIC MVP', kinds: ['build', 'data', 'research'],
         role: 'Solo · research, design and build',
         tags: ['Product design', 'Research', 'Open data'],
         desc: 'Helps students choose where to live in Dublin before they sign a lease: rent, the real journey to college and what is nearby, for 106 areas, with the source of every number shown. Built after surveying 300+ students.',
         img: './settld/settld-mockup.jpg',
     },
     {
-        num: '04', id: 6, title: 'StyleBook AI', year: '2026', status: 'LIVE', kinds: ['build', 'research'],
+        num: '02', id: 6, title: 'StyleBook AI', year: '2026', status: 'LIVE', kinds: ['build', 'research'],
         role: 'Project lead · team of four',
         tags: ['AI product', 'Design systems', 'Figma plugin'],
         desc: 'A written brand brief in, a checked, exportable design system out. Shaped by a survey of 200+ designers, with every AI-proposed colour pair measured and repaired in code.',
         img: './stylebook/sb-mockup.jpg',
+    },
+    {
+        num: '03', id: 2, title: 'Work Hive', year: '2026', status: 'LIVE', kinds: ['build', 'research'],
+        role: 'Team of five · visual design, screens and backend',
+        tags: ['IBM Carbon', 'Journey mapping', 'Team project'],
+        desc: 'A hiring platform where named, job-specific endorsements travel with every application. Taken from research and a journey map through wireframes and high fidelity to 18 screens on IBM Carbon foundations.',
+        img: './workhive/wh-mockup.jpg',
+    },
+    {
+        num: '04', id: 'vr-research', title: 'Immersive Media Study', year: '2026', status: 'RESEARCH', kinds: ['research'],
+        role: 'Solo researcher · mentored by IBM',
+        tags: ['UX research', 'IBM Mentorship', 'Experiment design'],
+        desc: 'Selected for the IBM Mentorship Programme and mentored by an IBM UX researcher. A study of 22 people trying VR two ways, watching and acting: acting rated higher for 19 of 22, with effort up but below neutral. Ends in four design observations.',
+        img: './research/vr-mockup.jpg',
     },
     {
         num: '05', id: 'pawfect', title: 'PawFect', year: '2025', status: 'CLIENT WORK', kinds: ['client'],
