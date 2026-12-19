@@ -1540,8 +1540,18 @@ export const projectsData = {
     project8: {
         title: `Settld`,
         v2: {
-            order: ['discovery', 'decisions', 'final', 'iterations', 'outcomes'],
-            names: { discovery: 'What students told me', decisions: 'Designing for trust', final: 'The product', iterations: 'What changed' },
+            order: ['discovery', 'decisions', 'review', 'final', 'iterations', 'outcomes'],
+            names: { discovery: 'What students told me', decisions: 'Designing for trust', review: '20 perspectives, Dec 2026', final: 'The product', iterations: 'What changed' },
+            review: {
+                title: `Checked against 20 perspectives, then fixed what was real`,
+                intro: `I wrote down 20 people Settld has to work for: a first-year, an international student, two friends sharing, a parent helping, a student with mobility needs, a part-time worker, a mobile-only renter and more. For each I noted what could go wrong, then checked the live product. These are design perspectives, not test participants. Sessions with students are next.`,
+                items: [
+                    { severity: `Holds up`, title: `Most of the basics were already there`, foundLabel: `Checked`, found: `Is a budget per person or per home? Are people and bedrooms confused? Does a search survive a refresh or the back button? Is an area a listing?`, changeLabel: `Result`, change: `All four held: budgets say "your share", people and bedrooms are separate, settings live in the link, and the page says "no listings".` },
+                    { severity: `Fixed`, title: `"Rent carried forward" meant nothing`, found: `A student new to renting, or a parent checking, could not tell how old a figure was. 158 area figures are older RTB rents brought forward.`, change: `Every rent label now says its quarter: "RTB rent, Q4 2025" or "Older RTB rent (Q4 2023), adjusted".`, fixed: true },
+                    { severity: `Fixed`, title: `Near misses were hidden`, found: `With a €1,100 budget, 30 areas were less than €100 over, folded away under a plain "83 areas are over budget".`, change: `The summary now says how many are within €100, without breaking the budget filter.`, fixed: true },
+                    { severity: `Open`, title: `Needs I can't answer yet`, foundLabel: `Gap`, found: `Step-free routes for students with mobility needs, a second regular trip to a job, and a full monthly cost on every card.`, change: `Step-free data from the NTA, an optional second destination, and rent plus bills plus travel as one figure.`, fixed: false }
+                ]
+            },
             preview: { image: `./settld/v2-d-home.jpg` },
             process: [
                 { title: `My own problem`, text: `Moving to Dublin, I could not answer where to live.` },

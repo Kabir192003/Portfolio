@@ -215,8 +215,8 @@ const CaseStudyV2 = ({ project, nextProject, logo }) => {
                         <article key={it.title} className="cs2-review-item">
                             <span className="cs2-fnum">{String(i + 1).padStart(2, '0')} · {it.severity}</span>
                             <h3>{it.title}</h3>
-                            <p><Label tone={MUTED}>Found</Label>{it.found}</p>
-                            <p><Label>{it.fixed ? 'Fixed' : 'Next'}</Label>{it.change}</p>
+                            <p><Label tone={MUTED}>{it.foundLabel || 'Found'}</Label>{it.found}</p>
+                            <p><Label>{it.changeLabel || (it.fixed ? 'Fixed' : 'Next')}</Label>{it.change}</p>
                         </article>
                     ))}
                 </div>
