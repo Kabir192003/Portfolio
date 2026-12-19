@@ -1,5 +1,6 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
+import { lensFor } from '../data/lenses';
 import { motion } from 'framer-motion';
 import { WORKS, WorkCard } from '../components/WorkCard';
 
@@ -28,15 +29,13 @@ const STACK = [
     { group: 'AI', items: ['Claude', 'Gemini API', 'Cursor'] },
 ];
 
-const CAPABILITIES = [
-    { area: 'Research', text: 'Surveys, interviews, competitor reviews and controlled studies. My M.Sc. study, mentored by an IBM UX researcher, tested 22 people in a within-subjects design.' },
-    { area: 'Product design', text: 'Flows, interfaces and design systems that feel obvious to use, from the Settld interface to the brand, site and platform UI for Cimelium.' },
-    { area: 'Accessibility', text: 'Contrast, focus order, tap targets and plain language, checked as I design rather than patched at the end.' },
-    { area: 'I can build it', edge: true, text: 'I prototype in real code on real data, so designs ship as intended and trade-offs get made with engineers, not around them.' },
-];
+const RANGE = {
+    Research: { text: 'Surveys of 300+ students and 200+ designers, feedback rounds, and an IBM-mentored within-subjects study of 22 people.', to: '/projects/vr-research' },
+    Design: { text: 'Flows, interfaces and design systems that feel obvious to use, from Settld to the brand, site and platform UI for Cimelium.', to: '/projects/settld' },
+    Build: { text: 'React and TypeScript on real backends. Five live products, so designs ship as intended and trade-offs are made with engineers, not around them.', to: '/projects/6' },
+    Data: { text: 'Models checked against published figures, survey analysis and visualisation. Settld’s rent model is back-tested against 132 RTB figures.', to: '/projects/data-viz' },
+};
 
-const FEATURED_ID = 'settld';
-const SELECTED_IDS = [6, 2, 'vr-research', 'pawfect'];
 
 const fade = {
     hidden: { opacity: 0, y: 14 },
@@ -136,8 +135,9 @@ const Doodles = () => (
 );
 
 const Home = () => {
-    const featured = WORKS.find((w) => w.id === FEATURED_ID);
-    const selected = SELECTED_IDS.map((id) => WORKS.find((w) => w.id === id)).filter(Boolean);
+    const lens = lensFor(useParams().lens);
+    const featured = WORKS.find((w) => w.id === lens.featured);
+    const selected = lens.selected.map((id) => WORKS.find((w) => w.id === id)).filter(Boolean);
     const scrollToWork = (e) => {
         e.preventDefault();
         document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
@@ -154,13 +154,13 @@ const Home = () => {
                         <span>Work eligible in Ireland · No sponsorship needed</span>
                     </motion.p>
                     <motion.p custom={0} variants={fade} initial="hidden" animate="visible" className="home-eyebrow">
-                        Kabir Sharma <span>·</span> Product Designer <span>·</span> Dublin
+                        Kabir Sharma <span>·</span> {lens.title} <span>·</span> Dublin
                     </motion.p>
                     <motion.h1 custom={1} variants={fade} initial="hidden" animate="visible" className="home-title">
-                        Curiosity drives me.<br />Research guides it.<br /><em>Design makes it clear.</em>
+                        {lens.h1[0]}<br />{lens.h1[1]}<br /><em>{lens.h1[2]}</em>
                     </motion.h1>
                     <motion.p custom={2} variants={fade} initial="hidden" animate="visible" className="home-lede">
-                        Product designer working where people, research and technology meet. I start with what people actually do, and I can build what I design, so it ships the way it was meant to.
+                        {lens.lede}
                     </motion.p>
                     <motion.div custom={3} variants={fade} initial="hidden" animate="visible" className="home-ctas">
                         <a href="#work" onClick={scrollToWork} className="home-btn home-btn-solid">See the work ↓</a>
@@ -214,17 +214,18 @@ const Home = () => {
             <section className="home-section home-section-rule">
                 <div className="home-section-head">
                     <div>
-                        <span className="home-kicker">What I do</span>
-                        <h2 className="home-h2">Research first, <em>then design.</em></h2>
+                        <span className="home-kicker">Range</span>
+                        <h2 className="home-h2">A broad background, <em>one way of working.</em></h2>
                     </div>
                     <Link to="/experience" className="home-link">Experience →</Link>
                 </div>
                 <div className="home-caps">
-                    {CAPABILITIES.map((c, i) => (
-                        <div key={c.area}>
-                            <span className="home-cap-num">{String(i + 1).padStart(2, '0')}{c.edge && <span className="home-cap-edge">Bonus</span>}</span>
-                            <h3>{c.area}</h3>
-                            <p>{c.text}</p>
+                    {lens.range.map((area, i) => (
+                        <div key={area}>
+                            <span className="home-cap-num">{String(i + 1).padStart(2, '0')}</span>
+                            <h3>{area}</h3>
+                            <p>{RANGE[area].text}</p>
+                            <Link to={RANGE[area].to} className="home-link">See it in the work →</Link>
                         </div>
                     ))}
                 </div>
