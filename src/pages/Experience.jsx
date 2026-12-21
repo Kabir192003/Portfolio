@@ -1,10 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { currentLens, lensFor } from '../data/lenses';
 
 const Experience = () => {
-    const lensKey = currentLens();
-    const lens = lensFor(lensKey);
     const experiences = [
         {
             id: 0,
@@ -18,12 +15,6 @@ const Experience = () => {
                 'Audited 30+ art and art-tech platforms in FigJam and presented 11 visual directions. Used Claude Design and Google Stitch to explore and iterate on concepts.',
                 'Introduced structured UI testing during Agile sprints alongside developers, catching usability issues early and reducing development time by 20%.'
             ],
-            byLens: {
-                ux: [3, 0, 2, 1],
-                research: [2, 3, 0, 1],
-                engineer: [1, 3, 0, 2],
-                data: [3, 2, 1, 0],
-            }
         },
         {
             id: 1,
@@ -52,7 +43,6 @@ const Experience = () => {
                 'Synthesised customer research into six core product capabilities and supporting user stories for PawFect.',
                 'Designed workflows and UI across 30+ booking, healthcare, payment and messaging screens. Worked with developers through QA and release, cutting feature delivery time by 25%.'
             ],
-            byLens: { engineer: [1, 0], product: [1, 0] }
         },
         {
             id: 4,
@@ -71,18 +61,6 @@ const Experience = () => {
         { title: 'Second runner-up, Microsoft InnoQuest Hackathon (80+ teams)', when: 'Jun 2024', desc: 'Built an AI-driven campus venue booking platform that automated scheduling and approvals.' },
         { title: 'Team lead, Data Dynamo Hackathon (Qlik Sense)', when: '', desc: 'Led the analysis and dashboards that found products priced above $75 were over-discounted, estimating close to $1M of recoverable profit.' },
     ];
-    // Same achievements, led by the ones closest to the role the visitor came in through.
-    const ACH_ORDER = { engineer: [1, 2, 0, 3], data: [3, 1, 2, 0], research: [0, 3, 1, 2] };
-    const achievementsShown = (ACH_ORDER[lensKey] || [0, 1, 2, 3]).map((i) => achievements[i]);
-    const bulletsFor = (exp) => (exp.byLens?.[lensKey] ? exp.byLens[lensKey].map((i) => exp.bullets[i]) : exp.bullets);
-    const INTRO = {
-        default: 'I design research-driven products that feel obvious to use, and I can build them when that helps.',
-        ux: 'I start with what people actually do, test early, and design flows that feel obvious.',
-        product: 'I own the problem, not just the screens: research, product decisions and design, shipped with engineers.',
-        engineer: 'I design in code as comfortably as in Figma: design systems, component testing and front ends that ship as designed.',
-        research: 'I plan and run research that ends in decisions: audits, usability sessions, surveys and controlled studies.',
-        data: 'I let evidence drive decisions: analysis, dashboards and models checked against published figures.',
-    };
     const certifications = ['Scrum Fundamentals Certified (SFC), SCRUMstudy', 'AWS Certified Cloud Practitioner', 'Google UX Design Professional Certificate'];
 
     return (
@@ -94,7 +72,7 @@ const Experience = () => {
             className="container section experience-page"
         >
             <h1 style={styles.pageTitle}>Work Experience</h1>
-            <p style={styles.intro}>{lens.title}: {INTRO[lensKey] || INTRO.default} Based in Dublin on a Stamp 1G, so no sponsorship is needed.</p>
+            <p style={styles.intro}>Product Designer: I design research-driven products that feel obvious to use, and I can build them when that helps. Based in Dublin on a Stamp 1G, so no sponsorship is needed.</p>
 
             <div style={styles.timeline} className="timeline">
                 {experiences.map((exp, index) => (
@@ -113,7 +91,7 @@ const Experience = () => {
                             <h2 style={styles.role} className="role-heading">{exp.role}</h2>
                             {exp.company && <h3 style={styles.company}>{exp.company}</h3>}
                             {exp.context && <p style={styles.context}>{exp.context}</p>}
-                            {(exp.groups ?? [{ label: null, bullets: bulletsFor(exp) }]).map((g) => (
+                            {(exp.groups ?? [{ label: null, bullets: exp.bullets }]).map((g) => (
                                 <div key={g.label ?? 'main'} style={{ marginBottom: '1.25rem' }}>
                                     {g.label && <h4 style={styles.groupLabel}>{g.label}</h4>}
                                     <ul style={styles.descriptionList} className="timeline-description">
@@ -132,7 +110,7 @@ const Experience = () => {
 
             <h2 style={styles.sectionTitle}>Achievements</h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                {achievementsShown.map((a) => (
+                {achievements.map((a) => (
                     <div key={a.title} style={{ borderTop: '1px solid var(--glass-border)', paddingTop: '1rem' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
                             <h3 style={{ fontSize: '1.2rem', color: 'var(--text-primary)', margin: 0 }}>{a.title}</h3>

@@ -54,7 +54,7 @@ const AnimatedRoutes = () => {
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
-          <Route path="for/:lens" element={<Home />} />
+          <Route path="for/*" element={<Navigate to="/" replace />} />
           <Route path="projects" element={<Projects />} />
           <Route path="speedrun" element={<AudienceOverview />} />
           <Route path="for-recruiters" element={<Navigate to="/speedrun?view=recruiter" replace />} />

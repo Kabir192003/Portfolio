@@ -1,6 +1,5 @@
 import React from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { lensFor, rememberLens, currentLens } from '../data/lenses';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { WORKS, WorkCard } from '../components/WorkCard';
 
@@ -28,6 +27,10 @@ const STACK = [
     { group: 'Build', items: ['React', 'TypeScript', 'Next.js', 'Supabase', 'Python', 'SQL'] },
     { group: 'AI', items: ['Claude', 'Gemini API', 'Cursor'] },
 ];
+
+const FEATURED_ID = 'settld';
+const SELECTED_IDS = [6, 2, 'vr-research', 'pawfect'];
+const RANGE_ORDER = ['Research', 'Design', 'Build', 'Data'];
 
 const RANGE = {
     Research: { text: 'Surveys of 300+ students and 200+ designers, feedback rounds, and an IBM-mentored within-subjects study of 22 people.', to: '/projects/vr-research' },
@@ -135,11 +138,8 @@ const Doodles = () => (
 );
 
 const Home = () => {
-    const param = useParams().lens;
-    if (param) rememberLens(param);
-    const lens = lensFor(param || currentLens());
-    const featured = WORKS.find((w) => w.id === lens.featured);
-    const selected = lens.selected.map((id) => WORKS.find((w) => w.id === id)).filter(Boolean);
+    const featured = WORKS.find((w) => w.id === FEATURED_ID);
+    const selected = SELECTED_IDS.map((id) => WORKS.find((w) => w.id === id)).filter(Boolean);
     const scrollToWork = (e) => {
         e.preventDefault();
         document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
@@ -156,13 +156,13 @@ const Home = () => {
                         <span>Work eligible in Ireland · No sponsorship needed</span>
                     </motion.p>
                     <motion.p custom={0} variants={fade} initial="hidden" animate="visible" className="home-eyebrow">
-                        Kabir Sharma <span>·</span> {lens.title} <span>·</span> Dublin
+                        Kabir Sharma <span>·</span> Product Designer <span>·</span> Dublin
                     </motion.p>
                     <motion.h1 custom={1} variants={fade} initial="hidden" animate="visible" className="home-title">
-                        {lens.h1[0]}<br />{lens.h1[1]}<br /><em>{lens.h1[2]}</em>
+                        Curiosity drives me.<br />Research guides it.<br /><em>Design makes it clear.</em>
                     </motion.h1>
                     <motion.p custom={2} variants={fade} initial="hidden" animate="visible" className="home-lede">
-                        {lens.lede}
+                        Product designer with an engineering foundation. I research, design and build, so ideas survive contact with real people and real data.
                     </motion.p>
                     <motion.div custom={3} variants={fade} initial="hidden" animate="visible" className="home-ctas">
                         <a href="#work" onClick={scrollToWork} className="home-btn home-btn-solid">See the work ↓</a>
@@ -222,7 +222,7 @@ const Home = () => {
                     <Link to="/experience" className="home-link">Experience →</Link>
                 </div>
                 <div className="home-caps">
-                    {lens.range.map((area, i) => (
+                    {RANGE_ORDER.map((area, i) => (
                         <div key={area}>
                             <span className="home-cap-num">{String(i + 1).padStart(2, '0')}</span>
                             <h3>{area}</h3>

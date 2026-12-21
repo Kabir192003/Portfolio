@@ -1,4 +1,3 @@
-import { LENSES, currentLens } from '../data/lenses';
 import React, { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
@@ -33,8 +32,7 @@ const Layout = () => {
     const { pathname } = useLocation();
     useEffect(() => {
         const page = PAGE_TITLES[pathname];
-        const lens = (pathname.startsWith('/for/') && LENSES[pathname.slice(5)]) || LENSES[currentLens()];
-        document.title = page ? `${page} · Kabir Sharma` : `Kabir Sharma · ${lens.title}`;
+        document.title = page ? `${page} · Kabir Sharma` : 'Kabir Sharma · Product Designer';
     }, [pathname]);
 
     // Count CV downloads from any link to the PDF, wherever it sits on the site.

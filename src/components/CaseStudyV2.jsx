@@ -1,8 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { currentLens, lensFor } from '../data/lenses';
-import { ANGLES } from '../data/angles';
 
 // Short-form case study: a product preview in the first screen, then six sections
 // (Overview, Discovery, Design decisions, Iterations, Final experience, Outcomes).
@@ -76,8 +74,6 @@ const Label = ({ children, tone }) => (
 
 const CaseStudyV2 = ({ project, nextProject, logo }) => {
     const v = project.v2;
-    const lensKey = currentLens();
-    const angle = ANGLES[project.title]?.[lensKey];
     const o = v.overview;
     const ds = v.designSystem;
     // Shorter by default: a recruiter skims, so each section shows its strongest items only.
@@ -244,7 +240,6 @@ const CaseStudyV2 = ({ project, nextProject, logo }) => {
                     <h1 style={{ fontFamily: ANTON, fontSize: 'clamp(2.4rem, 6vw, 4.6rem)', lineHeight: 1.04, fontWeight: 700, letterSpacing: '-0.03em', margin: '0.6rem 0 0.9rem' }}>{project.title}</h1>
                 </div>
                 <p style={{ fontSize: 'clamp(1.05rem, 1.6vw, 1.25rem)', fontStyle: 'italic', color: MUTED, maxWidth: '760px', lineHeight: 1.55, margin: '0 0 1.4rem' }}>{project.tagline}</p>
-                {angle && <aside className="cs2-angle"><span>For a {lensFor(lensKey).title} role</span><p>{angle}</p></aside>}
                 <div style={{ display: 'flex', gap: '0.8rem', flexWrap: 'wrap', marginBottom: '1.75rem' }}>
                     {project.liveLink && <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="cs2-btn cs2-btn-solid">View live product ↗</a>}
                     {v.links?.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="cs2-btn">{l.label}</a>)}
@@ -397,9 +392,6 @@ const CaseStudyV2 = ({ project, nextProject, logo }) => {
                 .cs2-review-item p { font-size: 0.97rem; line-height: 1.6; color: ${MUTED}; margin: 0 0 0.8rem; }
                 .cs2-title, .cs2-finding h3, .cs2-dtext h3, .cs2-itext h3, .cs2-screen h3, .cs2-review-item h3, .cs2-process strong, .cs2-glance strong, .cs2-system-link { font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
                 .cs2-num, .cs2-stat-v { font-weight: 700; letter-spacing: -0.02em; }
-                .cs2-angle { border-left: 4px solid ${RULE}; background: rgba(46,43,239,0.06); padding: 0.9rem 1.1rem; margin: 0 0 1.5rem; max-width: 760px; }
-                .cs2-angle span { display: block; font-family: ${MONO}; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: ${RULE}; margin-bottom: 0.35rem; }
-                .cs2-angle p { margin: 0; font-size: 1rem; line-height: 1.55; }
                 .cs2-phone-scroll::-webkit-scrollbar { display: none; }
                 @media (max-width: 860px) {
                     .cs2-system-intro, .cs2-system-evidence { grid-template-columns: minmax(0, 1fr); }
