@@ -17,7 +17,7 @@ const GLOW = '#a9b4ff';
 const STATS = [
     { value: '5', label: 'Live products you can try' },
     { value: '500+', label: 'People surveyed for my products' },
-    { value: '8', label: 'Case studies' },
+    { value: 'IBM', label: 'Mentored M.Sc. research study' },
     { value: 'M.Sc.', label: 'Interactive Digital Media, Trinity College Dublin' },
 ];
 
@@ -162,7 +162,7 @@ const Home = () => {
                         Curiosity drives me.<br />Research guides it.<br /><em>Design makes it clear.</em>
                     </motion.h1>
                     <motion.p custom={2} variants={fade} initial="hidden" animate="visible" className="home-lede">
-                        Product designer with an engineering foundation. I research, design and build, so ideas survive contact with real people and real data.
+                        Product designer who builds. I research what people need, design it, and build it in real code, so ideas survive contact with real people and real data.
                     </motion.p>
                     <motion.div custom={3} variants={fade} initial="hidden" animate="visible" className="home-ctas">
                         <a href="#work" onClick={scrollToWork} className="home-btn home-btn-solid">See the work ↓</a>
@@ -204,7 +204,7 @@ const Home = () => {
                         <span className="home-kicker">Selected work</span>
                         <h2 className="home-h2">Real problems, <em>shipped.</em></h2>
                     </div>
-                    <Link to="/projects" className="home-link">All 8 case studies →</Link>
+                    <Link to="/projects" className="home-link">All work →</Link>
                 </div>
                 {featured && <WorkCard w={featured} featured />}
                 <div className="work-grid">

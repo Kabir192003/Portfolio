@@ -19,7 +19,7 @@ const PawFectLogo = () => (
 const Project7 = () => (
     <CaseStudyTemplate
         project={projectsData.project7}
-        nextProject={{ title: 'Trek Mate', to: '/projects/1' }}
+        nextProject={{ title: 'Settld', to: '/projects/settld' }}
         logo={<PawFectLogo />}
         decisionsNote="Every screen below is from the PawFect design, shown on sample data."
     />
