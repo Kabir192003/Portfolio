@@ -1,38 +1,53 @@
 import React, { useEffect, useRef } from 'react';
 import { siFigma, siReact, siTypescript, siPython, siSupabase, siClaude, siNextdotjs, siPostgresql, siStorybook, siFramer, siNodedotjs, siTailwindcss } from 'simple-icons';
 
-// A few tools from the stack drifting down the right-hand margin, starting below the hero.
-// Each icon falls a little faster than the page scrolls, with a slow spin, so they read
-// as falling past the content rather than scrolling with it. Decorative only: hidden
-// from screen readers, off on narrow screens, and still for reduced-motion visitors.
-const ICONS = [
-    // side, top (% of the area below the hero), fall speed, spin (deg per 100px), size
-    { i: siFigma, side: 'r', top: 2, speed: 0.32, spin: 9, size: 34 },
-    { i: siReact, side: 'r', top: 6, speed: 0.22, spin: -12, size: 36 },
-    { i: siClaude, side: 'r', top: 16, speed: 0.26, spin: -8, size: 32 },
-    { i: siTypescript, side: 'r', top: 22, speed: 0.34, spin: 7, size: 30 },
-    { i: siPython, side: 'r', top: 31, speed: 0.2, spin: 11, size: 34 },
-    { i: siSupabase, side: 'r', top: 38, speed: 0.28, spin: -9, size: 32 },
-    { i: siStorybook, side: 'r', top: 47, speed: 0.3, spin: 6, size: 30 },
-    { i: siNextdotjs, side: 'r', top: 53, speed: 0.24, spin: 10, size: 34 },
-    { i: siPostgresql, side: 'r', top: 62, speed: 0.27, spin: -11, size: 32 },
-    { i: siFramer, side: 'r', top: 69, speed: 0.31, spin: 8, size: 30 },
-    { i: siNodedotjs, side: 'r', top: 77, speed: 0.23, spin: 9, size: 32 },
-    { i: siTailwindcss, side: 'r', top: 84, speed: 0.29, spin: -7, size: 30 },
-];
+// Tools from the stack fall, one at a time as you scroll, into a pile at the bottom of
+// the right-hand margin. The column is pinned to the viewport, so the pile builds up in
+// view. Decorative: hidden from screen readers, shown only where the margin fits it,
+// and already piled (no motion) for reduced-motion visitors.
+const ICONS = [siFigma, siReact, siClaude, siTypescript, siPython, siSupabase, siStorybook, siNextdotjs, siPostgresql, siFramer, siNodedotjs, siTailwindcss];
+const SIZE = 44;
+// Resting spot in the pile for each icon: sideways offset (px) and tilt (deg), bottom up.
+const REST = [[-10, -6], [12, 8], [-4, -12], [14, 5], [-12, 10], [6, -7], [-8, 4], [12, -10], [-2, 9], [10, -4], [-10, 7], [4, -9]];
+
+const bounce = (t) => {
+    const n = 7.5625, d = 2.75;
+    if (t < 1 / d) return n * t * t;
+    if (t < 2 / d) return n * (t -= 1.5 / d) * t + 0.75;
+    if (t < 2.5 / d) return n * (t -= 2.25 / d) * t + 0.9375;
+    return n * (t -= 2.625 / d) * t + 0.984375;
+};
 
 const SideIcons = () => {
-    const layer = useRef(null);
+    const area = useRef(null);
+    const column = useRef(null);
+    const pills = useRef([]);
 
     useEffect(() => {
-        const el = layer.current;
-        if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+        const el = area.current;
+        const col = column.current;
+        if (!el || !col) return undefined;
+        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         let raf = 0;
         const update = () => {
             raf = 0;
-            // How far the top of this area has scrolled past the top of the viewport.
-            const past = Math.max(0, -el.getBoundingClientRect().top + window.innerHeight * 0.6);
-            el.style.setProperty('--fall', past.toFixed(1));
+            const h = col.clientHeight;
+            const rect = el.getBoundingClientRect();
+            const travel = Math.max(1, rect.height - window.innerHeight);
+            const p = still ? 1 : Math.min(1, Math.max(0, -rect.top / travel));
+            ICONS.forEach((_, i) => {
+                const node = pills.current[i];
+                if (!node) return;
+                const [dx, tilt] = REST[i];
+                const restY = h - (i + 1) * (SIZE * 0.9) - 8;
+                // Each icon gets its own slice of the scroll: the first drops almost at once.
+                const start = 0.02 + (i / ICONS.length) * 0.78;
+                const t = Math.min(1, Math.max(0, (p - start) / 0.07));
+                const y = -SIZE - 20 + (restY + SIZE + 20) * bounce(t);
+                const spin = (1 - t) * (i % 2 ? -160 : 160) + tilt * t;
+                node.style.transform = `translate(${dx * t}px, ${y}px) rotate(${spin}deg)`;
+                node.style.opacity = t > 0 ? '1' : '0';
+            });
         };
         const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
         update();
@@ -42,29 +57,20 @@ const SideIcons = () => {
     }, []);
 
     return (
-        <div ref={layer} className="side-icons" aria-hidden="true">
-            {ICONS.map(({ i, side, top, speed, spin, size }) => (
-                <span
-                    key={i.slug}
-                    className={`side-icon side-icon-${side}`}
-                    title={i.title}
-                    style={{ top: `${top}%`, width: size + 14, height: size + 14, '--speed': speed, '--spin': spin / 100 }}
-                >
-                    <svg viewBox="0 0 24 24" width={size * 0.62} height={size * 0.62} fill={`#${i.hex === '000000' ? '141414' : i.hex}`}><path d={i.path} /></svg>
-                </span>
-            ))}
+        <div ref={area} className="side-icons" aria-hidden="true">
+            <div ref={column} className="side-icons-col">
+                {ICONS.map((i, n) => (
+                    <span key={i.slug} ref={(node) => { pills.current[n] = node; }} className="side-icon" title={i.title}>
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill={`#${i.hex === '000000' ? '141414' : i.hex}`}><path d={i.path} /></svg>
+                    </span>
+                ))}
+            </div>
             <style>{`
-                .side-icons { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; --fall: 0; }
-                .side-icon { position: absolute; display: grid; place-items: center; background: #fff; border: 1px solid rgba(20,20,20,0.14); border-radius: 12px;
-                    box-shadow: 0 10px 22px -16px rgba(20,20,20,0.45);
-                    transform: translateY(calc(var(--fall) * var(--speed) * 1px)) rotate(calc(var(--fall) * var(--spin) * 1deg));
-                    opacity: calc(min(1, var(--fall) / 240)); will-change: transform; }
-                /* Centred in the margin left of the content column (1,400px max, 48px padding). */
-                .side-icon-l { left: calc((max((100% - 1400px) / 2, 0px) + 48px) / 2 - 24px); }
-                .side-icon-r { right: calc((max((100% - 1400px) / 2, 0px) + 48px) / 2 - 24px); }
-                @media (max-width: 1399px) { .side-icons { display: none; } }
-                @media (max-width: 1599px) { .side-icon { width: 36px !important; height: 36px !important; border-radius: 10px; } .side-icon svg { width: 19px; height: 19px; } .side-icon-l { left: 8px; } .side-icon-r { right: 8px; } }
-                @media (prefers-reduced-motion: reduce) { .side-icon { transform: none; opacity: 0.9; } }
+                .side-icons { position: absolute; top: 0; bottom: 0; right: 0; width: var(--gutter); pointer-events: none; z-index: 0; }
+                .side-icons-col { position: sticky; top: 78px; height: calc(100vh - 78px); overflow: hidden; }
+                .side-icon { position: absolute; left: 50%; top: 0; margin-left: -${SIZE / 2}px; width: ${SIZE}px; height: ${SIZE}px; display: grid; place-items: center;
+                    background: #fff; border: 1px solid rgba(20,20,20,0.16); border-radius: 12px; box-shadow: 0 8px 18px -12px rgba(20,20,20,0.45); opacity: 0; will-change: transform; }
+                @media (max-width: 1279px) { .side-icons { display: none; } }
             `}</style>
         </div>
     );

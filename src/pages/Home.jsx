@@ -371,6 +371,11 @@ const Home = () => {
                 .home-stat-label { font-family: ${MONO}; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: ${MUTED}; line-height: 1.5; }
 
                 .home-below { position: relative; }
+                /* Wide screens: a wider, equal margin on both sides; the right one holds the falling tool icons. */
+                @media (min-width: 1280px) {
+                    .home-below { --gutter: calc(max((100% - 1400px) / 2, 0px) + 110px); }
+                    .home-below .home-section, .home-below .home-outside { padding-left: 110px; padding-right: 110px; max-width: 1400px; }
+                }
                 .home-below > :not(.side-icons) { position: relative; z-index: 1; }
                 .home-section { max-width: 1400px; margin: 0 auto; padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 3vw, 3rem) 1rem; }
                 .home-section-rule { border-top: 1px solid ${INK}; max-width: none; }
