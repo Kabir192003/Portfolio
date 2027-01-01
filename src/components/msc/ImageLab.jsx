@@ -156,7 +156,7 @@ const ImageLab = () => {
 
             <div style={group}>
                 <div style={heading}>2 · Brightness <span style={{ ...hint, color: RULE }}>{brightness > 0 ? '+' : ''}{brightness}</span></div>
-                <input type="range" min={-100} max={100} step={5} value={brightness} onChange={(e) => setBrightness(Number(e.target.value))} aria-label="Brightness" style={{ width: '100%', maxWidth: '420px', accentColor: RULE }} />
+                <input type="range" min={-100} max={100} step={5} value={brightness} onChange={(e) => setBrightness(Number(e.target.value))} aria-label="Brightness" style={{ width: '100%', maxWidth: '26.25rem', accentColor: RULE }} />
             </div>
 
             <div style={group}>

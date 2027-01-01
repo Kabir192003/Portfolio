@@ -115,7 +115,7 @@ const Stats = () => {
     return (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }} style={{ background: PAPER, color: INK, fontFamily: "'Source Serif 4', serif" }}>
             <div style={{ borderTop: `4px solid ${INK}` }} />
-            <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '2.5rem clamp(1.25rem, 3vw, 2rem) 4rem' }}>
+            <div style={{ maxWidth: '68.75rem', margin: '0 auto', padding: '2.5rem clamp(1.25rem, 3vw, 2rem) 4rem' }}>
                 <span style={{ ...label, color: RULE, letterSpacing: '0.16em' }}>Private · site analytics</span>
                 <h1 style={{ fontFamily: ANTON, fontSize: 'clamp(2.6rem, 7vw, 5rem)', lineHeight: 0.98, margin: '0.8rem 0 1.1rem' }}>Visitors</h1>
 

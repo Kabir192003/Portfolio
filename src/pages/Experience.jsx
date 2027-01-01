@@ -144,7 +144,7 @@ const styles = {
         fontSize: '1.1rem',
         color: 'var(--text-secondary)',
         lineHeight: 1.6,
-        maxWidth: '640px',
+        maxWidth: '40rem',
         marginBottom: '3.5rem',
     },
     context: {

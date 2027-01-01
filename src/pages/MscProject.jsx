@@ -16,7 +16,7 @@ const MUTED = '#3a3833';
 const FAINT = '#8a8578';
 const MONO = "'JetBrains Mono', monospace";
 
-const wrap = { maxWidth: '1100px', margin: '0 auto', padding: '0 clamp(1.25rem,3vw,2rem)' };
+const wrap = { maxWidth: '68.75rem', margin: '0 auto', padding: '0 clamp(1.25rem,3vw,2rem)' };
 const label = { fontFamily: MONO, fontSize: '0.72rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: RULE };
 const h2 = { fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: 'clamp(1.6rem, 3.5vw, 2.4rem)', lineHeight: 1.05, margin: '0.5rem 0 1rem' };
 
@@ -63,7 +63,7 @@ const MscProject = ({ slug: fixedSlug }) => {
                 <div style={{ fontFamily: MONO, fontSize: '0.78rem', color: FAINT, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
                     {p.module} · {p.tool}
                 </div>
-                <p style={{ fontSize: '1.15rem', color: MUTED, lineHeight: 1.7, maxWidth: '720px', marginTop: '1.25rem' }}>{p.summary}</p>
+                <p style={{ fontSize: '1.15rem', color: MUTED, lineHeight: 1.7, maxWidth: '45rem', marginTop: '1.25rem' }}>{p.summary}</p>
             </header>
 
             {p.banner && (
@@ -75,7 +75,7 @@ const MscProject = ({ slug: fixedSlug }) => {
                 <div style={{ ...wrap, paddingBottom: '2rem' }}>
                     <div style={{ borderLeft: `4px solid ${RULE}`, paddingLeft: '1.25rem' }}>
                         <span style={label}>Problem statement</span>
-                        <p style={{ fontSize: 'clamp(1.15rem, 2vw, 1.4rem)', lineHeight: 1.6, marginTop: '0.6rem', maxWidth: '820px' }}>{p.problemStatement}</p>
+                        <p style={{ fontSize: 'clamp(1.15rem, 2vw, 1.4rem)', lineHeight: 1.6, marginTop: '0.6rem', maxWidth: '51.25rem' }}>{p.problemStatement}</p>
                     </div>
                 </div>
             )}
@@ -130,14 +130,14 @@ const MscProject = ({ slug: fixedSlug }) => {
             </div>
 
             <Section eyebrow="The brief" title="What it had to do">
-                <p style={{ color: MUTED, lineHeight: 1.7, maxWidth: '720px' }}>{p.brief.intro}</p>
+                <p style={{ color: MUTED, lineHeight: 1.7, maxWidth: '45rem' }}>{p.brief.intro}</p>
                 <ol style={{ margin: '1rem 0 0', paddingLeft: '1.4rem', color: MUTED, lineHeight: 1.9 }}>
                     {p.brief.objectives.map((o) => <li key={o}>{o}</li>)}
                 </ol>
             </Section>
 
             <Section eyebrow="Concept" title="How I approached it">
-                <p style={{ color: MUTED, lineHeight: 1.7, maxWidth: '760px' }}>{p.concept}</p>
+                <p style={{ color: MUTED, lineHeight: 1.7, maxWidth: '47.5rem' }}>{p.concept}</p>
             </Section>
 
             {p.renders.length > 0 && (
@@ -164,7 +164,7 @@ const MscProject = ({ slug: fixedSlug }) => {
             </Section>
 
             <Section eyebrow={p.noteEyebrow || 'Lighting'} title={p.noteTitle || 'Light and shadow'}>
-                <p style={{ color: MUTED, lineHeight: 1.7, maxWidth: '760px' }}>{p.lighting}</p>
+                <p style={{ color: MUTED, lineHeight: 1.7, maxWidth: '47.5rem' }}>{p.lighting}</p>
             </Section>
 
             <Section eyebrow="Credits" title={p.credits.length || p.imported.length ? "What I didn't make" : 'Authorship'}>

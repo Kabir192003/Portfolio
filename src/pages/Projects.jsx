@@ -28,19 +28,19 @@ const Projects = () => {
         >
             <div style={{ borderTop: `4px solid ${INK}` }} />
 
-            <header style={{ maxWidth: '1400px', margin: '0 auto', padding: '3.5rem clamp(1.25rem,3vw,3rem) 2rem', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '2rem', flexWrap: 'wrap' }}>
+            <header style={{ maxWidth: '100rem', margin: '0 auto', padding: '3.5rem clamp(1.25rem,3vw,3rem) 2rem', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '2rem', flexWrap: 'wrap' }}>
                 <div>
                     <span style={{ fontFamily: MONO, fontSize: '0.72rem', letterSpacing: '0.18em', color: FAINT, textTransform: 'uppercase' }}>Selected work · 05 case studies</span>
                     <h1 style={{ fontFamily: ANTON, fontSize: 'clamp(3rem, 9vw, 6.5rem)', lineHeight: 0.9, margin: '0.6rem 0 0' }}>
                         Work<span style={{ color: RULE }}>.</span>
                     </h1>
                 </div>
-                <p style={{ maxWidth: '460px', fontSize: '1.02rem', lineHeight: 1.65, color: MUTED, margin: 0 }}>
+                <p style={{ maxWidth: '28.75rem', fontSize: '1.02rem', lineHeight: 1.65, color: MUTED, margin: 0 }}>
                     I'm a product designer who builds. These are the five projects that show it best: researched, designed and, where it mattered, built and shipped. Try them live.
                 </p>
             </header>
 
-            <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '2rem clamp(1.25rem,3vw,3rem) 4rem' }}>
+            <div style={{ maxWidth: '100rem', margin: '0 auto', padding: '2rem clamp(1.25rem,3vw,3rem) 4rem' }}>
                 {first && <Card w={first} featured />}
                 <div className="work-grid">
                     {rest.map((w) => <Card key={w.id} w={w} />)}
@@ -77,7 +77,7 @@ const Projects = () => {
 
 
                 .work-studio-link { border-top: 1px solid ${INK}; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1.25rem clamp(1.25rem,3vw,3rem); color: ${INK}; text-decoration: none; font-family: ${MONO}; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
-                .other-work { max-width: 1400px; margin: 0 auto; padding: 0 clamp(1.25rem,3vw,3rem) 3.5rem; }
+                .other-work { max-width: 100rem; margin: 0 auto; padding: 0 clamp(1.25rem,3vw,3rem) 3.5rem; }
                 .other-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-top: 2px solid ${INK}; padding-top: 1.25rem; }
                 .other-head h2 { font-family: ${ANTON}; font-weight: 700; letter-spacing: -0.02em; font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0; }
                 .other-head p { margin: 0; color: ${MUTED}; font-size: 0.98rem; }

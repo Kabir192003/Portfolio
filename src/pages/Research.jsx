@@ -29,19 +29,19 @@ const Research = () => {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4 }}
         >
-            <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '3.5rem clamp(1.25rem,3vw,2rem) 2rem' }}>
+            <div style={{ maxWidth: '68.75rem', margin: '0 auto', padding: '3.5rem clamp(1.25rem,3vw,2rem) 2rem' }}>
                 <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.75rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: RULE }}>Research · IBM Mentorship Program</span>
                 <h1 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: 'clamp(2.2rem, 5vw, 3.8rem)', lineHeight: 1.02, margin: '0.8rem 0 1.25rem' }}>
                     Immersive Media and User Perception
                 </h1>
-                <p style={{ fontSize: '1.1rem', color: MUTED, maxWidth: '680px', lineHeight: 1.7 }}>
+                <p style={{ fontSize: '1.1rem', color: MUTED, maxWidth: '42.5rem', lineHeight: 1.7 }}>
                     The psychology of interaction, selected for the IBM Mentorship Program: mentorship and exposure to industry practice in technology and innovation. This page tracks the ongoing research.
                 </p>
             </div>
 
             <div style={{ borderTop: `1px solid ${INK}` }} />
 
-            <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '3.5rem clamp(1.25rem,3vw,2rem)', display: 'flex', flexDirection: 'column', gap: '4rem' }}>
+            <div style={{ maxWidth: '68.75rem', margin: '0 auto', padding: '3.5rem clamp(1.25rem,3vw,2rem)', display: 'flex', flexDirection: 'column', gap: '4rem' }}>
 
                 <section>
                     <SectionHeading num="01">Overview</SectionHeading>

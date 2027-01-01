@@ -81,14 +81,14 @@ const CaseStudyTemplate = ({ project, nextProject, decisionsNote, decisionsHeadi
         >
             <div style={{ borderTop: `4px solid ${INK}` }} />
 
-            <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '2.5rem clamp(1.25rem, 3vw, 2rem) 2rem' }}>
+            <div style={{ maxWidth: '68.75rem', margin: '0 auto', padding: '2.5rem clamp(1.25rem, 3vw, 2rem) 2rem' }}>
                 <Link to="/projects" style={{ display: 'block', marginBottom: '1.5rem', fontFamily: "'JetBrains Mono', monospace", fontSize: '0.78rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: MUTED, textDecoration: 'none' }}>← Index</Link>
                 <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.75rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: RULE }}>{project.category}</span>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
                     {logo && <div style={{ flex: 'none' }}>{logo}</div>}
                     <h1 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: 'clamp(2.6rem, 7vw, 5.2rem)', lineHeight: 0.98, margin: '0.8rem 0 1.1rem' }}>{project.title}</h1>
                 </div>
-                {project.tagline && <p style={{ fontSize: '1.2rem', fontStyle: 'italic', color: MUTED, maxWidth: '680px', lineHeight: 1.6, marginBottom: '1.75rem' }}>{project.tagline}</p>}
+                {project.tagline && <p style={{ fontSize: '1.2rem', fontStyle: 'italic', color: MUTED, maxWidth: '42.5rem', lineHeight: 1.6, marginBottom: '1.75rem' }}>{project.tagline}</p>}
                 <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
                     {project.liveLink && (
                         <a href={project.liveLink} target="_blank" rel="noopener noreferrer" style={{ background: RULE, color: PAPER, fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.04em', padding: '0.85rem 1.5rem', textDecoration: 'none' }}>View live product ↗</a>
@@ -97,12 +97,12 @@ const CaseStudyTemplate = ({ project, nextProject, decisionsNote, decisionsHeadi
             </div>
 
             {project.cover && (
-                <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '0 clamp(1.25rem, 3vw, 2rem) 2.25rem' }}>
+                <div style={{ maxWidth: '68.75rem', margin: '0 auto', padding: '0 clamp(1.25rem, 3vw, 2rem) 2.25rem' }}>
                     <img src={project.cover} alt={`${project.title} screens`} style={{ width: '100%', display: 'block', border: `1px solid ${INK}` }} />
                 </div>
             )}
 
-            <div style={{ borderTop: `1px solid ${INK}`, borderBottom: `1px solid ${INK}`, maxWidth: '1100px', margin: '0 auto', display: 'grid', gridTemplateColumns: `repeat(${n}, 1fr)` }}>
+            <div style={{ borderTop: `1px solid ${INK}`, borderBottom: `1px solid ${INK}`, maxWidth: '68.75rem', margin: '0 auto', display: 'grid', gridTemplateColumns: `repeat(${n}, 1fr)` }}>
                 {project.impactMetrics.map((m, i) => (
                     <div key={m.label} style={{ padding: '1.75rem clamp(1rem, 2vw, 1.75rem)', borderRight: i < n - 1 ? `1px solid ${INK}` : 'none' }}>
                         <span style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: 'clamp(1.6rem, 3vw, 2.4rem)', display: 'block', lineHeight: 1 }}>{m.value}</span>
@@ -111,7 +111,7 @@ const CaseStudyTemplate = ({ project, nextProject, decisionsNote, decisionsHeadi
                 ))}
             </div>
 
-            <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '2.25rem clamp(1.25rem, 3vw, 2rem)', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1.5rem', borderBottom: `1px solid ${INK}` }}>
+            <div style={{ maxWidth: '68.75rem', margin: '0 auto', padding: '2.25rem clamp(1.25rem, 3vw, 2rem)', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1.5rem', borderBottom: `1px solid ${INK}` }}>
                 <div>
                     <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.68rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: MUTED, display: 'block', marginBottom: '0.35rem' }}>Role</span>
                     <span style={{ fontSize: '1.05rem', fontWeight: 600 }}>{project.role}</span>
@@ -127,7 +127,7 @@ const CaseStudyTemplate = ({ project, nextProject, decisionsNote, decisionsHeadi
                 </div>
             </div>
 
-            <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '3.5rem clamp(1.25rem, 3vw, 2rem) 0', display: 'flex', flexDirection: 'column', gap: '4rem' }}>
+            <div style={{ maxWidth: '68.75rem', margin: '0 auto', padding: '3.5rem clamp(1.25rem, 3vw, 2rem) 0', display: 'flex', flexDirection: 'column', gap: '4rem' }}>
 
                 {project.glance && (
                     <section aria-label="At a glance" style={{ border: `2px solid ${INK}`, background: '#fff' }}>
@@ -151,7 +151,7 @@ const CaseStudyTemplate = ({ project, nextProject, decisionsNote, decisionsHeadi
                 {project.problemStatement && !project.glance && (
                     <section style={{ borderLeft: `4px solid ${RULE}`, paddingLeft: '1.25rem' }}>
                         <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.72rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: RULE }}>Problem statement</span>
-                        <p style={{ fontSize: 'clamp(1.15rem, 2vw, 1.4rem)', lineHeight: 1.6, marginTop: '0.6rem', maxWidth: '820px' }}>{project.problemStatement}</p>
+                        <p style={{ fontSize: 'clamp(1.15rem, 2vw, 1.4rem)', lineHeight: 1.6, marginTop: '0.6rem', maxWidth: '51.25rem' }}>{project.problemStatement}</p>
                     </section>
                 )}
 
@@ -187,7 +187,7 @@ const CaseStudyTemplate = ({ project, nextProject, decisionsNote, decisionsHeadi
                         <div style={{ background: INK, color: PAPER, padding: 'clamp(1.5rem, 3vw, 2.25rem)' }}>
                             <span style={{ display: 'inline-block', fontFamily: MONO, fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', padding: '4px 10px', background: project.differentiator.status === 'Live' ? RULE : 'transparent', border: `1px solid ${project.differentiator.status === 'Live' ? RULE : PAPER}`, color: PAPER }}>{project.differentiator.status}</span>
                             <h3 style={{ fontFamily: ANTON, fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', lineHeight: 1.05, margin: '1rem 0 0.9rem' }}>{project.differentiator.title}</h3>
-                            <p style={{ fontSize: '1.08rem', lineHeight: 1.7, maxWidth: '760px', color: 'rgba(242,240,234,0.88)' }}>{project.differentiator.body}</p>
+                            <p style={{ fontSize: '1.08rem', lineHeight: 1.7, maxWidth: '47.5rem', color: 'rgba(242,240,234,0.88)' }}>{project.differentiator.body}</p>
                             <div className="cs-diff-points" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1rem 2rem', marginTop: '1.5rem' }}>
                                 {project.differentiator.points.map((pt) => (
                                     <div key={pt} style={{ display: 'flex', gap: '0.7rem', alignItems: 'flex-start', borderTop: '1px solid rgba(242,240,234,0.22)', paddingTop: '0.9rem' }}>
@@ -308,7 +308,7 @@ const CaseStudyTemplate = ({ project, nextProject, decisionsNote, decisionsHeadi
                 {project.flows?.map((flow) => (
                     <section key={flow.title}>
                         <SectionHeading num={nextSection()}>{flow.title}</SectionHeading>
-                        {flow.desc && <p style={{ fontSize: '1.02rem', lineHeight: 1.7, color: MUTED, maxWidth: '760px', marginBottom: '1.75rem' }}>{flow.desc}</p>}
+                        {flow.desc && <p style={{ fontSize: '1.02rem', lineHeight: 1.7, color: MUTED, maxWidth: '47.5rem', marginBottom: '1.75rem' }}>{flow.desc}</p>}
                         <div className="cs-rail" style={{ ...HALFTONE, display: 'flex', gap: '1.5rem', overflowX: 'auto', padding: '2rem 1.5rem 1.5rem' }}>
                             {flow.steps.map((st, i) => (
                                 <div key={st.image} style={{ flex: 'none', width: 200 }}>
@@ -353,7 +353,7 @@ const CaseStudyTemplate = ({ project, nextProject, decisionsNote, decisionsHeadi
                 {project.metrics && (
                     <section>
                         <SectionHeading num={nextSection()}>{project.metrics.title || "How I'd measure success"}</SectionHeading>
-                        {project.metrics.intro && <p style={{ fontFamily: MONO, fontSize: '0.8rem', lineHeight: 1.6, color: MUTED, marginBottom: '1.25rem', maxWidth: '760px' }}>{project.metrics.intro}</p>}
+                        {project.metrics.intro && <p style={{ fontFamily: MONO, fontSize: '0.8rem', lineHeight: 1.6, color: MUTED, marginBottom: '1.25rem', maxWidth: '47.5rem' }}>{project.metrics.intro}</p>}
                         <div>
                             {project.metrics.items.map((m) => (
                                 <div key={m.name} className="cs-metric-row" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 0.42fr) minmax(0, 1fr)', gap: '1.5rem', borderTop: `1px solid ${INK}`, padding: '1.1rem 0', alignItems: 'baseline' }}>
@@ -382,13 +382,13 @@ const CaseStudyTemplate = ({ project, nextProject, decisionsNote, decisionsHeadi
 
                     <div style={{ borderTop: `1px solid ${INK}`, paddingTop: '2rem' }}>
                         <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.7rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: MUTED }}>Reflection</span>
-                        <p style={{ fontFamily: "'Source Serif 4', serif", fontStyle: 'italic', fontSize: '1.3rem', lineHeight: 1.6, marginTop: '0.75rem', maxWidth: '820px' }}>&ldquo;{project.reflections}&rdquo;</p>
+                        <p style={{ fontFamily: "'Source Serif 4', serif", fontStyle: 'italic', fontSize: '1.3rem', lineHeight: 1.6, marginTop: '0.75rem', maxWidth: '51.25rem' }}>&ldquo;{project.reflections}&rdquo;</p>
                     </div>
                 </section>
             </div>
 
             {nextProject && (
-                <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '3rem clamp(1.25rem, 3vw, 2rem) 4rem', borderTop: `1px solid ${INK}`, marginTop: '2.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
+                <div style={{ maxWidth: '68.75rem', margin: '0 auto', padding: '3rem clamp(1.25rem, 3vw, 2rem) 4rem', borderTop: `1px solid ${INK}`, marginTop: '2.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
                     <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.75rem', color: MUTED, textTransform: 'uppercase' }}>Next case study</span>
                     <Link to={nextProject.to} style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: '1.5rem', color: INK, textDecoration: 'none' }}>{nextProject.title} →</Link>
                 </div>

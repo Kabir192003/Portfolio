@@ -94,7 +94,7 @@ const FaqRow = ({ item, open, onToggle }) => (
             <span style={{ flex: 'none', width: '1.6rem', height: '1.6rem', border: `1px solid ${INK}`, display: 'grid', placeItems: 'center', fontFamily: "'JetBrains Mono', monospace", fontSize: '1rem', color: open ? RULE : INK, borderColor: open ? RULE : INK, transform: open ? 'rotate(45deg)' : 'none', transition: 'transform 0.2s' }}>+</span>
         </button>
         <div style={{ maxHeight: open ? '400px' : '0px', overflow: 'hidden', transition: 'max-height 0.35s ease' }}>
-            <p style={{ fontSize: '1.02rem', lineHeight: 1.75, color: MUTED, maxWidth: '760px', padding: '0 0 1.5rem' }}>{item.a}</p>
+            <p style={{ fontSize: '1.02rem', lineHeight: 1.75, color: MUTED, maxWidth: '47.5rem', padding: '0 0 1.5rem' }}>{item.a}</p>
         </div>
     </div>
 );
@@ -109,12 +109,12 @@ const About = () => {
             transition={{ duration: 0.4 }}
         >
             {/* Hero */}
-            <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '3.5rem clamp(1.25rem,3vw,2rem) 2.5rem' }}>
+            <div style={{ maxWidth: '68.75rem', margin: '0 auto', padding: '3.5rem clamp(1.25rem,3vw,2rem) 2.5rem' }}>
                 <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.75rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: RULE }}>About</span>
                 <h1 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: 'clamp(2.4rem, 6vw, 4.2rem)', lineHeight: 1.02, margin: '0.8rem 0 1.25rem' }}>
                     What the case studies<br />don't show.
                 </h1>
-                <p style={{ fontSize: '1.1rem', color: MUTED, maxWidth: '640px', lineHeight: 1.7 }}>
+                <p style={{ fontSize: '1.1rem', color: MUTED, maxWidth: '40rem', lineHeight: 1.7 }}>
                     The portfolio covers the work. This page covers the rest, why I ended up here, how the two cities fit together, and what I actually do when I'm not at a screen.
                 </p>
             </div>
@@ -122,7 +122,7 @@ const About = () => {
             <div style={{ borderTop: `1px solid ${INK}` }} />
 
             {/* Long story short */}
-            <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '3.5rem clamp(1.25rem,3vw,2rem)' }}>
+            <div style={{ maxWidth: '68.75rem', margin: '0 auto', padding: '3.5rem clamp(1.25rem,3vw,2rem)' }}>
                 <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.72rem', letterSpacing: '0.14em', fontWeight: 700, color: MUTED, display: 'block', marginBottom: '1.5rem' }}>LONG STORY SHORT</span>
                 <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) minmax(0,1.3fr)', gap: '3rem', alignItems: 'start' }} className="about-narrative-grid">
                     <div
@@ -158,7 +158,7 @@ const About = () => {
             <div style={{ borderTop: `1px solid ${INK}` }} />
 
             {/* Route map */}
-            <div style={{ maxWidth: '1300px', margin: '0 auto', padding: '3.5rem clamp(1.25rem,3vw,2rem)' }}>
+            <div style={{ maxWidth: '81.25rem', margin: '0 auto', padding: '3.5rem clamp(1.25rem,3vw,2rem)' }}>
                 <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.72rem', letterSpacing: '0.14em', fontWeight: 700, color: MUTED, display: 'block', marginBottom: '2.5rem' }}>ROUTE MAP</span>
 
                 <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', position: 'relative', padding: '0 1rem 2.5rem' }} className="about-route-map">
@@ -194,7 +194,7 @@ const About = () => {
             <div style={{ borderTop: `1px solid ${INK}` }} />
 
             {/* Outside the build */}
-            <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '3.5rem clamp(1.25rem,3vw,2rem)' }}>
+            <div style={{ maxWidth: '68.75rem', margin: '0 auto', padding: '3.5rem clamp(1.25rem,3vw,2rem)' }}>
                 <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.72rem', letterSpacing: '0.14em', fontWeight: 700, color: RULE, display: 'block', marginBottom: '1.5rem' }}>OUTSIDE THE BUILD</span>
                 <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1.4fr) minmax(220px,1fr)', gap: '3rem', alignItems: 'start' }} className="about-outside-grid">
                     <div>
@@ -225,7 +225,7 @@ const About = () => {
             <div style={{ borderTop: `1px solid ${INK}` }} />
 
             {/* FAQ */}
-            <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '3.5rem clamp(1.25rem,3vw,2rem)' }}>
+            <div style={{ maxWidth: '68.75rem', margin: '0 auto', padding: '3.5rem clamp(1.25rem,3vw,2rem)' }}>
                 <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.72rem', letterSpacing: '0.14em', fontWeight: 700, color: RULE, display: 'block', marginBottom: '1.5rem' }}>FAQ</span>
                 <div>
                     {FAQS.map((item, i) => (
@@ -238,7 +238,7 @@ const About = () => {
             <div style={{ borderTop: `1px solid ${INK}` }} />
 
             {/* What I bring */}
-            <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '3rem clamp(1.25rem,3vw,3rem)' }}>
+            <div style={{ maxWidth: '87.5rem', margin: '0 auto', padding: '3rem clamp(1.25rem,3vw,3rem)' }}>
                 <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.72rem', letterSpacing: '0.14em', fontWeight: 700, color: MUTED, display: 'block', marginBottom: '1.75rem' }}>WHAT I WORK WITH</span>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '2rem', marginBottom: '2.5rem' }}>
                     {CAPABILITIES.map((c) => (

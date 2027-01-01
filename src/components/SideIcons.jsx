@@ -8,7 +8,7 @@ import { siFigma, siReact, siTypescript, siPython, siSupabase, siClaude, siNextd
 // visitors the pile is simply already there.
 const ICONS = [siFigma, siReact, siClaude, siTypescript, siPython, siSupabase, siStorybook, siNextdotjs, siPostgresql, siFramer, siNodedotjs, siTailwindcss];
 const SIZE = 44;
-const BAND = 118; // width of the chute the blocks pile into, centred in the margin
+const MAX_BAND = 118; // widest chute the blocks pile into, centred in the margin
 
 const SideIcons = () => {
     const area = useRef(null);
@@ -30,6 +30,7 @@ const SideIcons = () => {
             const engine = Engine.create({ gravity: { y: 1.1 }, enableSleeping: true });
             const runner = Runner.create();
             let walls = [];
+            let BAND = MAX_BAND;
             let W = 0;
             let H = 0;
 
@@ -37,6 +38,7 @@ const SideIcons = () => {
                 Composite.remove(engine.world, walls);
                 W = col.clientWidth;
                 H = col.clientHeight;
+                BAND = Math.max(SIZE + 8, Math.min(MAX_BAND, W - 16));
                 const left = W / 2 - BAND / 2;
                 const right = W / 2 + BAND / 2;
                 walls = [

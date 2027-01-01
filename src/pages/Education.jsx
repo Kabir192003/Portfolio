@@ -98,7 +98,7 @@ const styles = {
         background: 'rgba(46,43,239,0.05)',
         color: 'var(--text-primary)',
         textDecoration: 'none',
-        maxWidth: '620px',
+        maxWidth: '38.75rem',
     },
     capLabel: {
         fontFamily: 'var(--font-mono)',

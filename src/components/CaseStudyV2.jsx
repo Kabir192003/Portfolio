@@ -239,7 +239,7 @@ const CaseStudyV2 = ({ project, nextProject, logo }) => {
                     {logo && <div style={{ flex: 'none' }}>{logo}</div>}
                     <h1 style={{ fontFamily: ANTON, fontSize: 'clamp(2.4rem, 6vw, 4.6rem)', lineHeight: 1.04, fontWeight: 700, letterSpacing: '-0.03em', margin: '0.6rem 0 0.9rem' }}>{project.title}</h1>
                 </div>
-                <p style={{ fontSize: 'clamp(1.05rem, 1.6vw, 1.25rem)', fontStyle: 'italic', color: MUTED, maxWidth: '760px', lineHeight: 1.55, margin: '0 0 1.4rem' }}>{project.tagline}</p>
+                <p style={{ fontSize: 'clamp(1.05rem, 1.6vw, 1.25rem)', fontStyle: 'italic', color: MUTED, maxWidth: '47.5rem', lineHeight: 1.55, margin: '0 0 1.4rem' }}>{project.tagline}</p>
                 <div style={{ display: 'flex', gap: '0.8rem', flexWrap: 'wrap', marginBottom: '1.75rem' }}>
                     {project.liveLink && <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="cs2-btn cs2-btn-solid">View live product ↗</a>}
                     {v.links?.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="cs2-btn">{l.label}</a>)}
@@ -314,7 +314,7 @@ const CaseStudyV2 = ({ project, nextProject, logo }) => {
             <div style={{ borderTop: `4px solid ${INK}` }} />
 
             <style>{`
-                .cs2-wrap { max-width: 1100px; margin: 0 auto; padding-left: clamp(1.25rem, 3vw, 2rem); padding-right: clamp(1.25rem, 3vw, 2rem); }
+                .cs2-wrap { max-width: 76rem; margin: 0 auto; padding-left: clamp(1.25rem, 3vw, 2rem); padding-right: clamp(1.25rem, 3vw, 2rem); }
                 .cs2-back { display: block; margin-bottom: 1.25rem; font-family: ${MONO}; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: ${MUTED}; text-decoration: none; }
                 .cs2-btn { font-family: ${MONO}; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; padding: 0.8rem 1.3rem; text-decoration: none; border: 1px solid ${INK}; color: ${INK}; }
                 .cs2-btn-solid { background: ${RULE}; border-color: ${RULE}; color: ${PAPER}; }
@@ -322,9 +322,9 @@ const CaseStudyV2 = ({ project, nextProject, logo }) => {
                 .cs2-head { display: flex; align-items: baseline; gap: 0.9rem; margin-bottom: 0.9rem; }
                 .cs2-num { font-family: ${ANTON}; font-size: 1.3rem; color: ${RULE}; }
                 .cs2-name { font-family: ${MONO}; font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; }
-                .cs2-title { font-family: ${ANTON}; font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.05; margin: 0 0 1.25rem; max-width: 900px; }
-                .cs2-lede { font-size: clamp(1.15rem, 1.8vw, 1.35rem); line-height: 1.6; max-width: 860px; margin: 0 0 2rem; }
-                .cs2-body { font-size: 1.02rem; line-height: 1.7; color: ${MUTED}; max-width: 820px; margin: 0; }
+                .cs2-title { font-family: ${ANTON}; font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.05; margin: 0 0 1.25rem; max-width: 56.25rem; }
+                .cs2-lede { font-size: clamp(1.15rem, 1.8vw, 1.35rem); line-height: 1.6; max-width: 53.75rem; margin: 0 0 2rem; }
+                .cs2-body { font-size: 1.02rem; line-height: 1.7; color: ${MUTED}; max-width: 51.25rem; margin: 0; }
                 .cs2-system-marker { display: inline-flex; align-items: center; gap: 0.6rem; font-family: ${MONO}; font-size: 0.78rem; font-weight: 700; line-height: 1.5; color: ${INK}; text-decoration: none; border: 0; background: transparent; border-bottom: 1px solid ${RULE}; padding: 0.35rem 0; text-align: left; cursor: pointer; margin-bottom: 1rem; }
                 .cs2-system-dot { width: 0.65rem; height: 0.65rem; background: #0f62fe; flex: none; }
                 .cs2-system-anchor { scroll-margin-top: 6rem; }
@@ -341,7 +341,7 @@ const CaseStudyV2 = ({ project, nextProject, logo }) => {
                 .cs2-stats > div:last-child { border-right: none; }
                 .cs2-pair img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; }
                 .cs2-collab { margin-top: 1.75rem; border-left: 4px solid ${RULE}; padding-left: 1.1rem; }
-                .cs2-collab p { margin: 0; font-size: 1.02rem; line-height: 1.6; max-width: 860px; }
+                .cs2-collab p { margin: 0; font-size: 1.02rem; line-height: 1.6; max-width: 53.75rem; }
                 .cs2-process { margin-top: 2rem; }
                 .cs2-process ol { list-style: none; margin: 0.4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border: 1px solid ${INK}; }
                 .cs2-process li { padding: 1rem 1.1rem; border-right: 1px solid ${INK}; display: flex; flex-direction: column; gap: 0.3rem; position: relative; }
@@ -385,7 +385,7 @@ const CaseStudyV2 = ({ project, nextProject, logo }) => {
                 .cs2-outcomes > div { border-top: 2px solid ${INK}; padding-top: 0.9rem; }
                 .cs2-outcomes ul { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem; }
                 .cs2-outcomes li { font-size: 0.97rem; line-height: 1.55; }
-                .cs2-quote { margin: 2.25rem 0 0; border-left: 4px solid ${RULE}; padding-left: 1.25rem; font-size: 1.1rem; font-style: italic; line-height: 1.65; max-width: 860px; }
+                .cs2-quote { margin: 2.25rem 0 0; border-left: 4px solid ${RULE}; padding-left: 1.25rem; font-size: 1.1rem; font-style: italic; line-height: 1.65; max-width: 53.75rem; }
                 .cs2-review { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2rem; margin-top: 1.5rem; }
                 .cs2-review-item { border-top: 2px solid ${INK}; padding-top: 0.9rem; }
                 .cs2-review-item h3 { font-family: ${ANTON}; font-size: 1.2rem; line-height: 1.15; margin: 0.35rem 0 0.6rem; }

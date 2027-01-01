@@ -11,16 +11,16 @@ const FAINT = '#8a8578';
 const Msc = () => (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
         <div style={{ borderTop: `4px solid ${INK}` }} />
-        <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '3.5rem clamp(1.25rem,3vw,2rem) 2.5rem' }}>
+        <div style={{ maxWidth: '68.75rem', margin: '0 auto', padding: '3.5rem clamp(1.25rem,3vw,2rem) 2.5rem' }}>
             <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.75rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: RULE }}>M.Sc. Interactive Digital Media · Trinity College Dublin</span>
             <h1 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: 'clamp(2.6rem, 7vw, 5.2rem)', lineHeight: 0.98, margin: '0.8rem 0 1.25rem' }}>Studio work</h1>
-            <p style={{ fontSize: '1.15rem', color: MUTED, maxWidth: '680px', lineHeight: 1.7 }}>
+            <p style={{ fontSize: '1.15rem', color: MUTED, maxWidth: '42.5rem', lineHeight: 1.7 }}>
                 Coursework and studio projects from my Master's. These sit apart from the product case studies on the <Link to="/projects" style={{ color: RULE, textDecoration: 'underline' }}>work page</Link>: they're where I practised the craft side, 3D, motion and interaction, rather than shipping a product.
             </p>
         </div>
         <div style={{ borderTop: `1px solid ${INK}` }} />
 
-        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+        <div style={{ maxWidth: '68.75rem', margin: '0 auto' }}>
             {mscProjects.filter((p) => p.listed !== false).map((p, i) => (
                 <Link
                     key={p.slug}

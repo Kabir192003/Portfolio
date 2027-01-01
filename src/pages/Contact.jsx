@@ -58,7 +58,7 @@ const styles = {
     },
     infoCol: {
         width: '100%',
-        maxWidth: '720px',
+        maxWidth: '45rem',
     },
     title: {
         fontSize: 'clamp(3rem, 6vw, 4.5rem)',
@@ -70,7 +70,7 @@ const styles = {
         color: 'var(--text-secondary)',
         lineHeight: '1.6',
         marginBottom: '3rem',
-        maxWidth: '500px',
+        maxWidth: '31.25rem',
     },
     contactDetails: {
         display: 'flex',

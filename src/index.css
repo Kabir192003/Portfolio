@@ -60,6 +60,9 @@
 
 html {
   scroll-behavior: smooth;
+  /* 16px up to ~1500px wide, then grows with the screen to 22px on large monitors,
+     so rem-based widths and type scale together instead of leaving wide empty margins. */
+  font-size: clamp(16px, calc(0.55vw + 7.75px), 22px);
 }
 
 body {
@@ -121,7 +124,7 @@ a {
 
 /* Base Layout Classes */
 .container {
-  max-width: 1200px;
+  max-width: 75rem;
   margin: 0 auto;
   padding: 0 var(--spacing-lg);
   width: 100%;

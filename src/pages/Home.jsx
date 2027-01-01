@@ -272,7 +272,7 @@ const Home = () => {
             </div>
 
             <style>{`
-                .home-hero { overflow-x: clip; max-width: 1320px; margin: 0 auto; padding: clamp(3rem, 7vw, 6rem) clamp(1.25rem, 3vw, 3rem) clamp(3rem, 6vw, 5rem); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: center; }
+                .home-hero { overflow-x: clip; max-width: 82.5rem; margin: 0 auto; padding: clamp(3rem, 7vw, 6rem) clamp(1.25rem, 3vw, 3rem) clamp(3rem, 6vw, 5rem); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: center; }
                 .home-visa { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 0.35rem 0.6rem; margin: 0 0 1.8rem; padding: 0; border: 0; background: transparent; font-family: ${MONO}; font-size: 0.68rem; letter-spacing: 0.01em; color: #c9c8d4; line-height: 1.6; }
                 .home-visa strong { font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #b7d3bf; }
                 .home-visa-tick { flex: none; color: #b7d3bf; font-size: 0.75rem; }
@@ -295,8 +295,8 @@ const Home = () => {
 
                 /* Night hero: the photo sits uncropped on the right and dissolves into a matching dark */
                 .home-hero.home-hero { position: relative; max-width: none; margin: 0; display: block; padding: 0; background: ${NIGHT}; color: #f2f0ea; overflow: hidden; }
-                .home-hero-text { position: relative; z-index: 3; max-width: 1320px; margin: 0 auto; padding: clamp(4rem, 8vw, 7rem) clamp(1.25rem, 3vw, 3rem); }
-                .home-hero-text > * { max-width: 620px; }
+                .home-hero-text { position: relative; z-index: 3; max-width: 100rem; margin: 0 auto; padding: clamp(4rem, 8vw, 7rem) clamp(1.25rem, 3vw, 3rem); }
+                .home-hero-text > * { max-width: 38.75rem; }
                 .home-hero .home-eyebrow { color: #b9b8c8; }
                 .home-hero .home-eyebrow span { color: ${GLOW}; }
                 .home-hero .home-title { color: #f6f4ee; }
@@ -373,13 +373,14 @@ const Home = () => {
                 .home-below { position: relative; }
                 /* Wide screens: a wider, equal margin on both sides; the right one holds the falling tool icons. */
                 @media (min-width: 1280px) {
-                    .home-below { --gutter: calc(max((100% - 1400px) / 2, 0px) + 110px); }
-                    .home-below .home-section, .home-below .home-outside { padding-left: 110px; padding-right: 110px; max-width: 1400px; }
+                    .home-below { --gutter: calc(max((100% - 100rem) / 2, 0px) + 6.875rem); }
+                    .home-hero .home-hero-text { padding-left: 6.875rem; padding-right: 6.875rem; }
+                    .home-below .home-section, .home-below .home-outside { padding-left: 6.875rem; padding-right: 6.875rem; max-width: 100rem; }
                 }
                 .home-below > :not(.side-icons) { position: relative; z-index: 1; }
-                .home-section { max-width: 1400px; margin: 0 auto; padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 3vw, 3rem) 1rem; }
+                .home-section { max-width: 100rem; margin: 0 auto; padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 3vw, 3rem) 1rem; }
                 .home-section-rule { border-top: 1px solid ${INK}; max-width: none; }
-                .home-section-rule > * { max-width: 1304px; margin-left: auto; margin-right: auto; }
+                .home-section-rule > * { max-width: 81.5rem; margin-left: auto; margin-right: auto; }
                 .home-section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2.25rem; }
                 .home-kicker { display: block; font-family: ${MONO}; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: ${RULE}; font-weight: 700; margin-bottom: 0.7rem; }
                 .home-h2 { font-family: ${SERIF}; font-weight: 400; font-size: clamp(2rem, 3.8vw, 3.2rem); line-height: 1.05; letter-spacing: -0.015em; text-transform: none; margin: 0; }
@@ -406,12 +407,12 @@ const Home = () => {
                 .home-caps p { font-size: 0.98rem; line-height: 1.6; color: ${MUTED}; margin: 0 0 1rem; }
                 .home-cap-tools { margin-top: auto; font-family: ${MONO}; font-size: 0.7rem; line-height: 1.7; color: ${INK}; }
 
-                .home-outside { border-top: 1px solid ${INK}; max-width: 1304px; margin: 0 auto; padding: 3rem clamp(1.25rem, 3vw, 3rem) 4rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+                .home-outside { border-top: 1px solid ${INK}; max-width: 81.5rem; margin: 0 auto; padding: 3rem clamp(1.25rem, 3vw, 3rem) 4rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
                 .home-outside p { font-size: 1.08rem; line-height: 1.7; max-width: 60ch; margin: 0; }
 
                 @media (max-width: 960px) {
                     .home-hero { grid-template-columns: minmax(0, 1fr); }
-                    .home-plate { max-width: 440px; }
+                    .home-plate { max-width: 27.5rem; }
                     .home-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
                     .home-stats > div:nth-child(2) { border-right: none; }
                     .home-stats > div:nth-child(-n+2) { border-bottom: 1px solid ${INK}; }
