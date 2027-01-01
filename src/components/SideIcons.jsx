@@ -1,23 +1,23 @@
 import React, { useEffect, useRef } from 'react';
 import { siFigma, siReact, siTypescript, siPython, siSupabase, siClaude, siNextdotjs, siPostgresql, siStorybook, siFramer, siNodedotjs, siTailwindcss } from 'simple-icons';
 
-// A few tools from the stack drifting down the page margins, starting below the hero.
+// A few tools from the stack drifting down the right-hand margin, starting below the hero.
 // Each icon falls a little faster than the page scrolls, with a slow spin, so they read
 // as falling past the content rather than scrolling with it. Decorative only: hidden
 // from screen readers, off on narrow screens, and still for reduced-motion visitors.
 const ICONS = [
     // side, top (% of the area below the hero), fall speed, spin (deg per 100px), size
-    { i: siFigma, side: 'l', top: 2, speed: 0.32, spin: 9, size: 34 },
+    { i: siFigma, side: 'r', top: 2, speed: 0.32, spin: 9, size: 34 },
     { i: siReact, side: 'r', top: 6, speed: 0.22, spin: -12, size: 36 },
-    { i: siClaude, side: 'l', top: 16, speed: 0.26, spin: -8, size: 32 },
+    { i: siClaude, side: 'r', top: 16, speed: 0.26, spin: -8, size: 32 },
     { i: siTypescript, side: 'r', top: 22, speed: 0.34, spin: 7, size: 30 },
-    { i: siPython, side: 'l', top: 31, speed: 0.2, spin: 11, size: 34 },
+    { i: siPython, side: 'r', top: 31, speed: 0.2, spin: 11, size: 34 },
     { i: siSupabase, side: 'r', top: 38, speed: 0.28, spin: -9, size: 32 },
-    { i: siStorybook, side: 'l', top: 47, speed: 0.3, spin: 6, size: 30 },
+    { i: siStorybook, side: 'r', top: 47, speed: 0.3, spin: 6, size: 30 },
     { i: siNextdotjs, side: 'r', top: 53, speed: 0.24, spin: 10, size: 34 },
-    { i: siPostgresql, side: 'l', top: 62, speed: 0.27, spin: -11, size: 32 },
+    { i: siPostgresql, side: 'r', top: 62, speed: 0.27, spin: -11, size: 32 },
     { i: siFramer, side: 'r', top: 69, speed: 0.31, spin: 8, size: 30 },
-    { i: siNodedotjs, side: 'l', top: 77, speed: 0.23, spin: 9, size: 32 },
+    { i: siNodedotjs, side: 'r', top: 77, speed: 0.23, spin: 9, size: 32 },
     { i: siTailwindcss, side: 'r', top: 84, speed: 0.29, spin: -7, size: 30 },
 ];
 
