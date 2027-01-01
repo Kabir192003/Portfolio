@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { WORKS, WorkCard } from '../components/WorkCard';
+import SideIcons from '../components/SideIcons';
 
 const INK = '#141414';
 const RULE = 'var(--accent-color)';
@@ -187,6 +188,8 @@ const Home = () => {
                 </div>
             </section>
 
+            <div className="home-below">
+                <SideIcons />
             {/* Stats */}
             <section className="home-stats" aria-label="At a glance">
                 {STATS.map((s) => (
@@ -265,6 +268,8 @@ const Home = () => {
                 </p>
                 <Link to="/about" className="home-btn">Read the story →</Link>
             </section>
+
+            </div>
 
             <style>{`
                 .home-hero { overflow-x: clip; max-width: 1320px; margin: 0 auto; padding: clamp(3rem, 7vw, 6rem) clamp(1.25rem, 3vw, 3rem) clamp(3rem, 6vw, 5rem); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: center; }
@@ -365,6 +370,8 @@ const Home = () => {
                 .home-stat-value { font-family: ${ANTON}; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1; }
                 .home-stat-label { font-family: ${MONO}; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: ${MUTED}; line-height: 1.5; }
 
+                .home-below { position: relative; }
+                .home-below > :not(.side-icons) { position: relative; z-index: 1; }
                 .home-section { max-width: 1400px; margin: 0 auto; padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 3vw, 3rem) 1rem; }
                 .home-section-rule { border-top: 1px solid ${INK}; max-width: none; }
                 .home-section-rule > * { max-width: 1304px; margin-left: auto; margin-right: auto; }
